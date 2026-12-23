@@ -2,9 +2,9 @@
 
 A free ROS 2 course for graduates who can already code and want a robotics job.
 
-**Read the course:** https://raycodeit.github.io/ros2-course/
+**Read the course:** https://raycodeit.github.io/ros2-learning/
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/raycodeit/ros2-course)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/raycodeit/ros2-learning)
 
 ## Using the codespace
 
