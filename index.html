@@ -182,7 +182,8 @@ ros2 topic hz /turtle1/pose         # how often do they arrive?</pre>
 cd ~/ros2_ws/src
 ros2 pkg create --build-type ament_python --license Apache-2.0 my_turtle \
   --dependencies rclpy geometry_msgs turtlesim_msgs std_srvs tf2_ros</pre>
-<pre data-f="Terminal">ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_turtle_cpp \
+<pre data-f="Terminal">cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_turtle_cpp \
   --dependencies rclcpp geometry_msgs turtlesim_msgs std_srvs</pre>
 <div class="note"><b>Did it say "The directory already exists"?</b> You already created that package. That's fine, so carry on with the next step.</div>
 <p>The Python package gets this layout. The two marked files are the ones people forget to edit.</p>
@@ -225,6 +226,10 @@ git commit -m "Create my first packages"</pre>
 
 <article id="l-publisher" data-t="Write a publisher" data-p="Core nodes" data-m="20" data-d="Drive the turtle in a circle">
 <p class="lede">Your first node sends a velocity command ten times a second, and the turtle drives in a circle. Switch any example between Python and C++, and the page will remember your choice.</p>
+<h2>Check your packages</h2>
+<p>This lesson adds to the packages you made in <a href="#package">lesson 4</a>. Check that both are in the right place:</p>
+<pre data-f="Terminal">ls ~/ros2_ws/src/my_turtle/setup.py ~/ros2_ws/src/my_turtle_cpp/CMakeLists.txt</pre>
+<p>If it prints both paths, carry on. If it says <code>No such file or directory</code>, go back to lesson 4 and create the packages before you add any files. A new codespace starts without them.</p>
 <h2>Write the node, twice</h2>
 <p>Write it in the language you know, then in the other. The structure is the same, and many teams use both.</p>
 <div class="tabs">
@@ -2161,6 +2166,9 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
         node.destroy_node()
         rclpy.try_shutdown()</pre></details>
 <details open><summary>The subscriber never receives anything</summary><p>Run <code>ros2 topic info --verbose</code> on the topic. A publisher count of 0 means the name is wrong. Otherwise compare the types and the <a href="#qos">QoS settings</a>.</p></details>
+<details open><summary>The file I opened is blank</summary><p>The <code>code</code> command opens an empty tab when a file doesn't exist. That's right for a new file, but <code>setup.py</code>, <code>package.xml</code> and <code>CMakeLists.txt</code> should already have text in them. Close the tab without saving, then run <code>ls ~/ros2_ws/src</code>. If your package isn't listed, create it with the commands in <a href="#package">lesson 4</a>.</p><p>If the package is listed but has no <code>package.xml</code>, you saved a file before creating it. Move the folder out with <code>mv ~/ros2_ws/src/my_turtle ~/my_turtle_old</code>, create the package, then copy your own files back in.</p></details>
+<details open><summary>ModuleNotFoundError: No module named 'my_turtle.circle'</summary><p>The Python file wasn't in the package when you last built it. It belongs in <code>~/ros2_ws/src/my_turtle/my_turtle/</code>, with <code>my_turtle</code> twice. Check that it's there and saved, then build and source again.</p></details>
+<details open><summary>Duplicate package names not supported</summary><p>You have two copies of a package, and the message lists both folders. Packages belong in <code>~/ros2_ws/src</code>, so the other is the extra one. Check which copy has your latest code, and copy anything you need into <code>src</code>. Then move the extra out with <code>mv ~/ros2_ws/my_turtle ~/my_turtle_extra</code> and build again.</p></details>
 <details open><summary>The directory already exists</summary><p>You ran <code>ros2 pkg create</code> for that package before. Nothing is broken. Skip that command and carry on with the next one. To start over instead, rename the old folder first, for example <code>mv my_robot ~/my_robot_old</code>, so you don't lose any code.</p></details>
 <details open><summary>Node not found, right after starting it</summary><p>Discovery takes a moment. Wait a second and try again. If it persists, run <code>ros2 daemon stop</code> and repeat the command.</p></details>
 <details open><summary>The simulated robot spawns, but there is no lidar data</summary><p>The lidar is drawn by the graphics card, so Gazebo needs working graphics drivers. In a virtual machine or container, look for rendering errors in the Gazebo output.</p></details>
