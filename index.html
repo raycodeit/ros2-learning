@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtle to Robot</title>
+<meta name="claude:search" content="A ROS 2 course website for college graduates who can already program and want a first robotics job. Twenty-two lessons cover C++ and Python nodes, testing, Gazebo, Nav2, a portfolio project and interview practice. Learners type ros2 commands into a simulated terminal that drives a turtle, answer checkpoint questions and track progress. Bright turtlesim blue with coral and yellow. Also a ROS 2 tutorial, cheat sheet, interview prep and troubleshooting guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15151c);--alt:light-dark(#e9ecff,#20202c);--ink:light-dark(#16163a,#ececf6);--soft:light-dark(#4d4d73,#b1b1c9);--line:light-dark(#ccd1f5,#383850);--blue:#4556ff;--link:light-dark(#3142e0,#a3adff);--coral:#ff6b4a;--sun:#ffd23f;--code:light-dark(#f3f4ff,#0e0e15);--kw:light-dark(#3142e0,#a3adff);--st:light-dark(#b0381b,#ff9e86);--cm:light-dark(#62628a,#9090ad);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em}h2{font-size:27px}h3{font-size:19px}
+p{margin:0}a{color:var(--link)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto}.narrow{max-width:820px}.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.alt{background:var(--alt)}
+header{background:var(--blue);color:#fff;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px}
+header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}.brand{font-weight:700;font-size:19px}header nav{display:flex;gap:22px}header nav a:hover,header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--sun)}
+.hero{background:var(--blue);color:#fff;padding:20px max(5vw,16px) 48px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:center;margin-bottom:26px}.intro p+p{margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--sun);color:#16163a;font-weight:700;text-decoration:none}.btn:hover{background:#ffe07a}
+#sim{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#14143a;border-radius:16px;overflow:hidden;color:#eef;font-size:15px;border:3px solid #fff}
+article #sim{border:0}
+.term{display:flex;flex-direction:column;height:100%;padding:14px}.pool{position:relative;background:#4556ff}.pool::before{content:'';display:block;padding-top:100%}#cv{width:100%;height:100%;display:block;position:absolute;inset:0}
+#log{flex:1 1 0;min-height:150px;overflow:auto;font:13.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}#log .c{color:var(--sun);font-weight:600}#log .e{color:#ffab97}#log .n{color:#aab0ff}
+#jobs{display:flex;flex-wrap:wrap;gap:8px}#jobs button{margin-top:8px;background:#c23a1c;color:#fff;border:0;border-radius:8px;min-height:40px;padding:4px 12px;font-size:14px;text-align:left}
+#tf0{display:flex;gap:8px;align-items:center;margin:10px 0;font-family:var(--mono)}#tf0 label{color:var(--sun)}#cmd{flex:1;background:#24245a;border:1px solid #6a6ab0;border-radius:8px;min-height:44px;padding:0 12px;font:16px var(--mono);color:#fff}#cmd::placeholder{color:#a9a9d6}#tf0 button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--sun);color:#16163a;font:700 16px Rubik,sans-serif}
+#chips{display:flex;flex-wrap:wrap;gap:6px}#chips button{background:#2c2c6b;color:#fff;border:0;border-radius:8px;min-height:44px;padding:6px 11px;font:13px/1.35 var(--mono);text-align:left;overflow-wrap:anywhere}#chips button:hover{background:#41418f}
+#keys{position:absolute;right:12px;bottom:12px;grid-template-columns:repeat(3,46px);gap:5px;display:grid}#keys button{height:46px;border:0;border-radius:9px;background:#fff;color:#16163a;font-size:20px;touch-action:none;user-select:none}#keys button:first-child{grid-column:2}#keys button:nth-child(2){grid-column:1}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:26px}#prog{color:var(--soft)}
+#path{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 24px}#path h3{padding-bottom:12px;border-bottom:4px solid var(--blue)}#path ol{list-style:none;margin:0;padding:0}#path li{border-bottom:1px solid var(--line)}#path a{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;padding:13px 0;color:var(--ink);text-decoration:none}#path a:hover b{text-decoration:underline}#path b{font-weight:500;line-height:1.3}#path small{grid-column:2;color:var(--soft);font-size:14.5px;line-height:1.4}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--alt);font-size:14px;font-weight:700}.done .num{background:var(--coral);color:#16163a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.two h2{margin-bottom:12px}
+#v-reader{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1240px;margin:auto;padding:0 max(2vw,16px)}
+aside{border-right:1px solid var(--line)}#side{position:sticky;top:0;max-height:100vh;overflow:auto;padding:26px 14px 26px 0;font-size:15px}#side b{display:block;margin:16px 0 4px 8px;font-size:14px;color:var(--soft);font-weight:500}#side a{display:flex;gap:10px;align-items:center;min-height:42px;padding:4px 8px;border-radius:9px;color:var(--ink);text-decoration:none;line-height:1.25}#side a:hover{background:var(--alt)}#side a[aria-current]{background:var(--blue);color:#fff}#side .num{flex:none;width:25px;height:25px;font-size:13px}#side a[aria-current] .num{color:#16163a;background:#fff}
+#page{padding:36px 0 56px clamp(0px,4vw,52px)}
+article>*{max-width:720px}article>.slot,article>.ways,article>.fig,article>.qos{max-width:none}article h1{margin-bottom:6px}.meta{color:var(--soft);font-size:15px;margin-bottom:18px}.lede{font-size:20px;line-height:1.5}article>p,article>dl,article>ol,article>pre,article>.pre,article>div,article>figure{margin:16px 0}article h2{margin:44px 0 0}article ol{padding-left:24px}article li{margin:6px 0}
+dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
+code{font:.88em var(--mono);background:var(--alt);padding:.12em .35em;border-radius:5px;overflow-wrap:anywhere}dt code{background:none;padding:0}
+.pre{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code)}.pre header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 2px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}.pre button{background:none;border:0;min-height:44px;padding:0 12px;color:var(--link);font-weight:500;font-size:14px}pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 var(--mono);tab-size:4}dd .pre{margin-top:10px}
+.k{color:var(--kw);font-weight:600}.s{color:var(--st)}.m{color:var(--cm)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.ways p{margin-top:6px;font-size:16px}.ways svg,.fig svg{width:100%;display:block;background:var(--blue);border-radius:12px;margin-bottom:14px}.ln path{fill:none;stroke:#fff;stroke-width:2.5}.nd rect{fill:#14143a}.nd .hot{fill:var(--sun)}.tp{fill:var(--sun)}.dot{fill:var(--coral);stroke:#fff;stroke-width:1.5}.tx text{fill:#fff;text-anchor:middle;font:500 14px Rubik,sans-serif}.tx .on{fill:#16163a}.fig{margin-inline:0}figcaption{max-width:720px;color:var(--soft);font-size:16px}
+.note{background:light-dark(#fff3c4,#3a3216);border-radius:12px;padding:14px 18px}.try{background:var(--alt);border-radius:12px;padding:18px 20px}.try p{margin-top:6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px;color:var(--link)}[open]>summary::before{content:"–"}.try summary{color:var(--link)}
+.quiz{border-top:4px solid var(--coral);padding-top:18px;margin-top:44px!important}.quiz p.q{font-weight:500;margin:6px 0 12px}.quiz button{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 16px;min-height:48px;margin-bottom:8px}.quiz button:hover{border-color:var(--link)}.quiz .yes{border-color:#1f9d55;background:light-dark(#dcf7e6,#143524)}.quiz .no{border-color:var(--coral);background:light-dark(#ffe6df,#42211a)}
+.qos{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--alt);border-radius:14px;padding:18px}.qos fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}.qos legend{font-weight:700;margin-bottom:8px}.qos label,.find{display:grid;gap:4px;font-size:15px}.qos select,.find input{min-height:46px;border-radius:9px;border:1px solid var(--soft);background:var(--bg);padding:0 12px;font-size:16px;width:100%}#qr{grid-column:1/-1;border-radius:10px;padding:12px 16px;font-weight:500;color:#16163a}
+#pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}#pager a:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+#cheats{columns:2;column-gap:40px}#cheats section{break-inside:avoid;margin-bottom:32px}#cheats h2{font-size:21px;margin-bottom:6px}#cheats div{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}#cheats code{display:block;background:none;padding:0;color:var(--link);font-size:14px;font-weight:600}
+.find{width:min(100%,320px)}#v-fixes h1{margin-bottom:22px}#v-fixes details{border-top:1px solid var(--line);padding:8px 0 16px}#v-fixes summary{font-size:18px}#v-fixes details p{padding-left:22px}
+footer{background:#14143a;color:#dcdcf5;padding:32px max(5vw,16px);font-size:15px}footer p{max-width:760px}footer p+p{margin-top:10px}footer button{background:none;border:0;color:#ffd23f;text-decoration:underline;min-height:44px}
+.show{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 32px;margin-top:22px}.show>div{border-top:4px solid var(--coral);padding-top:12px}.show p{margin-top:6px}
+.lang{display:flex;gap:4px;margin-bottom:-1px}.lang button{background:none;border:1px solid var(--line);border-radius:10px 10px 0 0;border-bottom:0;min-height:44px;padding:0 18px;font-weight:500}.lang [aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}.tabs .pre{border-top-left-radius:0}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;gap:12px}.bars i{height:24px;background:var(--blue);border-radius:5px;display:block}.bars .top i{background:var(--coral)}.bars b{font-size:15px}.fine{font-size:15px;color:var(--soft)}
+.flow{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;max-width:none!important}.flow li{position:relative;background:var(--blue);color:#fff;border-radius:10px;padding:12px 14px;margin:0!important;font-size:15px;line-height:1.35}.flow b{display:block;font-size:16px;margin-bottom:3px}.flow li+li::before{content:"→";position:absolute;left:-23px;top:14px;color:var(--ink);font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}.swap{display:grid;grid-template-columns:2fr 3fr;gap:12px}.swap>div{background:var(--alt);border-radius:12px;padding:14px 18px}.swap>:nth-child(even){background:light-dark(#dcf7e6,#143524)}.swap p{margin-top:4px}
+article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>details{margin:12px 0}article>details>summary{color:var(--link)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{padding:8px 0;line-height:1.35}.qa summary::before{flex:none}.qa p{padding:0 0 12px 22px}
+#ship label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}#ship input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}#ship b{display:block}
+@media(max-width:1000px){#path{grid-template-columns:1fr 1fr}#path>:last-child{grid-column:1/-1}.show{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow li+li::before{content:"↓";left:16px;top:-24px}.ways{grid-template-columns:1fr}.ways>div{display:grid;grid-template-columns:240px 1fr;column-gap:20px;align-content:center}.ways svg{grid-row:1/3;margin:0}#v-reader{display:block}aside{border:0;border-bottom:1px solid var(--line);margin:0 -16px}#side{position:static;display:flex;padding:8px 16px;gap:4px;overflow-x:auto;max-height:none}#side b{display:none}#side a{flex:none}#page{padding-left:0}}
+@media(max-width:760px){.bars div{grid-template-columns:104px minmax(0,1fr) 84px;font-size:15px}.intro,.two,.qos{grid-template-columns:1fr}#sim{grid-template-columns:1fr}.pool{order:-1}.pool::before{padding-top:min(88%,360px)}.term{height:auto}#log{flex:none;height:190px}#cheats{columns:1}}
+@media(max-width:560px){#path,.show,.cols,.swap{grid-template-columns:1fr}.ways>div{display:block}.ways svg{margin-bottom:12px}header nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){.dot{display:none}}
+#v-reader pre,#v-fixes pre,code,#cheats code,#log,#cmd,#chips button{font-variant-ligatures:none}
+.gaps{margin-top:18px;gap:14px 40px}.gaps dt{margin-top:0}
+</style></head><body>
+<header id="top"><a class="brand" href="#home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="#7ee081"><circle cx="33" cy="20" r="5"/><circle cx="12" cy="8" r="4"/><circle cx="26" cy="8" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="26" cy="32" r="4"/></g><ellipse cx="19" cy="20" rx="13" ry="11.500" fill="#1f9d55"/><path d="M19 12l7 4v8l-7 4-7-4v-8z" fill="#7ee081"/></svg>Turtle to Robot</a>
+<nav><a href="#home">Course</a><a href="#cheatsheet">Cheat sheet</a><a href="#fixes">Fixes</a></nav></header>
+
+<main>
+<section id="v-home" class="view">
+<div class="hero"><div class="wrap">
+<div class="intro"><h1>Learn ROS 2 for your first robotics job</h1>
+<div><p>A course for graduates who can already code. You'll write production-style C++ and Python, simulate a robot, build a portfolio project and practice the interview. Try ROS 2 now: the turtle below obeys real commands.</p>
+<p><a class="btn" id="resume" href="#graph">Start lesson 1</a></p></div></div>
+<div class="slot" data-c="ros2 topic list|ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 2.0}, angular: {z: 1.8}}&quot;|ros2 run my_turtle wall_guard|ros2 service call /spawn turtlesim_msgs/srv/Spawn &quot;{x: 2.0, y: 9.0, theta: 0.0, name: 'leo'}&quot;"></div>
+</div></div>
+<div class="band"><div class="wrap"><div class="row"><h2>The course</h2><p id="prog"></p></div><div id="path"></div></div></div>
+<div class="band alt"><div class="wrap"><h2>What you'll be able to show an employer</h2><div class="show"><div><h3>A C++ safety node</h3><p>A lifecycle component that limits speed and stops the robot when commands stop.</p></div><div><h3>Tests that run on every push</h3><p>Unit tests, launch tests and a GitHub Actions build.</p></div><div><h3>A simulated robot</h3><p>Your own robot model with a lidar, driving itself around a room in Gazebo.</p></div><div><h3>A finished project</h3><p>A patrol robot with measured results and a README a reviewer can follow.</p></div></div></div></div>
+<div class="band"><div class="wrap two"><div><h2>What you need</h2><p>Comfort with Python or C++, the command line and Git. You don't need robotics experience or a robot. If C++ is new to you, start in Python and read the C++ version of each node beside it.</p></div>
+<div><h2>Which ROS 2 this teaches</h2><p>Lyrical Luth, the current long-term release, supported until May 2031. Many teams still run Jazzy or Humble. The ideas are the same there, and <a href="#fixes">Fixes</a> shows the code that differs.</p></div></div></div>
+<div class="band alt"><div class="wrap"><h2>What this course doesn't cover</h2>
+<p style="margin-top:12px">This is a starting point, and it won't make you a robotics engineer by itself. These are the main gaps, with a good place to start on each.</p>
+<dl class="cols gaps"><div><dt>Real hardware</dt><dd>Everything here runs in simulation. Wiring, motors, batteries and noisy sensors need a real robot. <a href="https://github.com/ROBOTIS-GIT/turtlebot3">TurtleBot3</a> is a common learning robot, and a university lab or robotics club may let you use theirs.</dd></div>
+<div><dt>Perception</dt><dd>There are no lessons on cameras, object detection or machine learning. Start with OpenCV, then connect it to ROS using <a href="https://github.com/ros-perception/vision_opencv">vision_opencv</a>.</dd></div>
+<div><dt>Mapping and localization theory</dt><dd>You'll run Nav2, but not learn the algorithms inside it. <a href="https://github.com/AtsushiSakai/PythonRobotics">PythonRobotics</a> has short, readable examples of them.</dd></div>
+<div><dt>Control and robot arms</dt><dd>You'll write one simple controller. For kinematics, dynamics and arm control, see the <a href="https://github.com/NxRLab/ModernRobotics">Modern Robotics</a> code library and the textbook it goes with.</dd></div>
+<div><dt>Microcontrollers and real-time systems</dt><dd>Many jobs involve code running on small boards next to the motors. <a href="https://github.com/micro-ROS/micro_ros_setup">micro-ROS</a> brings ROS 2 to them.</dd></div>
+<div><dt>Certified safety</dt><dd>The safety node here is a teaching example. Robots that work near people must meet formal safety standards, which take specialist training.</dd></div></dl></div></div>
+</section>
+
+<div id="v-reader" class="view" hidden><aside><nav id="side" aria-label="Lessons"></nav></aside><div id="page">
+
+<article id="l-graph" data-t="How ROS 2 thinks" data-p="Foundations" data-m="10" data-d="Nodes, topics, services and actions">
+<p class="lede">ROS 2 isn't an operating system. It's a peer-to-peer messaging layer with typed messages, plus the build tools, debugging tools and ready-made packages that robotics teams share.</p>
+<p>A robot runs many <b>nodes</b>, each with one job: read the camera, plan a path, drive the motors. If you've built microservices, the shape is familiar. The difference is that data arrives hundreds of times a second, late data can be worse than none, and mistakes move heavy things.</p>
+<h2>Nodes talk in three ways</h2>
+<div class="ways"><div><svg viewBox="0 0 260 130"><g class="ln"><path d="M80 65H112M148 65L182 30M148 65L182 100"/></g><circle cx="130" cy="65" r="18" class="tp"/><g class="nd"><rect x="6" y="45" width="74" height="40" rx="8"/><rect x="182" y="10" width="72" height="40" rx="8"/><rect x="182" y="80" width="72" height="40" rx="8"/></g><g class="tx"><text x="43" y="70">camera</text><text x="218" y="35">detector</text><text x="218" y="105">recorder</text></g><circle r="5" class="dot"><animateMotion dur="2s" repeatCount="indefinite" path="M80 65H130L182 30"/></circle><circle r="5" class="dot"><animateMotion dur="2s" repeatCount="indefinite" path="M80 65H130L182 100"/></circle></svg><h3>Topic</h3><p>Publish and subscribe, many to many, and nobody waits. Use it for sensor data and velocity commands.</p></div>
+<div><svg viewBox="0 0 260 130"><g class="ln"><path d="M80 52H180M180 78H80"/></g><g class="nd"><rect x="6" y="40" width="74" height="50" rx="8"/><rect x="180" y="40" width="74" height="50" rx="8"/></g><g class="tx"><text x="43" y="70">client</text><text x="217" y="70">server</text><text x="130" y="42">request</text><text x="130" y="98">response</text></g><circle r="5" class="dot"><animateMotion dur="2.500s" repeatCount="indefinite" path="M80 52H180V78H80"/></circle></svg><h3>Service</h3><p>A remote procedure call: one request, one response. Use it for quick jobs such as changing a mode or saving a map.</p></div>
+<div><svg viewBox="0 0 260 130"><g class="ln"><path d="M80 40H180M180 65H80M180 90H80"/></g><g class="nd"><rect x="6" y="25" width="74" height="80" rx="8"/><rect x="180" y="25" width="74" height="80" rx="8"/></g><g class="tx"><text x="43" y="70">client</text><text x="217" y="70">server</text><text x="130" y="32">goal</text><text x="130" y="57">feedback…</text><text x="130" y="106">result</text></g><circle r="5" class="dot"><animateMotion dur="1.200s" repeatCount="indefinite" path="M180 65H80"/></circle></svg><h3>Action</h3><p>A long-running job with progress updates, which you can cancel. Use it for "drive to the kitchen" or "pick up the cup".</p></div></div>
+<p>All of these connections together are called the <b>graph</b>. There is no broker. Nodes find each other over the network, by default using a standard called DDS. The layer underneath can be swapped, for example for Zenoh, without changing your code.</p>
+<h2>Look around a running system</h2>
+<p>Turtlesim is the practice robot that comes with ROS 2. The one below runs inside this page. Tap a command to run it, then try your own.</p>
+<div class="slot" data-c="ros2 node list|ros2 topic list -t|ros2 topic echo --once /turtle1/pose|ros2 interface show geometry_msgs/msg/Twist|ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 2.0}, angular: {z: 1.8}}&quot;"></div>
+<p>In the last command, <code>/turtle1/cmd_vel</code> is the topic, <code>geometry_msgs/msg/Twist</code> is the message type, and the part in quotes is the message, written as YAML. <code>linear.x</code> is forward speed and <code>angular.z</code> is turning speed. Most wheeled robots in ROS accept this same message, sometimes in its timestamped form, <code>TwistStamped</code>.</p>
+<div class="quiz" data-q="A lidar sends 10 scans a second, and three different nodes need them. What should carry the scans?" data-o="A topic|A service|An action" data-a="0" data-w="It's a continuous stream with several listeners, which is exactly what a topic is for. With a service, each node would have to keep asking."></div>
+</article>
+
+<article id="l-install" data-t="Install ROS 2" data-p="Foundations" data-m="30" data-d="Ubuntu, Windows or Mac">
+<p class="lede">The smoothest home for ROS 2 Lyrical is Ubuntu 26.04. Other computers can run Ubuntu inside them.</p>
+<h2>Get to an Ubuntu 26.04 terminal</h2>
+<dl><dt>Ubuntu 26.04</dt><dd>You're there. Go to the next step.</dd>
+<dt>Windows</dt><dd>Open PowerShell as administrator, run the command below, restart if asked, then open Ubuntu from the Start menu. Windows like turtlesim's open normally on Windows 11.
+<pre data-f="PowerShell">wsl --install -d Ubuntu-26.04</pre></dd>
+<dt>Mac</dt><dd>Run Ubuntu 26.04 in a virtual machine such as UTM. ROS 2 can be built directly on macOS, but only from source and with limited support.</dd>
+<dt>Older Ubuntu, or just trying it</dt><dd>Use the ready-made Docker image. It gives you ROS 2 commands straight away and you can skip the rest of this lesson, though graphical windows need extra setup.
+<pre data-f="Terminal">docker run -it --rm osrf/ros:lyrical-desktop</pre></dd></dl>
+<h2>Add the ROS package source</h2>
+<p>This tells Ubuntu where to download ROS from.</p>
+<pre data-f="Terminal">sudo apt update
+sudo apt install software-properties-common curl -y
+sudo add-apt-repository universe
+
+export ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release &amp;&amp; echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb</pre>
+<h2>Install ROS and the build tools</h2>
+<pre data-f="Terminal">sudo apt update
+sudo apt upgrade
+sudo apt install ros-lyrical-desktop ros-dev-tools</pre>
+<h2>Source it in every terminal</h2>
+<p>A terminal doesn't know about ROS until you load its setup file. This is called <b>sourcing</b>, and forgetting it is the most common beginner problem. Add it to your shell's startup file so that it happens by itself.</p>
+<pre data-f="Terminal">echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc
+source ~/.bashrc</pre>
+<h2>Check that it works</h2>
+<p>Open two terminals and run one command in each. The listener should print what the talker says.</p>
+<pre data-f="Terminal 1">ros2 run demo_nodes_cpp talker</pre>
+<pre data-f="Terminal 2">ros2 run demo_nodes_py listener</pre>
+<p>The talker is written in C++ and the listener in Python. They understand each other because both use the same message type.</p>
+<div class="quiz" data-q="You open a new terminal and see “ros2: command not found”. What is the likely cause?" data-o="ROS 2 needs reinstalling|The setup file hasn't been sourced in this terminal|The turtle isn't running" data-a="1" data-w="Each new terminal starts fresh. Run source /opt/ros/lyrical/setup.bash, or add it to ~/.bashrc."></div>
+</article>
+
+<article id="l-turtlesim" data-t="Explore from the terminal" data-p="Foundations" data-m="20" data-d="Work out an unfamiliar system fast">
+<p class="lede">On your first day you'll be handed a robot with dozens of nodes and thin documentation. These commands are how you find your way around it.</p>
+<h2>Start the turtle and drive it</h2>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">ros2 run turtlesim turtle_teleop_key</pre>
+<p><code>ros2 run</code> takes a package name, then a program in that package. Click the second terminal and use the arrow keys.</p>
+<h2>Ask what is running</h2>
+<pre data-f="Terminal 3">ros2 node list                      # which nodes are running?
+ros2 node info /turtlesim           # what does this one publish and accept?
+ros2 topic list -t                  # which topics exist, and of what type?
+ros2 topic info /turtle1/cmd_vel    # how many publishers and subscribers?
+ros2 topic echo /turtle1/pose       # print messages as they arrive
+ros2 topic hz /turtle1/pose         # how often do they arrive?</pre>
+<p>The habit to learn is: <b>list</b> to find a name, <b>info</b> to find its type, <b>interface show</b> to see the fields, then <b>echo</b> or <b>pub</b> to use it.</p>
+<h2>Try the same steps here</h2>
+<div class="slot" data-c="ros2 node info /turtlesim|ros2 topic info /turtle1/cmd_vel|ros2 run turtlesim turtle_teleop_key|ros2 topic hz /turtle1/pose|ros2 action send_goal /turtle1/rotate_absolute turtlesim_msgs/action/RotateAbsolute &quot;{theta: 1.57}&quot;"></div>
+<p>To see the graph as a picture on your own computer, run <code>rqt_graph</code> while the turtle is running.</p>
+<div class="quiz" data-q="You know a topic is called /scan but not what is in it. What do you run first?" data-o="ros2 topic info /scan|ros2 topic pub /scan|ros2 node list" data-a="0" data-w="info tells you the message type. Then ros2 interface show with that type lists every field."></div>
+</article>
+
+<article id="l-package" data-t="Make a workspace and package" data-p="Foundations" data-m="15" data-d="Where your code lives and how it builds">
+<p class="lede">Your code lives in <b>packages</b>, and packages live in a <b>workspace</b>. You'll keep a Python package and a C++ package, and write the core nodes in both.</p>
+<h2>Create both</h2>
+<pre data-f="Terminal">mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_python --license Apache-2.0 my_turtle \
+  --dependencies rclpy geometry_msgs turtlesim_msgs std_srvs tf2_ros</pre>
+<pre data-f="Terminal">ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_turtle_cpp \
+  --dependencies rclcpp geometry_msgs turtlesim_msgs std_srvs</pre>
+<p>The Python package gets this layout. The two marked files are the ones people forget to edit.</p>
+<pre data-f="What was created">ros2_ws/
+└── src/
+    └── my_turtle/
+        ├── package.xml        ← lists the packages yours depends on
+        ├── setup.py           ← lists the programs that ros2 run can start
+        ├── setup.cfg
+        ├── resource/
+        ├── test/
+        └── my_turtle/         ← your Python files go here
+            └── __init__.py</pre>
+<h2>Build, then source</h2>
+<p><code>colcon</code> builds every package in the right order. It calls CMake for C++ packages and setuptools for Python ones.</p>
+<pre data-f="Terminal">cd ~/ros2_ws
+rosdep install -i --from-path src --rosdistro lyrical -y
+colcon build
+source install/setup.bash</pre>
+<p><code>rosdep</code> installs anything your package needs. The first time you use it, run <code>sudo rosdep init</code> and <code>rosdep update</code>. <code>colcon build</code> copies your code into <code>install/</code>, and that copy is what runs.</p>
+<p>Put <code>src/</code> under Git now, and ignore <code>build/</code>, <code>install/</code> and <code>log/</code>. Your commit history is part of your portfolio.</p>
+<div class="note"><b>Each time you change code:</b> build from <code>~/ros2_ws</code>, source <code>install/setup.bash</code>, then run. If your change seems to have no effect, you probably skipped the build.</div>
+<div class="quiz" data-q="You fix a bug in your node and run it again, but the bug is still there. Why?" data-o="Python cached the error|ros2 run uses the copy in install/, so you need to build again|The node must be renamed" data-a="1" data-w="ros2 run starts the installed copy, not the file you edited. Run colcon build again."></div>
+</article>
+
+<article id="l-publisher" data-t="Write a publisher" data-p="Core nodes" data-m="20" data-d="Drive the turtle in a circle">
+<p class="lede">Your first node sends a velocity command ten times a second, and the turtle drives in a circle. Switch any example between Python and C++, and the page will remember your choice.</p>
+<h2>Write the node, twice</h2>
+<p>Write it in the language you know, then in the other. The structure is the same, and many teams use both.</p>
+<div class="tabs">
+<pre data-l="Python" data-f="src/my_turtle/my_turtle/circle.py">import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+from geometry_msgs.msg import Twist
+
+
+class Circle(Node):
+
+    def __init__(self):
+        super().__init__('circle')
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.timer = self.create_timer(0.1, self.tick)
+
+    def tick(self):
+        msg = Twist()
+        msg.linear.x = 2.0    # meters per second, forwards
+        msg.angular.z = 1.0   # radians per second, counterclockwise
+        self.pub.publish(msg)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(Circle())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-l="C++" data-f="src/my_turtle_cpp/src/circle.cpp">#include &lt;chrono&gt;
+#include &lt;memory&gt;
+
+#include "geometry_msgs/msg/twist.hpp"
+#include "rclcpp/rclcpp.hpp"
+
+using namespace std::chrono_literals;
+
+class Circle : public rclcpp::Node
+{
+public:
+  Circle()
+  : Node("circle")
+  {
+    pub_ = create_publisher&lt;geometry_msgs::msg::Twist&gt;("/turtle1/cmd_vel", 10);
+    timer_ = create_wall_timer(100ms, [this] {tick();});
+  }
+
+private:
+  void tick()
+  {
+    geometry_msgs::msg::Twist msg;
+    msg.linear.x = 2.0;    // meters per second, forwards
+    msg.angular.z = 1.0;   // radians per second, counterclockwise
+    pub_-&gt;publish(msg);
+  }
+
+  rclcpp::Publisher&lt;geometry_msgs::msg::Twist&gt;::SharedPtr pub_;
+  rclcpp::TimerBase::SharedPtr timer_;
+};
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared&lt;Circle&gt;());
+  rclcpp::shutdown();
+  return 0;
+}</pre>
+</div>
+<h2>How it works</h2>
+<dl><dt><code>class Circle(Node)</code></dt><dd>Your node is a class that inherits everything a ROS node can do. The name given to <code>super().__init__</code> is what <code>ros2 node list</code> shows.</dd>
+<dt><code>create_publisher(Twist, '/turtle1/cmd_vel', 10)</code></dt><dd>Message type, topic name, and queue size: how many messages to hold if they can't be sent fast enough.</dd>
+<dt><code>create_timer(0.1, self.tick)</code></dt><dd>Calls <code>tick</code> every 0.1 seconds. Use a timer instead of a <code>while</code> loop with <code>sleep</code>, which would stop the node from doing anything else.</dd>
+<dt><code>rclpy.spin(...)</code></dt><dd>Hands control to ROS, which waits for events and calls your functions. Without it the program would end at once.</dd></dl>
+<p>In C++ the pieces match one for one. The main differences are that publishers and timers are held in shared pointers, and that they are destroyed if you don't store them in a member variable. A timer that never fires is often one nobody kept.</p>
+<h2>Register it</h2>
+<p>Tell <code>ros2 run</code> about your program by adding a line in <code>setup.py</code>.</p>
+<pre data-f="src/my_turtle/setup.py">entry_points={
+    'console_scripts': [
+        'circle = my_turtle.circle:main',
+    ],
+},</pre>
+<p>Read it as: the command <code>circle</code> runs <code>main</code> from the file <code>my_turtle/circle.py</code>.</p>
+<p>In C++, tell CMake instead:</p>
+<pre data-f="src/my_turtle_cpp/CMakeLists.txt, below the find_package lines">add_executable(circle src/circle.cpp)
+target_link_libraries(circle PUBLIC rclcpp::rclcpp geometry_msgs::geometry_msgs)
+
+install(TARGETS circle DESTINATION lib/${PROJECT_NAME})</pre>
+<h2>Build and run</h2>
+<p>Keep turtlesim running in another terminal.</p>
+<pre data-f="Terminal">cd ~/ros2_ws
+colcon build --packages-select my_turtle my_turtle_cpp
+source install/setup.bash
+ros2 run my_turtle circle        # or: ros2 run my_turtle_cpp circle</pre>
+<div class="slot" data-c="ros2 run my_turtle circle|ros2 topic hz /turtle1/cmd_vel|ros2 topic info /turtle1/cmd_vel"></div>
+<div class="try"><h3>Your turn</h3><p>The radius of the circle is linear speed divided by angular speed. Change the node to draw a circle with a radius of 1, then a spiral.</p><details><summary>Show a spiral</summary><pre data-f="Changes to circle.py"># at the end of __init__
+self.speed = 0.5
+
+# in tick
+msg.linear.x = self.speed
+msg.angular.z = 2.0
+self.speed += 0.01</pre></details></div>
+<div class="quiz" data-q="What does rclpy.spin(node) do?" data-o="Rotates the robot|Waits for events and calls your callbacks|Builds the node" data-a="1" data-w="Timers and subscriptions only run while the node is spinning."></div>
+</article>
+
+<article id="l-subscriber" data-t="Write a subscriber" data-p="Core nodes" data-m="20" data-d="React to where the turtle is">
+<p class="lede">The circle node drives blind. This one reads the turtle's position and turns away from walls.</p>
+<h2>Sense, decide, act</h2>
+<p>Almost every robot program is this loop: read a sensor, decide, send a command. Here all three happen in one callback.</p>
+<div class="tabs">
+<pre data-l="Python" data-f="src/my_turtle/my_turtle/wall_guard.py">import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+from geometry_msgs.msg import Twist
+from turtlesim_msgs.msg import Pose
+
+
+class WallGuard(Node):
+
+    def __init__(self):
+        super().__init__('wall_guard')
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.sub = self.create_subscription(
+            Pose, '/turtle1/pose', self.on_pose, 10)
+
+    def on_pose(self, pose):
+        near_wall = not (2.0 &lt; pose.x &lt; 9.0 and 2.0 &lt; pose.y &lt; 9.0)
+        msg = Twist()
+        msg.linear.x = 1.0 if near_wall else 2.0
+        msg.angular.z = 1.5 if near_wall else 0.0
+        self.pub.publish(msg)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(WallGuard())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-l="C++" data-f="src/my_turtle_cpp/src/wall_guard.cpp">#include &lt;memory&gt;
+
+#include "geometry_msgs/msg/twist.hpp"
+#include "rclcpp/rclcpp.hpp"
+#include "turtlesim_msgs/msg/pose.hpp"
+
+using geometry_msgs::msg::Twist;
+using turtlesim_msgs::msg::Pose;
+
+class WallGuard : public rclcpp::Node
+{
+public:
+  WallGuard()
+  : Node("wall_guard")
+  {
+    pub_ = create_publisher&lt;Twist&gt;("/turtle1/cmd_vel", 10);
+    sub_ = create_subscription&lt;Pose&gt;(
+      "/turtle1/pose", 10,
+      [this](const Pose &amp; pose) {on_pose(pose);});
+  }
+
+private:
+  void on_pose(const Pose &amp; pose)
+  {
+    const bool near_wall =
+      pose.x &lt; 2.0 || pose.x &gt; 9.0 || pose.y &lt; 2.0 || pose.y &gt; 9.0;
+    Twist msg;
+    msg.linear.x = near_wall ? 1.0 : 2.0;
+    msg.angular.z = near_wall ? 1.5 : 0.0;
+    pub_-&gt;publish(msg);
+  }
+
+  rclcpp::Publisher&lt;Twist&gt;::SharedPtr pub_;
+  rclcpp::Subscription&lt;Pose&gt;::SharedPtr sub_;
+};
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared&lt;WallGuard&gt;());
+  rclcpp::shutdown();
+  return 0;
+}</pre>
+</div>
+<h2>What's new</h2>
+<dl><dt><code>create_subscription(Pose, '/turtle1/pose', self.on_pose, 10)</code></dt><dd>ROS calls <code>on_pose</code> with every new message. The type and the topic name must both match the publisher's, or nothing arrives.</dd>
+<dt>No timer</dt><dd>The incoming messages set the pace. Turtlesim sends its position about 60 times a second.</dd></dl>
+<h2>Register, build and run</h2>
+<pre data-f="Add to console_scripts in setup.py">'wall_guard = my_turtle.wall_guard:main',</pre>
+<pre data-f="Or in CMakeLists.txt for C++">add_executable(wall_guard src/wall_guard.cpp)
+target_link_libraries(wall_guard PUBLIC
+  rclcpp::rclcpp geometry_msgs::geometry_msgs turtlesim_msgs::turtlesim_msgs)
+
+install(TARGETS wall_guard DESTINATION lib/${PROJECT_NAME})</pre>
+<pre data-f="Terminal">colcon build --packages-select my_turtle
+source install/setup.bash
+ros2 run my_turtle wall_guard</pre>
+<div class="slot" data-c="ros2 run my_turtle wall_guard|ros2 topic echo /turtle1/pose|ros2 node list"></div>
+<div class="note"><b>Keep callbacks short.</b> A node runs one callback at a time by default. If one sleeps for two seconds, every other message waits for two seconds.</div>
+<div class="quiz" data-q="Your subscriber runs without errors but its callback is never called. What should you check first?" data-o="Whether the topic name and type match the publisher|Whether Python is up to date|Whether the queue size is large enough" data-a="0" data-w="A misspelled topic isn't an error in ROS: you simply subscribe to a topic nobody publishes on. ros2 topic info shows the publisher count."></div>
+</article>
+
+<article id="l-services" data-t="Call and offer services" data-p="Core nodes" data-m="25" data-d="Ask a node to do something once">
+<p class="lede">Topics are streams. When you want one thing done and an answer back, use a service.</p>
+<h2>Call one from the terminal</h2>
+<div class="slot" data-c="ros2 service list|ros2 interface show turtlesim_msgs/srv/SetPen|ros2 service call /turtle1/set_pen turtlesim_msgs/srv/SetPen &quot;{r: 255, g: 210, b: 63, width: 8, 'off': 0}&quot;|ros2 topic pub --once /turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 2.0}, angular: {z: 1.8}}&quot;|ros2 service call /clear std_srvs/srv/Empty"></div>
+<h2>Call one from Python</h2>
+<pre data-f="src/my_turtle/my_turtle/pen_client.py">import rclpy
+from rclpy.node import Node
+
+from turtlesim_msgs.srv import SetPen
+
+
+def main(args=None):
+    with rclpy.init(args=args):
+        node = Node('pen_client')
+        client = node.create_client(SetPen, '/turtle1/set_pen')
+        while not client.wait_for_service(timeout_sec=1.0):
+            node.get_logger().info('waiting for /turtle1/set_pen...')
+
+        request = SetPen.Request()
+        request.r, request.g, request.b = 255, 90, 60
+        request.width = 6
+
+        future = client.call_async(request)
+        rclpy.spin_until_future_complete(node, future)
+        node.get_logger().info('pen changed')
+
+
+if __name__ == '__main__':
+    main()</pre>
+<p><code>call_async</code> returns straight away with a <b>future</b>, a placeholder for an answer that hasn't arrived. <code>spin_until_future_complete</code> keeps the node running until it does.</p>
+<div class="note"><b>Never wait for a service inside a callback.</b> The answer is delivered by another callback, which can't run until yours finishes. Use <code>future.add_done_callback(...)</code> there instead.</div>
+<h2>Offer your own</h2>
+<p>This node counts seconds and lets anyone reset it. <code>Trigger</code> is a ready-made service type with an empty request.</p>
+<div class="tabs">
+<pre data-l="Python" data-f="src/my_turtle/my_turtle/reset_counter.py">import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+from std_srvs.srv import Trigger
+
+
+class ResetCounter(Node):
+
+    def __init__(self):
+        super().__init__('reset_counter')
+        self.count = 0
+        self.create_timer(1.0, self.tick)
+        self.srv = self.create_service(Trigger, 'reset_count', self.on_reset)
+
+    def tick(self):
+        self.count += 1
+
+    def on_reset(self, request, response):
+        response.success = True
+        response.message = f'count was {self.count}'
+        self.count = 0
+        return response
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(ResetCounter())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-l="C++" data-f="src/my_turtle_cpp/src/reset_counter.cpp">#include &lt;chrono&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+
+#include "rclcpp/rclcpp.hpp"
+#include "std_srvs/srv/trigger.hpp"
+
+using namespace std::chrono_literals;
+using std_srvs::srv::Trigger;
+
+class ResetCounter : public rclcpp::Node
+{
+public:
+  ResetCounter()
+  : Node("reset_counter")
+  {
+    timer_ = create_wall_timer(1s, [this] {++count_;});
+    srv_ = create_service&lt;Trigger&gt;(
+      "reset_count",
+      [this](
+        const std::shared_ptr&lt;Trigger::Request&gt;,
+        std::shared_ptr&lt;Trigger::Response&gt; response) {
+        response-&gt;success = true;
+        response-&gt;message = "count was " + std::to_string(count_);
+        count_ = 0;
+      });
+  }
+
+private:
+  int count_{0};
+  rclcpp::TimerBase::SharedPtr timer_;
+  rclcpp::Service&lt;Trigger&gt;::SharedPtr srv_;
+};
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared&lt;ResetCounter&gt;());
+  rclcpp::shutdown();
+  return 0;
+}</pre>
+</div>
+<pre data-f="Add to console_scripts in setup.py">'pen_client = my_turtle.pen_client:main',
+'reset_counter = my_turtle.reset_counter:main',</pre>
+<p>For the C++ version, add it to CMake as before and link <code>std_srvs::std_srvs</code>. The <a href="#executors">lesson on threads</a> shows why waiting inside a callback freezes a node.</p>
+<p>Build, source and run <code>reset_counter</code>, then call it from another terminal:</p>
+<pre data-f="Terminal">ros2 service call /reset_count std_srvs/srv/Trigger</pre>
+<pre data-f="Output">std_srvs.srv.Trigger_Response(success=True, message='count was 4')</pre>
+<div class="quiz" data-q="Which of these is a good fit for a service?" data-o="Streaming camera images|Driving across the building, which takes two minutes|Asking a map node to save its map to a file" data-a="2" data-w="It's a single, quick request with a clear answer. The drive is long and should be cancellable, so it suits an action."></div>
+</article>
+
+<article id="l-parameters" data-t="Add parameters" data-p="Core nodes" data-m="15" data-d="Change settings without editing code">
+<p class="lede">Speeds, limits and port names shouldn't be buried in code. Make them parameters and you can change them while the node runs.</p>
+<h2>Update the circle node</h2>
+<p>Replace <code>circle.py</code> with this version. The changes are the two <code>declare_parameter</code> lines and the way <code>tick</code> reads them.</p>
+<div class="tabs">
+<pre data-l="Python" data-f="src/my_turtle/my_turtle/circle.py">import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+from geometry_msgs.msg import Twist
+
+
+class Circle(Node):
+
+    def __init__(self):
+        super().__init__('circle')
+        self.declare_parameter('speed', 2.0)
+        self.declare_parameter('turn_rate', 1.0)
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.timer = self.create_timer(0.1, self.tick)
+
+    def tick(self):
+        msg = Twist()
+        msg.linear.x = self.get_parameter('speed').value
+        msg.angular.z = self.get_parameter('turn_rate').value
+        self.pub.publish(msg)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(Circle())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-l="C++" data-f="The changed parts of circle.cpp">Circle()
+: Node("circle")
+{
+  declare_parameter("speed", 2.0);
+  declare_parameter("turn_rate", 1.0);
+  pub_ = create_publisher&lt;geometry_msgs::msg::Twist&gt;("/turtle1/cmd_vel", 10);
+  timer_ = create_wall_timer(100ms, [this] {tick();});
+}
+
+void tick()
+{
+  geometry_msgs::msg::Twist msg;
+  msg.linear.x = get_parameter("speed").as_double();
+  msg.angular.z = get_parameter("turn_rate").as_double();
+  pub_-&gt;publish(msg);
+}</pre>
+</div>
+<p>The default value also sets the type. <code>2.0</code> makes a decimal parameter, so setting it to <code>3</code> is rejected. Write <code>3.0</code>.</p>
+<h2>Set them at start, or live</h2>
+<pre data-f="Terminal 1">ros2 run my_turtle circle --ros-args -p speed:=1.0</pre>
+<pre data-f="Terminal 2">ros2 param list /circle
+ros2 param set /circle speed 3.0
+ros2 param dump /circle</pre>
+<p>Because <code>tick</code> reads the parameter every time, a change shows immediately. Try it here, on your node and on turtlesim's own background color:</p>
+<div class="slot" data-c="ros2 run my_turtle circle|ros2 param set /circle speed 4.0|ros2 param set /circle turn_rate 3.0|ros2 param set /turtlesim background_g 160|ros2 param list"></div>
+<h2>Keep settings in a file</h2>
+<pre data-f="circle.yaml">/circle:
+  ros__parameters:
+    speed: 1.5
+    turn_rate: 0.8</pre>
+<pre data-f="Terminal">ros2 run my_turtle circle --ros-args --params-file circle.yaml</pre>
+<p>Note the double underscore in <code>ros__parameters</code>.</p>
+<div class="quiz" data-q="You read a parameter once in __init__ and store it. What happens after ros2 param set?" data-o="The node uses the new value immediately|The parameter changes, but the node keeps using the old stored value|The node restarts" data-a="1" data-w="Setting succeeds, but your stored copy doesn't change. Read it where you use it, or register a callback with add_on_set_parameters_callback."></div>
+</article>
+
+<article id="l-launch" data-t="Start everything with launch" data-p="Core nodes" data-m="15" data-d="One command for the whole system">
+<p class="lede">Real robots run dozens of nodes. A launch file starts them all, with their settings, from one command.</p>
+<h2>Write the launch file</h2>
+<p>Make a <code>launch</code> folder next to <code>setup.py</code>.</p>
+<pre data-f="src/my_turtle/launch/demo_launch.py">from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        DeclareLaunchArgument('speed', default_value='2.0'),
+        Node(package='turtlesim', executable='turtlesim_node', name='turtlesim'),
+        Node(
+            package='my_turtle',
+            executable='circle',
+            name='circle',
+            output='screen',
+            parameters=[{
+                'speed': LaunchConfiguration('speed'),
+                'turn_rate': 1.0,
+            }],
+        ),
+    ])</pre>
+<h2>Install it with the package</h2>
+<p>Python packages only install what <code>setup.py</code> lists, so add one line to <code>data_files</code>.</p>
+<pre data-f="src/my_turtle/setup.py">data_files=[
+    ('share/ament_index/resource_index/packages',
+        ['resource/' + package_name]),
+    ('share/' + package_name, ['package.xml']),
+    ('share/' + package_name + '/launch', ['launch/demo_launch.py']),
+],</pre>
+<h2>Run it</h2>
+<pre data-f="Terminal">colcon build --packages-select my_turtle
+source install/setup.bash
+ros2 launch my_turtle demo_launch.py speed:=1.0</pre>
+<p>Ctrl+C stops every node together.</p>
+<h2>Reuse nodes by renaming their topics</h2>
+<p>A node written for one topic can be pointed at another without changing its code. This is called <b>remapping</b>. Here the circle node drives a second turtle:</p>
+<pre data-f="Another entry in the launch file">Node(
+    package='my_turtle',
+    executable='circle',
+    name='circle_leo',
+    remappings=[('/turtle1/cmd_vel', '/leo/cmd_vel')],
+),</pre>
+<div class="quiz" data-q="ros2 launch says your launch file was not found in the package. What did you probably miss?" data-o="Adding it to data_files in setup.py, then building|Making it executable|Starting turtlesim first" data-a="0" data-w="ros2 launch looks in the installed package, so the file must be listed in data_files and built."></div>
+</article>
+
+<article id="l-interfaces" data-t="Define your own messages" data-p="Core nodes" data-m="15" data-d="Create a custom action type">
+<p class="lede">Use the standard messages whenever one fits. When none does, describe your own in a small text file. You need one for the next lesson.</p>
+<h2>Create an interface package</h2>
+<p>Interfaces go in their own package, and it has to be a CMake package even when all your nodes are Python.</p>
+<pre data-f="Terminal">cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_interfaces
+mkdir my_interfaces/action</pre>
+<h2>Describe the data</h2>
+<pre data-f="src/my_interfaces/action/DriveTo.action"># Goal
+float32 x
+float32 y
+---
+# Result
+float32 final_distance
+---
+# Feedback
+float32 distance_left</pre>
+<p>Each line is a type and a name. The number of <code>---</code> separators depends on what you're defining:</p>
+<dl><dt><code>.msg</code> in <code>msg/</code></dt><dd>One part, no separator.</dd><dt><code>.srv</code> in <code>srv/</code></dt><dd>Request, then response.</dd><dt><code>.action</code> in <code>action/</code></dt><dd>Goal, then result, then feedback.</dd></dl>
+<h2>Generate the code</h2>
+<pre data-f="CMakeLists.txt, below find_package(ament_cmake REQUIRED)">find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "action/DriveTo.action"
+)</pre>
+<pre data-f="package.xml, above &lt;export&gt;">&lt;buildtool_depend>rosidl_default_generators&lt;/buildtool_depend>
+&lt;exec_depend>rosidl_default_runtime&lt;/exec_depend>
+&lt;member_of_group>rosidl_interface_packages&lt;/member_of_group></pre>
+<pre data-f="Terminal">cd ~/ros2_ws
+colcon build --packages-select my_interfaces
+source install/setup.bash
+ros2 interface show my_interfaces/action/DriveTo</pre>
+<p>If the last command prints your file, both Python and C++ can now use it.</p>
+<div class="quiz" data-q="How many --- lines does a .srv file have?" data-o="None|One|Two" data-a="1" data-w="One, between the request and the response. An action has two, because it has three parts."></div>
+</article>
+
+<article id="l-actions" data-t="Write an action" data-p="Core nodes" data-m="30" data-d="Drive to a target, with progress and cancel">
+<p class="lede">This is the node to understand best, because most robot behavior is built this way: a node that drives the turtle to any point, reports the distance left, and stops if you cancel.</p>
+<h2>Keep the math separate</h2>
+<p>Put the steering in a plain function with no ROS in it. You can then test it without starting a robot, which you'll do in the <a href="#testing">testing lesson</a>.</p>
+<pre data-f="src/my_turtle/my_turtle/steering.py">"""Steering math with no ROS in it, so it can be tested in milliseconds."""
+import math
+
+
+def wrap(angle):
+    """Return the same angle in the range -pi to pi."""
+    return math.atan2(math.sin(angle), math.cos(angle))
+
+
+def drive_command(x, y, theta, goal_x, goal_y, max_speed=2.0):
+    """Return (linear, angular, distance) that steers a robot to the goal."""
+    dx, dy = goal_x - x, goal_y - y
+    distance = math.hypot(dx, dy)
+    error = wrap(math.atan2(dy, dx) - theta)
+    linear = min(1.5 * distance, max_speed) if abs(error) &lt; 0.5 else 0.0
+    return linear, 4.0 * error, distance</pre>
+<h2>Write the server</h2>
+<pre data-f="src/my_turtle/my_turtle/drive_server.py">import time
+
+import rclpy
+from rclpy.action import ActionServer, CancelResponse
+from rclpy.callback_groups import ReentrantCallbackGroup
+from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
+from rclpy.node import Node
+
+from geometry_msgs.msg import Twist
+from my_interfaces.action import DriveTo
+from my_turtle.steering import drive_command
+from turtlesim_msgs.msg import Pose
+
+
+class DriveServer(Node):
+
+    def __init__(self):
+        super().__init__('drive_server')
+        group = ReentrantCallbackGroup()
+        self.pose = None
+        self.pub = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.sub = self.create_subscription(
+            Pose, '/turtle1/pose', self.on_pose, 10, callback_group=group)
+        self.server = ActionServer(
+            self, DriveTo, 'drive_to', self.execute,
+            cancel_callback=lambda goal: CancelResponse.ACCEPT,
+            callback_group=group)
+
+    def on_pose(self, pose):
+        self.pose = pose
+
+    def execute(self, goal_handle):
+        goal = goal_handle.request
+        result = DriveTo.Result()
+        while rclpy.ok():
+            if self.pose is None:          # no position received yet
+                time.sleep(0.05)
+                continue
+            pose = self.pose
+            linear, angular, distance = drive_command(
+                pose.x, pose.y, pose.theta, goal.x, goal.y)
+            result.final_distance = distance
+
+            if goal_handle.is_cancel_requested:
+                self.pub.publish(Twist())  # all zeros: stop
+                goal_handle.canceled()
+                return result
+            if distance &lt; 0.1:
+                self.pub.publish(Twist())
+                goal_handle.succeed()
+                return result
+
+            cmd = Twist()
+            cmd.linear.x, cmd.angular.z = linear, angular
+            self.pub.publish(cmd)
+
+            goal_handle.publish_feedback(DriveTo.Feedback(distance_left=distance))
+            time.sleep(0.05)
+        return result
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(DriveServer(), executor=MultiThreadedExecutor())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<h2>How the steering works</h2>
+<ol><li><code>atan2(dy, dx)</code> gives the direction to the target.</li><li>Subtracting the turtle's heading gives the error: how far it needs to turn.</li><li><code>wrap</code> keeps that error between −180° and 180°, so the turtle always turns the short way round.</li><li>It turns in proportion to the error, and only drives forward when it is roughly facing the target.</li></ol>
+<p>Commanding in proportion to the error is called <b>proportional control</b>. It's the P in PID, and the simplest useful controller in robotics.</p>
+<h2>Why two extra pieces are needed</h2>
+<p><code>execute</code> runs for several seconds. With the default setup, it would block <code>on_pose</code> and the turtle would never learn that it had moved. <code>MultiThreadedExecutor</code> provides several threads, and <code>ReentrantCallbackGroup</code> allows these callbacks to overlap.</p>
+<h2>Build and send a goal</h2>
+<pre data-f="Add to package.xml">&lt;depend>my_interfaces&lt;/depend></pre>
+<pre data-f="Add to console_scripts in setup.py">'drive_server = my_turtle.drive_server:main',</pre>
+<pre data-f="Terminal 1">cd ~/ros2_ws
+colcon build
+source install/setup.bash
+ros2 run my_turtle drive_server</pre>
+<pre data-f="Terminal 2">source ~/ros2_ws/install/setup.bash
+ros2 action send_goal /drive_to my_interfaces/action/DriveTo "{x: 8.0, y: 8.0}" --feedback</pre>
+<p>Press Ctrl+C in the second terminal while the turtle is moving to cancel the goal. Here, use the stop button:</p>
+<div class="slot" data-c="ros2 run my_turtle drive_server|ros2 action send_goal /drive_to my_interfaces/action/DriveTo &quot;{x: 9.0, y: 9.0}&quot; --feedback|ros2 action send_goal /drive_to my_interfaces/action/DriveTo &quot;{x: 2.0, y: 3.0}&quot;|ros2 action list -t"></div>
+<div class="try"><h3>Your turn</h3><p>Write a client node that visits four corners in order. Send the next goal when the result of the last one arrives. You'll need <code>ActionClient</code> from <code>rclpy.action</code>, <code>send_goal_async</code> and <code>get_result_async</code>.</p></div>
+<div class="quiz" data-q="Why does the server need a multi-threaded executor?" data-o="To drive faster|So position updates keep arriving while execute is running|Because actions only work with threads" data-a="1" data-w="With one thread, the long execute callback would block on_pose, and the distance would never change."></div>
+</article>
+
+<article id="l-qos" data-t="Match quality of service" data-p="Production skills" data-m="15" data-d="Fix the “no messages” mystery">
+<p class="lede">You will meet this one: the topic exists, the type is right, and no messages arrive. The cause is often <b>quality of service</b>, or QoS.</p>
+<h2>Two settings matter most</h2>
+<dl><dt>Reliability</dt><dd><b>Reliable</b> resends lost messages. <b>Best effort</b> doesn't, so data stays fresh on poor Wi-Fi. Many sensor drivers use best effort.</dd>
+<dt>Durability</dt><dd><b>Transient local</b> keeps the latest messages for nodes that join late, which suits maps that are published once. <b>Volatile</b> doesn't.</dd></dl>
+<h2>Will they connect?</h2>
+<p>The publisher makes an offer and the subscriber makes a demand. They connect only if the offer is at least as strong as the demand.</p>
+<div class="qos"><fieldset><legend>Publisher offers</legend><label>Reliability<select id="pr"><option value="1">Reliable</option><option value="0" selected>Best effort</option></select></label><label>Durability<select id="pd"><option value="0">Volatile</option><option value="1">Transient local</option></select></label></fieldset><fieldset><legend>Subscriber demands</legend><label>Reliability<select id="sr"><option value="1">Reliable</option><option value="0">Best effort</option></select></label><label>Durability<select id="sd"><option value="0">Volatile</option><option value="1">Transient local</option></select></label></fieldset><p id="qr" role="status"></p></div>
+<h2>Subscribe to a sensor safely</h2>
+<p>Passing a number such as <code>10</code> means a reliable, volatile queue of 10. For sensors, pass the ready-made sensor profile. It uses best effort, so it connects to any driver.</p>
+<pre data-f="src/my_turtle/my_turtle/qos_listener.py">import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+
+from turtlesim_msgs.msg import Pose
+
+
+class PoseLogger(Node):
+
+    def __init__(self):
+        super().__init__('pose_logger')
+        self.sub = self.create_subscription(
+            Pose, '/turtle1/pose', self.on_pose, qos_profile_sensor_data)
+
+    def on_pose(self, pose):
+        self.get_logger().info(
+            f'x={pose.x:.2f} y={pose.y:.2f}', throttle_duration_sec=1.0)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(PoseLogger())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<h2>Find a mismatch</h2>
+<pre data-f="Terminal">ros2 topic info /turtle1/pose --verbose</pre>
+<p>This lists the QoS of every publisher and subscriber. ROS also prints a warning when it finds a mismatch, so read your node's output:</p>
+<pre data-f="Output">[WARN] New publisher discovered on topic '/chat', offering incompatible QoS.
+No messages will be received from it. Last incompatible policy: RELIABILITY</pre>
+<div class="quiz" data-q="A lidar driver publishes best effort. Your subscriber uses the default of 10. What happens?" data-o="It works, but slowly|Nothing arrives, because reliable was demanded and best effort offered|The driver switches to reliable" data-a="1" data-w="Use qos_profile_sensor_data in your subscriber and the messages will arrive."></div>
+</article>
+
+<article id="l-executors" data-t="Control threads and timing" data-p="Production skills" data-m="25" data-d="Executors, callback groups, deadlocks">
+<p class="lede">A node that works on your desk can freeze or stutter under load. When that happens, look first at how its callbacks share threads.</p>
+<h2>The rules</h2>
+<dl><dt>An executor runs your callbacks</dt><dd><code>spin</code> is an executor loop. With the default one there is a single thread, so callbacks run strictly one after another.</dd>
+<dt>Callback groups say what may overlap</dt><dd>In a <b>mutually exclusive</b> group only one callback runs at a time. In a <b>reentrant</b> group they may all overlap. Everything you create goes in one mutually exclusive group unless you say otherwise.</dd>
+<dt>You need both for parallel work</dt><dd>A multi-threaded executor changes nothing if all your callbacks are still in the default group.</dd></dl>
+<h2>Measure the problem</h2>
+<p>This node has a 100 Hz control timer and a slow job that blocks for 0.3 seconds. It reports the longest gap between control ticks.</p>
+<pre data-f="src/my_turtle/my_turtle/starvation.py">import sys
+import time
+
+import rclpy
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
+from rclpy.executors import (
+    ExternalShutdownException, MultiThreadedExecutor, SingleThreadedExecutor)
+from rclpy.node import Node
+
+
+class Starvation(Node):
+
+    def __init__(self):
+        super().__init__('starvation')
+        self.last = time.monotonic()
+        self.worst = 0.0
+        self.create_timer(
+            0.01, self.control, callback_group=MutuallyExclusiveCallbackGroup())
+        self.create_timer(
+            1.0, self.slow_work, callback_group=MutuallyExclusiveCallbackGroup())
+        self.create_timer(3.0, self.report)
+
+    def control(self):              # should run every 10 ms
+        now = time.monotonic()
+        self.worst = max(self.worst, now - self.last)
+        self.last = now
+
+    def slow_work(self):            # stands in for a file write or slow request
+        time.sleep(0.3)
+
+    def report(self):
+        self.get_logger().info(f'longest gap: {self.worst * 1000:.0f} ms')
+        self.worst = 0.0
+
+
+def main():
+    threaded = '--threads' in sys.argv
+    try:
+        with rclpy.init():
+            executor = MultiThreadedExecutor() if threaded else SingleThreadedExecutor()
+            executor.add_node(Starvation())
+            executor.spin()
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<p>Register it, build, and run it with and without <code>--threads</code>. We got:</p>
+<div class="bars"><div><span>One thread</span><i style="width:100%"></i><b>303 to 319 ms</b></div><div><span>Several threads</span><i style="width:6%"></i><b>14 to 26 ms</b></div></div>
+<p>At 1 m/s, a 300 ms gap means the robot travels 30 cm without control. Even the better figure misses the 10 ms target, and your numbers will vary with the computer. This is a big part of why tight control loops are usually written in C++.</p>
+<h2>The classic deadlock</h2>
+<pre data-f="Broken: this freezes the node">def on_timer(self):
+    response = self.client.call(request)   # never returns</pre>
+<p>The reply is delivered by a callback, but the only thread is busy inside this one. In our test the node froze so firmly that it ignored an ordinary stop signal. Calling <code>rclpy.spin_until_future_complete</code> here fails too: on Lyrical it raises <code>Executor is already spinning</code>. The simplest fix is not to wait:</p>
+<pre data-f="Fixed">def on_timer(self):
+    future = self.client.call_async(request)
+    future.add_done_callback(self.on_reply)
+
+def on_reply(self, future):
+    self.get_logger().info(f'{future.result()}')</pre>
+<h2>In C++</h2>
+<pre data-f="Two groups, several threads">// in the constructor
+slow_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+slow_timer_ = create_wall_timer(1s, [this] {slow_work();}, slow_group_);
+
+// in main
+rclcpp::executors::MultiThreadedExecutor executor;
+executor.add_node(node);
+executor.spin();</pre>
+<p>Once callbacks overlap, shared data needs a <code>std::mutex</code> or <code>std::atomic</code>. Lyrical also adds <code>EventsCBGExecutor</code>, which its release notes say uses 10 to 15% less CPU than the older executors.</p>
+<div class="quiz" data-q="You switch to a MultiThreadedExecutor, but your callbacks still never overlap. Why?" data-o="The computer has too few cores|They are all in the node's default mutually exclusive group|Timers can't run in parallel" data-a="1" data-w="Extra threads only help callbacks that are allowed to overlap. Put them in separate groups, or in a reentrant one."></div>
+</article>
+
+<article id="l-lifecycle" data-t="Build a safety node" data-p="Production skills" data-m="35" data-d="Lifecycle, components and a watchdog in C++">
+<p class="lede">Something should always sit between your clever software and the motors. You'll build a speed limiter that also stops the robot when commands stop arriving, using the structure found in production C++ nodes.</p>
+<h2>Two patterns in one node</h2>
+<dl><dt>Lifecycle node</dt><dd>It has explicit states. <b>Configure</b> loads settings and opens hardware, <b>activate</b> allows output, <b>deactivate</b> stops it. A supervisor can then start a whole robot in order and know that each part is ready. Nav2 works this way.</dd>
+<dt>Component</dt><dd>The node is built as a library, so several can be loaded into one process. Large messages such as images can then pass between them without being copied through the network layer.</dd></dl>
+<h2>Create the package</h2>
+<pre data-f="Terminal">cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 speed_limiter \
+  --dependencies rclcpp rclcpp_lifecycle rclcpp_components geometry_msgs
+cd speed_limiter
+mkdir -p include/speed_limiter src launch test</pre>
+<h2>Write it</h2>
+<p>The arithmetic goes in its own header with no ROS in it, so the next lesson can test it alone.</p>
+<pre data-f="include/speed_limiter/limits.hpp">#pragma once
+#include &lt;algorithm&gt;
+
+namespace speed_limiter
+{
+/// Keep a value between -limit and +limit.
+inline double clamp_speed(double value, double limit)
+{
+  return std::clamp(value, -limit, limit);
+}
+}  // namespace speed_limiter</pre>
+<pre data-f="src/limiter.cpp">#include &lt;chrono&gt;
+#include &lt;memory&gt;
+
+#include "geometry_msgs/msg/twist.hpp"
+#include "rclcpp_components/register_node_macro.hpp"
+#include "rclcpp_lifecycle/lifecycle_node.hpp"
+#include "speed_limiter/limits.hpp"
+
+using namespace std::chrono_literals;
+using geometry_msgs::msg::Twist;
+
+namespace speed_limiter
+{
+class Limiter : public rclcpp_lifecycle::LifecycleNode
+{
+public:
+  explicit Limiter(const rclcpp::NodeOptions &amp; options)
+  : LifecycleNode("speed_limiter", options)
+  {
+    declare_parameter("max_linear", 0.5);
+    declare_parameter("max_angular", 1.0);
+  }
+
+  // Get everything ready, but don't move anything yet.
+  CallbackReturn on_configure(const rclcpp_lifecycle::State &amp;) override
+  {
+    max_linear_ = get_parameter("max_linear").as_double();
+    max_angular_ = get_parameter("max_angular").as_double();
+    if (max_linear_ &lt;= 0.0 || max_angular_ &lt;= 0.0) {
+      RCLCPP_ERROR(get_logger(), "limits must be above zero");
+      return CallbackReturn::FAILURE;
+    }
+    pub_ = create_publisher&lt;Twist&gt;("cmd_vel", 10);
+    sub_ = create_subscription&lt;Twist&gt;(
+      "cmd_vel_raw", 10, [this](const Twist &amp; msg) {on_command(msg);});
+    watchdog_ = create_wall_timer(100ms, [this] {check_timeout();});
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_deactivate(const rclcpp_lifecycle::State &amp; state) override
+  {
+    pub_-&gt;publish(Twist());   // stop the robot before going quiet
+    return LifecycleNode::on_deactivate(state);
+  }
+
+  CallbackReturn on_cleanup(const rclcpp_lifecycle::State &amp;) override
+  {
+    watchdog_.reset();
+    sub_.reset();
+    pub_.reset();
+    return CallbackReturn::SUCCESS;
+  }
+
+private:
+  void on_command(const Twist &amp; msg)
+  {
+    if (!pub_-&gt;is_activated()) {return;}
+    last_command_ = now();
+    moving_ = true;
+    Twist safe;
+    safe.linear.x = clamp_speed(msg.linear.x, max_linear_);
+    safe.angular.z = clamp_speed(msg.angular.z, max_angular_);
+    pub_-&gt;publish(safe);
+  }
+
+  // If commands stop arriving, stop the robot.
+  void check_timeout()
+  {
+    if (pub_-&gt;is_activated() &amp;&amp; moving_ &amp;&amp; now() - last_command_ &gt; 500ms) {
+      RCLCPP_WARN(get_logger(), "commands stopped arriving, stopping");
+      pub_-&gt;publish(Twist());
+      moving_ = false;
+    }
+  }
+
+  double max_linear_{0.0}, max_angular_{0.0};
+  bool moving_{false};
+  rclcpp::Time last_command_{0, 0, RCL_ROS_TIME};
+  rclcpp_lifecycle::LifecyclePublisher&lt;Twist&gt;::SharedPtr pub_;
+  rclcpp::Subscription&lt;Twist&gt;::SharedPtr sub_;
+  rclcpp::TimerBase::SharedPtr watchdog_;
+};
+}  // namespace speed_limiter
+
+RCLCPP_COMPONENTS_REGISTER_NODE(speed_limiter::Limiter)</pre>
+<h2>Build it as a component</h2>
+<p>This is the whole file. The last block is for the next lesson, so leave it out until you have written the tests.</p>
+<pre data-f="CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
+project(speed_limiter)
+
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 20)
+endif()
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+find_package(ament_cmake REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rclcpp_components REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+
+add_library(limiter SHARED src/limiter.cpp)
+target_include_directories(limiter PUBLIC include)
+target_link_libraries(limiter PUBLIC
+  rclcpp::rclcpp
+  rclcpp_components::component
+  rclcpp_lifecycle::rclcpp_lifecycle
+  geometry_msgs::geometry_msgs)
+
+# Builds a normal program too, so ros2 run still works
+rclcpp_components_register_node(limiter
+  PLUGIN "speed_limiter::Limiter"
+  EXECUTABLE speed_limiter)
+
+install(TARGETS limiter
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin)
+
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(launch_testing_ament_cmake REQUIRED)
+  ament_add_gtest(test_limits test/test_limits.cpp)
+  target_include_directories(test_limits PRIVATE include)
+  add_launch_test(test/test_limiter_launch.py)
+endif()
+
+ament_package()</pre>
+<h2>Load it into a container</h2>
+<pre data-f="launch/bringup_launch.py">from launch import LaunchDescription
+from launch_ros.actions import ComposableNodeContainer
+from launch_ros.descriptions import ComposableNode
+
+
+def generate_launch_description():
+    return LaunchDescription([
+        ComposableNodeContainer(
+            name='drive_container', namespace='',
+            package='rclcpp_components', executable='component_container',
+            composable_node_descriptions=[
+                ComposableNode(
+                    package='speed_limiter',
+                    plugin='speed_limiter::Limiter',
+                    name='speed_limiter',
+                    parameters=[{'max_linear': 1.0}],
+                    remappings=[('cmd_vel', '/turtle1/cmd_vel')],
+                    extra_arguments=[{'use_intra_process_comms': True}],
+                ),
+            ]),
+    ])</pre>
+<p>Start turtlesim and the launch file, then move the node through its states by hand:</p>
+<pre data-f="Terminal">ros2 lifecycle set /speed_limiter configure
+ros2 lifecycle set /speed_limiter activate
+ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 3.0}, angular: {z: 0.5}}"</pre>
+<p>You asked for 3 m/s and the turtle does 1. Stop the publisher and the node prints <code>commands stopped arriving, stopping</code>.</p>
+<div class="note"><b>Worth raising in an interview:</b> this is a software limit, not a certified safety system. On real robots an emergency stop cuts motor power in hardware, whatever the software is doing.</div>
+<div class="quiz" data-q="Why does the limiter stop the robot when commands stop arriving, instead of repeating the last one?" data-o="It saves network traffic|If the planner crashes, the last command could drive the robot into something|Twist messages expire" data-a="1" data-w="Silence usually means something has failed. The safe response is to stop."></div>
+</article>
+
+<article id="l-testing" data-t="Test it and add CI" data-p="Production skills" data-m="30" data-d="pytest, GoogleTest, launch tests, GitHub Actions">
+<p class="lede">Tests are what separate a class project from work a team can merge. Aim for many fast tests of plain logic, and a few that start real nodes.</p>
+<h2>Test the logic without ROS</h2>
+<p>You kept the steering math out of the node in the action lesson. That makes these tests run in milliseconds.</p>
+<pre data-f="src/my_turtle/test/test_steering.py">import math
+
+import pytest
+
+from my_turtle.steering import drive_command, wrap
+
+
+def test_drives_straight_at_a_goal_ahead():
+    linear, angular, distance = drive_command(0, 0, 0, 5, 0)
+    assert linear == 2.0
+    assert angular == pytest.approx(0.0)
+    assert distance == pytest.approx(5.0)
+
+
+def test_turns_on_the_spot_when_facing_away():
+    linear, _, _ = drive_command(0, 0, math.pi, 5, 0)
+    assert linear == 0.0
+
+
+@pytest.mark.parametrize('angle, expected', [
+    (0.0, 0.0),
+    (1.5 * math.pi, -0.5 * math.pi),
+    (-1.5 * math.pi, 0.5 * math.pi),
+])
+def test_wrap_takes_the_short_way_round(angle, expected):
+    assert wrap(angle) == pytest.approx(expected)</pre>
+<pre data-f="src/speed_limiter/test/test_limits.cpp">#include &lt;gtest/gtest.h&gt;
+
+#include "speed_limiter/limits.hpp"
+
+using speed_limiter::clamp_speed;
+
+TEST(ClampSpeed, LeavesSafeValuesAlone)
+{
+  EXPECT_DOUBLE_EQ(clamp_speed(0.3, 0.5), 0.3);
+}
+
+TEST(ClampSpeed, LimitsBothDirections)
+{
+  EXPECT_DOUBLE_EQ(clamp_speed(9.0, 0.5), 0.5);
+  EXPECT_DOUBLE_EQ(clamp_speed(-9.0, 0.5), -0.5);
+}</pre>
+<h2>Test a running node</h2>
+<p>A launch test starts the real program, talks to it over topics and checks what comes back. This one covers both promises the limiter makes.</p>
+<pre data-f="src/speed_limiter/test/test_limiter_launch.py">import time
+import unittest
+
+from geometry_msgs.msg import Twist
+from launch import LaunchDescription
+from launch_ros.actions import LifecycleNode
+import launch_testing.actions
+import rclpy
+
+
+def generate_test_description():
+    return LaunchDescription([
+        LifecycleNode(
+            package='speed_limiter', executable='speed_limiter',
+            name='speed_limiter', namespace='', autostart=True,
+            parameters=[{'max_linear': 0.5}]),
+        launch_testing.actions.ReadyToTest(),
+    ])
+
+
+class TestLimiter(unittest.TestCase):
+
+    def setUp(self):
+        rclpy.init()
+        self.node = rclpy.create_node('test_limiter')
+        self.received = []
+        self.pub = self.node.create_publisher(Twist, 'cmd_vel_raw', 10)
+        self.sub = self.node.create_subscription(
+            Twist, 'cmd_vel', self.received.append, 10)
+
+    def tearDown(self):
+        self.node.destroy_node()
+        rclpy.shutdown()
+
+    def wait_for(self, condition, publish=None, timeout=10.0):
+        end = time.monotonic() + timeout
+        while time.monotonic() &lt; end:
+            if publish is not None:
+                self.pub.publish(publish)
+            rclpy.spin_once(self.node, timeout_sec=0.05)
+            if self.received and condition(self.received[-1]):
+                return True
+        return False
+
+    def test_limits_speed_then_stops_when_commands_stop(self):
+        fast = Twist()
+        fast.linear.x = 3.0
+        self.assertTrue(self.wait_for(lambda m: m.linear.x == 0.5, fast))
+        self.assertTrue(self.wait_for(lambda m: m.linear.x == 0.0))</pre>
+<p>Notice that it waits for a condition with a time limit. It never sleeps for a fixed time and hopes. Fixed sleeps make tests fail at random on slower machines.</p>
+<h2>Run them</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+colcon build
+source install/setup.bash
+colcon test --packages-select speed_limiter
+colcon test --packages-select my_turtle --pytest-args -k steering
+colcon test-result --verbose</pre>
+<p>Without the <code>-k steering</code> filter, <code>my_turtle</code> also runs the style checks that <code>ros2 pkg create</code> adds. Expect them to ask for copyright headers and docstrings.</p>
+<p>Add the test dependencies to <code>speed_limiter/package.xml</code>:</p>
+<pre data-f="package.xml">&lt;test_depend>ament_cmake_gtest&lt;/test_depend>
+&lt;test_depend>launch_testing_ament_cmake&lt;/test_depend>
+&lt;test_depend>launch_ros&lt;/test_depend>
+&lt;test_depend>rclpy&lt;/test_depend></pre>
+<h2>Run them on every push</h2>
+<p>With this file in your repository, GitHub builds and tests each change. A passing badge in the README tells a reviewer your project works before they read any code.</p>
+<pre data-f=".github/workflows/ci.yml">name: CI
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: osrf/ros:lyrical-desktop
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install -i --from-path src --rosdistro lyrical -y
+      - name: Build and test
+        run: |
+          source /opt/ros/lyrical/setup.bash
+          colcon build
+          source install/setup.bash
+          colcon test
+          colcon test-result --verbose</pre>
+<p>This assumes your packages sit in <code>src/</code> at the top of the repository.</p>
+<div class="quiz" data-q="Which test would you write first for a node that follows a path?" data-o="A full simulation run|Unit tests of the function that turns a position error into a velocity|A test that the node's name is correct" data-a="1" data-w="Most bugs are in the logic, and pure functions are fast to test and never flaky. Add a few launch and simulation tests on top."></div>
+</article>
+
+<article id="l-debug" data-t="Record and debug" data-p="Production skills" data-m="15" data-d="Bags, logs and a checklist">
+<p class="lede">Debugging appears in 26 of the 36 job openings we checked. Robots fail in ways that are hard to repeat, so the core skill is to record what happened and replay it at your desk.</p>
+<h2>Record and replay a bag</h2>
+<pre data-f="Terminal">ros2 bag record -o my_run --topics /turtle1/cmd_vel /turtle1/pose
+# Ctrl+C to stop
+ros2 bag info my_run
+ros2 bag play my_run</pre>
+<p>Playing a bag publishes the recorded messages again with the original timing. Your nodes can't tell the difference, so you can test new code against yesterday's sensor data.</p>
+<h2>Log with levels</h2>
+<pre data-f="Inside a node">self.get_logger().debug('details, hidden by default')
+self.get_logger().info('normal progress')
+self.get_logger().warning('odd, but still running')
+self.get_logger().error('something failed')
+self.get_logger().info('not too often', throttle_duration_sec=1.0)</pre>
+<pre data-f="Terminal">ros2 run my_turtle circle --ros-args --log-level debug</pre>
+<h2>When nothing happens</h2>
+<ol><li><code>ros2 node list</code>: is the node running?</li><li><code>ros2 topic info</code>: does the topic have at least one publisher and one subscriber?</li><li><code>ros2 topic hz</code>: are messages flowing?</li><li><code>ros2 topic echo</code>: do the values make sense?</li><li><code>ros2 topic info --verbose</code>: do the QoS settings match?</li><li><code>ros2 doctor</code>: is something wrong with the setup itself?</li></ol>
+<h2>See it</h2>
+<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both come with the desktop install.</p>
+<h2>When a C++ node crashes</h2>
+<pre data-f="Terminal">colcon build --packages-select my_turtle_cpp --cmake-args -DCMAKE_BUILD_TYPE=Debug
+ros2 run --prefix 'gdb -ex run --args' my_turtle_cpp circle</pre>
+<p>When it stops, type <code>bt</code> to see the chain of calls that led there.</p>
+<div class="quiz" data-q="A robot misbehaved once, in the field. What helps most afterwards?" data-o="A bag recorded during the run|A faster computer|Running it again and hoping" data-a="0" data-w="With a bag you can replay the exact inputs until you find the cause."></div>
+</article>
+
+<article id="l-tf" data-t="Track positions with tf2" data-p="Real robots" data-m="20" data-d="Where is the cup, seen from the gripper?">
+<p class="lede">A camera sees a cup 40 cm ahead of <em>the camera</em>. The gripper needs to know where it is from <em>the gripper</em>. The tf2 library does that conversion.</p>
+<h2>A robot is a tree of frames</h2>
+<figure class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="Frame tree: map to odom to base_link, which connects to laser, camera and gripper"><g class="ln"><path d="M130 125H190M290 125H350M450 125L505 45M450 125H505M450 125L505 205"/></g><g class="nd"><rect x="30" y="103" width="100" height="44" rx="8"/><rect x="190" y="103" width="100" height="44" rx="8"/><rect x="350" y="103" width="100" height="44" rx="8" class="hot"/><rect x="505" y="23" width="110" height="44" rx="8"/><rect x="505" y="103" width="110" height="44" rx="8"/><rect x="505" y="183" width="110" height="44" rx="8"/></g><g class="tx"><text x="80" y="130">map</text><text x="240" y="130">odom</text><text x="400" y="130" class="on">base_link</text><text x="560" y="50">laser</text><text x="560" y="130">camera</text><text x="560" y="210">gripper</text></g></svg><figcaption>A typical mobile robot. Each line is a <b>transform</b>: the position and rotation of one frame relative to its parent. Give tf2 the individual lines and it works out the path between any two frames.</figcaption></figure>
+<h2>Broadcast the turtle's frame</h2>
+<pre data-f="src/my_turtle/my_turtle/frame_publisher.py">import math
+
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+
+from geometry_msgs.msg import TransformStamped
+from tf2_ros import TransformBroadcaster
+from turtlesim_msgs.msg import Pose
+
+
+class FramePublisher(Node):
+
+    def __init__(self):
+        super().__init__('frame_publisher')
+        self.broadcaster = TransformBroadcaster(self)
+        self.sub = self.create_subscription(
+            Pose, '/turtle1/pose', self.on_pose, 10)
+
+    def on_pose(self, pose):
+        t = TransformStamped()
+        t.header.stamp = self.get_clock().now().to_msg()
+        t.header.frame_id = 'world'
+        t.child_frame_id = 'turtle1'
+        t.transform.translation.x = pose.x
+        t.transform.translation.y = pose.y
+        t.transform.rotation.z = math.sin(pose.theta / 2.0)
+        t.transform.rotation.w = math.cos(pose.theta / 2.0)
+        self.broadcaster.sendTransform(t)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(FramePublisher())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<p>The last two transform lines are a <b>quaternion</b>, the four-number way ROS stores rotation. For a robot on flat ground only <code>z</code> and <code>w</code> are used, and the half-angle formula shown is all you need.</p>
+<h2>Look it up</h2>
+<pre data-f="Add to console_scripts in setup.py">'frame_publisher = my_turtle.frame_publisher:main',</pre>
+<p>Build and run <code>frame_publisher</code> alongside turtlesim, then ask where the turtle is:</p>
+<pre data-f="Terminal">ros2 run tf2_ros tf2_echo world turtle1</pre>
+<p>In your own code, a <code>Buffer</code> collects transforms and answers questions:</p>
+<pre data-f="Looking up a transform">from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
+
+# in __init__
+self.buffer = Buffer()
+self.listener = TransformListener(self.buffer, self)
+
+# in a callback
+try:
+    t = self.buffer.lookup_transform('world', 'turtle1', Time())
+except TransformException as error:
+    self.get_logger().warning(f'no transform yet: {error}')
+    return</pre>
+<p><code>Time()</code> means "the latest available". Always catch the exception: for the first moments after startup there is nothing in the buffer.</p>
+<p>Fixed parts, like a camera bolted to the body, need only one command:</p>
+<pre data-f="Terminal">ros2 run tf2_ros static_transform_publisher --x 0.1 --z 0.3 --frame-id base_link --child-frame-id camera</pre>
+<div class="quiz" data-q="How many parents can a frame have in tf2?" data-o="One|Two|Any number" data-a="0" data-w="It's a tree, so each frame has one parent. If two nodes publish different parents for the same frame, positions jump back and forth."></div>
+</article>
+
+<article id="l-sim" data-t="Simulate a robot in Gazebo" data-p="Real robots" data-m="45" data-d="URDF, lidar, physics and ROS together">
+<p class="lede">Turtlesim has no physics and no sensors. Here you describe a two-wheeled robot with a lidar, drop it into a walled room, and make it avoid the walls.</p>
+<h2>Install and create the package</h2>
+<pre data-f="Terminal">sudo apt install ros-lyrical-ros-gz ros-lyrical-xacro
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_robot
+cd my_robot
+mkdir urdf worlds config launch scripts</pre>
+<h2>Describe the robot</h2>
+<p>A URDF file is a tree of <b>links</b> (rigid parts) connected by <b>joints</b>. Each link can have a visual shape, a simpler collision shape, and inertia. Xacro adds variables and macros, so both wheels come from one definition.</p>
+<details><summary>Show my_robot.urdf.xacro</summary><pre data-f="urdf/my_robot.urdf.xacro">&lt;?xml version="1.0"?&gt;
+&lt;robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro"&gt;
+
+  &lt;xacro:property name="wheel_radius" value="0.05"/&gt;
+  &lt;xacro:property name="wheel_gap" value="0.30"/&gt;
+
+  &lt;!-- Mass and inertia of a solid box --&gt;
+  &lt;xacro:macro name="box_inertia" params="m x y z"&gt;
+    &lt;inertial&gt;
+      &lt;mass value="${m}"/&gt;
+      &lt;inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}"
+               izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/&gt;
+    &lt;/inertial&gt;
+  &lt;/xacro:macro&gt;
+
+  &lt;!-- The point on the floor under the robot, where odometry is measured --&gt;
+  &lt;link name="base_footprint"/&gt;
+  &lt;joint name="base_joint" type="fixed"&gt;
+    &lt;parent link="base_footprint"/&gt;
+    &lt;child link="base_link"/&gt;
+    &lt;origin xyz="0 0 0.08"/&gt;
+  &lt;/joint&gt;
+
+  &lt;link name="base_link"&gt;
+    &lt;visual&gt;
+      &lt;geometry&gt;&lt;box size="0.35 0.25 0.10"/&gt;&lt;/geometry&gt;
+      &lt;material name="yellow"&gt;&lt;color rgba="1 0.8 0.2 1"/&gt;&lt;/material&gt;
+    &lt;/visual&gt;
+    &lt;collision&gt;&lt;geometry&gt;&lt;box size="0.35 0.25 0.10"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
+    &lt;xacro:box_inertia m="4" x="0.35" y="0.25" z="0.10"/&gt;
+  &lt;/link&gt;
+
+  &lt;xacro:macro name="wheel" params="side y"&gt;
+    &lt;link name="${side}_wheel"&gt;
+      &lt;visual&gt;&lt;geometry&gt;&lt;cylinder radius="${wheel_radius}" length="0.03"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
+      &lt;collision&gt;&lt;geometry&gt;&lt;cylinder radius="${wheel_radius}" length="0.03"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
+      &lt;xacro:box_inertia m="0.3" x="0.1" y="0.1" z="0.03"/&gt;
+    &lt;/link&gt;
+    &lt;joint name="${side}_wheel_joint" type="continuous"&gt;
+      &lt;parent link="base_link"/&gt;
+      &lt;child link="${side}_wheel"/&gt;
+      &lt;origin xyz="-0.08 ${y} -0.03" rpy="${-pi/2} 0 0"/&gt;
+      &lt;axis xyz="0 0 1"/&gt;
+    &lt;/joint&gt;
+  &lt;/xacro:macro&gt;
+  &lt;xacro:wheel side="left" y="${wheel_gap/2}"/&gt;
+  &lt;xacro:wheel side="right" y="${-wheel_gap/2}"/&gt;
+
+  &lt;!-- A smooth ball that holds up the front --&gt;
+  &lt;link name="caster"&gt;
+    &lt;visual&gt;&lt;geometry&gt;&lt;sphere radius="0.03"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
+    &lt;collision&gt;&lt;geometry&gt;&lt;sphere radius="0.03"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
+    &lt;xacro:box_inertia m="0.1" x="0.06" y="0.06" z="0.06"/&gt;
+  &lt;/link&gt;
+  &lt;joint name="caster_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="caster"/&gt;
+    &lt;origin xyz="0.13 0 -0.05"/&gt;
+  &lt;/joint&gt;
+
+  &lt;link name="laser"&gt;
+    &lt;visual&gt;&lt;geometry&gt;&lt;cylinder radius="0.04" length="0.04"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
+    &lt;xacro:box_inertia m="0.1" x="0.08" y="0.08" z="0.04"/&gt;
+  &lt;/link&gt;
+  &lt;joint name="laser_joint" type="fixed"&gt;
+    &lt;parent link="base_link"/&gt;
+    &lt;child link="laser"/&gt;
+    &lt;origin xyz="0.10 0 0.08"/&gt;
+  &lt;/joint&gt;
+
+  &lt;!-- Everything below is for Gazebo only --&gt;
+  &lt;gazebo reference="caster"&gt;&lt;mu1&gt;0.01&lt;/mu1&gt;&lt;mu2&gt;0.01&lt;/mu2&gt;&lt;/gazebo&gt;
+  &lt;gazebo reference="laser"&gt;
+    &lt;sensor name="lidar" type="gpu_lidar"&gt;
+      &lt;topic&gt;scan&lt;/topic&gt;
+      &lt;gz_frame_id&gt;laser&lt;/gz_frame_id&gt;
+      &lt;update_rate&gt;10&lt;/update_rate&gt;
+      &lt;lidar&gt;
+        &lt;scan&gt;&lt;horizontal&gt;
+          &lt;samples&gt;360&lt;/samples&gt;
+          &lt;min_angle&gt;-3.14159&lt;/min_angle&gt;
+          &lt;max_angle&gt;3.14159&lt;/max_angle&gt;
+        &lt;/horizontal&gt;&lt;/scan&gt;
+        &lt;range&gt;&lt;min&gt;0.12&lt;/min&gt;&lt;max&gt;8.0&lt;/max&gt;&lt;/range&gt;
+      &lt;/lidar&gt;
+    &lt;/sensor&gt;
+  &lt;/gazebo&gt;
+  &lt;gazebo&gt;
+    &lt;plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive"&gt;
+      &lt;left_joint&gt;left_wheel_joint&lt;/left_joint&gt;
+      &lt;right_joint&gt;right_wheel_joint&lt;/right_joint&gt;
+      &lt;wheel_separation&gt;${wheel_gap}&lt;/wheel_separation&gt;
+      &lt;wheel_radius&gt;${wheel_radius}&lt;/wheel_radius&gt;
+      &lt;topic&gt;cmd_vel&lt;/topic&gt;
+      &lt;odom_topic&gt;odom&lt;/odom_topic&gt;
+      &lt;tf_topic&gt;tf&lt;/tf_topic&gt;
+      &lt;frame_id&gt;odom&lt;/frame_id&gt;
+      &lt;child_frame_id&gt;base_footprint&lt;/child_frame_id&gt;
+    &lt;/plugin&gt;
+  &lt;/gazebo&gt;
+&lt;/robot&gt;</pre></details>
+<div class="note"><b>If a simulated robot shakes or flies away,</b> check the inertia values first. Copying one matrix onto every link is the usual cause. The macro here calculates each from mass and size.</div>
+<h2>Build a room</h2>
+<details><summary>Show room.sdf</summary><pre data-f="worlds/room.sdf">&lt;?xml version="1.0"?&gt;
+&lt;sdf version="1.10"&gt;
+  &lt;world name="room"&gt;
+    &lt;physics name="1ms" type="ignored"&gt;
+      &lt;max_step_size&gt;0.001&lt;/max_step_size&gt;
+      &lt;real_time_factor&gt;1.0&lt;/real_time_factor&gt;
+    &lt;/physics&gt;
+    &lt;plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/&gt;
+    &lt;plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/&gt;
+    &lt;plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/&gt;
+    &lt;plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"&gt;
+      &lt;render_engine&gt;ogre2&lt;/render_engine&gt;
+    &lt;/plugin&gt;
+    &lt;light name="sun" type="directional"&gt;
+      &lt;direction&gt;-0.5 0.3 -1&lt;/direction&gt;
+    &lt;/light&gt;
+    &lt;model name="floor"&gt;
+      &lt;static&gt;true&lt;/static&gt;
+      &lt;link name="link"&gt;
+        &lt;collision name="c"&gt;&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;0 0 1&lt;/normal&gt;&lt;/plane&gt;&lt;/geometry&gt;&lt;/collision&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;0 0 1&lt;/normal&gt;&lt;size&gt;20 20&lt;/size&gt;&lt;/plane&gt;&lt;/geometry&gt;&lt;/visual&gt;
+      &lt;/link&gt;
+    &lt;/model&gt;
+    &lt;model name="walls"&gt;
+      &lt;static&gt;true&lt;/static&gt;
+      &lt;link name="north"&gt;&lt;pose&gt;3 0 0.25 0 0 0&lt;/pose&gt;
+        &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+      &lt;link name="south"&gt;&lt;pose&gt;-3 0 0.25 0 0 0&lt;/pose&gt;
+        &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+      &lt;link name="west"&gt;&lt;pose&gt;0 3 0.25 0 0 0&lt;/pose&gt;
+        &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+      &lt;link name="east"&gt;&lt;pose&gt;0 -3 0.25 0 0 0&lt;/pose&gt;
+        &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+    &lt;/model&gt;
+  &lt;/world&gt;
+&lt;/sdf&gt;</pre></details>
+<h2>Connect Gazebo to ROS</h2>
+<p>Gazebo has its own messaging system. The bridge copies chosen topics in one direction each: sensors out, commands in.</p>
+<pre data-f="config/bridge.yaml">- {ros_topic_name: /clock, gz_topic_name: /clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+- {ros_topic_name: /scan, gz_topic_name: /scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
+- {ros_topic_name: /odom, gz_topic_name: /odom, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {ros_topic_name: /tf, gz_topic_name: /tf, ros_type_name: tf2_msgs/msg/TFMessage, gz_type_name: gz.msgs.Pose_V, direction: GZ_TO_ROS}
+- {ros_topic_name: /cmd_vel, gz_topic_name: /cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}</pre>
+<pre data-f="launch/sim_launch.py">import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import Command, LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def generate_launch_description():
+    share = get_package_share_directory('my_robot')
+    gz_launch = os.path.join(
+        get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')
+    urdf = ParameterValue(
+        Command(['xacro ', os.path.join(share, 'urdf', 'my_robot.urdf.xacro')]),
+        value_type=str)
+
+    return LaunchDescription([
+        # For a machine with no screen: gz_flags:='-s --headless-rendering'
+        DeclareLaunchArgument('gz_flags', default_value=''),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(gz_launch),
+            launch_arguments={'gz_args': [
+                '-r ', LaunchConfiguration('gz_flags'), ' ',
+                os.path.join(share, 'worlds', 'room.sdf')]}.items()),
+        Node(package='robot_state_publisher', executable='robot_state_publisher',
+             parameters=[{'robot_description': urdf, 'use_sim_time': True}]),
+        Node(package='ros_gz_sim', executable='create',
+             arguments=['-topic', 'robot_description', '-name', 'my_robot', '-z', '0.1']),
+        Node(package='ros_gz_bridge', executable='parameter_bridge',
+             parameters=[{'config_file': os.path.join(share, 'config', 'bridge.yaml')}]),
+    ])</pre>
+<h2>Avoid the walls</h2>
+<p>This is the wall guard again, now with a real sensor message and the sensor QoS profile.</p>
+<pre data-f="scripts/avoider.py">#!/usr/bin/env python3
+import math
+
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+
+from geometry_msgs.msg import Twist
+from sensor_msgs.msg import LaserScan
+
+
+class Avoider(Node):
+
+    def __init__(self):
+        super().__init__('avoider')
+        self.declare_parameter('stop_distance', 0.6)
+        self.pub = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.sub = self.create_subscription(
+            LaserScan, 'scan', self.on_scan, qos_profile_sensor_data)
+
+    def on_scan(self, scan):
+        # Keep only valid readings within 45 degrees of straight ahead
+        ahead = [
+            r for i, r in enumerate(scan.ranges)
+            if abs(scan.angle_min + i * scan.angle_increment) &lt; math.radians(45)
+            and scan.range_min &lt; r &lt; scan.range_max]
+        blocked = min(ahead, default=math.inf) &lt; self.get_parameter('stop_distance').value
+
+        msg = Twist()
+        msg.linear.x = 0.0 if blocked else 0.3
+        msg.angular.z = 0.8 if blocked else 0.0
+        self.pub.publish(msg)
+
+
+def main(args=None):
+    try:
+        with rclpy.init(args=args):
+            rclpy.spin(Avoider())
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-f="CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
+project(my_robot)
+find_package(ament_cmake REQUIRED)
+
+install(DIRECTORY urdf worlds config launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/avoider.py DESTINATION lib/${PROJECT_NAME})
+
+ament_package()</pre>
+<pre data-f="package.xml, above &lt;export&gt;">&lt;exec_depend>robot_state_publisher&lt;/exec_depend>
+&lt;exec_depend>ros_gz_sim&lt;/exec_depend>
+&lt;exec_depend>ros_gz_bridge&lt;/exec_depend>
+&lt;exec_depend>xacro&lt;/exec_depend>
+&lt;exec_depend>rclpy&lt;/exec_depend>
+&lt;exec_depend>geometry_msgs&lt;/exec_depend>
+&lt;exec_depend>sensor_msgs&lt;/exec_depend></pre>
+<h2>Run it</h2>
+<pre data-f="Terminal 1">chmod +x ~/ros2_ws/src/my_robot/scripts/avoider.py
+cd ~/ros2_ws
+colcon build --packages-select my_robot
+source install/setup.bash
+ros2 launch my_robot sim_launch.py</pre>
+<pre data-f="Terminal 2">source ~/ros2_ws/install/setup.bash
+ros2 run my_robot avoider.py</pre>
+<p>The robot should circle the room without touching anything. Open <code>rviz2</code>, set the fixed frame to <code>odom</code> and add the <code>/scan</code> topic to see what the lidar sees.</p>
+<div class="note"><b>Simulated time:</b> nodes that use timestamps need <code>use_sim_time:=true</code> so that they follow <code>/clock</code>. Mixing the two clocks causes most "transform is too old" errors in simulation.</div>
+<div class="quiz" data-q="Your robot works in Gazebo but oscillates on real hardware. What is the most likely reason?" data-o="Real sensors and motors add delay that the simulation left out|The URDF colors are wrong|Real robots can't use ROS topics" data-a="0" data-w="Delay makes a controller react to old information and overshoot. Add latency and noise to the simulation, and lower the gain."></div>
+</article>
+
+<article id="l-nav" data-t="Use Nav2 and ros2_control" data-p="Real robots" data-m="40" data-d="The two frameworks to know by name">
+<p class="lede">Teams rarely write navigation or motor control from scratch. They configure, extend and debug these two frameworks. You should be able to run both and explain how they fit together.</p>
+<h2>From goal to wheels</h2>
+<ol class="flow"><li><b>Your application</b>Sends a goal, such as "go to dock 3"</li><li><b>Nav2</b>Plans a path and picks a velocity</li><li><b>Speed limiter</b>Enforces limits</li><li><b>ros2_control</b>Turns velocity into wheel speeds</li><li><b>Motors</b>And encoders report back</li></ol>
+<h2>Nav2: send a robot across a map</h2>
+<p>Nav2 combines a localizer (where am I on the map?), a global planner (which route?), a local controller (what speed now?) and recovery behaviors, all run by a behavior tree.</p>
+<pre data-f="Terminal 1">sudo apt install ros-lyrical-navigation2 ros-lyrical-nav2-bringup
+ros2 launch nav2_bringup tb3_simulation_launch.py headless:=False</pre>
+<p>Its main interface is an action, just like your <code>drive_to</code>. This script uses the Python helper:</p>
+<pre data-f="go_to.py">from geometry_msgs.msg import PoseStamped
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+import rclpy
+
+
+def pose(navigator, x, y):
+    p = PoseStamped()
+    p.header.frame_id = 'map'
+    p.header.stamp = navigator.get_clock().now().to_msg()
+    p.pose.position.x = x
+    p.pose.position.y = y
+    p.pose.orientation.w = 1.0
+    return p
+
+
+def main():
+    rclpy.init()
+    navigator = BasicNavigator()
+    navigator.setInitialPose(pose(navigator, -2.0, -0.5))
+    navigator.waitUntilNav2Active()
+
+    navigator.goToPose(pose(navigator, 0.5, -0.5))
+    while not navigator.isTaskComplete():
+        feedback = navigator.getFeedback()
+        if feedback:
+            print(f'{feedback.distance_remaining:.2f} m to go')
+
+    if navigator.getResult() == TaskResult.SUCCEEDED:
+        print('arrived')
+    else:
+        print('did not get there')
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</pre>
+<pre data-f="Terminal 2">python3 go_to.py</pre>
+<p>To build a map while driving instead of using a saved one, launch with <code>slam:=True</code>, then save it:</p>
+<pre data-f="Terminal">ros2 run nav2_map_server map_saver_cli -f my_map</pre>
+<h2>ros2_control: one controller, any hardware</h2>
+<p>You write a small driver for your motors, called a <b>hardware interface</b>, and reuse standard controllers on top. Here a mock driver stands in for the motors, so it runs without hardware.</p>
+<pre data-f="Terminal">sudo apt install ros-lyrical-ros2-control ros-lyrical-ros2-controllers</pre>
+<p>Copy your robot file to <code>urdf/my_robot_control.urdf.xacro</code>, delete everything from the Gazebo comment down, and add this before <code>&lt;/robot&gt;</code>:</p>
+<pre data-f="urdf/my_robot_control.urdf.xacro">&lt;ros2_control name="wheels" type="system"&gt;
+  &lt;hardware&gt;
+    &lt;plugin&gt;mock_components/GenericSystem&lt;/plugin&gt;
+    &lt;param name="calculate_dynamics"&gt;true&lt;/param&gt;
+  &lt;/hardware&gt;
+  &lt;joint name="left_wheel_joint"&gt;
+    &lt;command_interface name="velocity"/&gt;
+    &lt;state_interface name="position"/&gt;
+    &lt;state_interface name="velocity"/&gt;
+  &lt;/joint&gt;
+  &lt;joint name="right_wheel_joint"&gt;
+    &lt;command_interface name="velocity"/&gt;
+    &lt;state_interface name="position"/&gt;
+    &lt;state_interface name="velocity"/&gt;
+  &lt;/joint&gt;
+&lt;/ros2_control&gt;</pre>
+<pre data-f="config/controllers.yaml">controller_manager:
+  ros__parameters:
+    update_rate: 100   # Hz
+
+diff_drive:
+  ros__parameters:
+    type: diff_drive_controller/DiffDriveController
+    left_wheel_names: [left_wheel_joint]
+    right_wheel_names: [right_wheel_joint]
+    wheel_separation: 0.30
+    wheel_radius: 0.05
+    base_frame_id: base_footprint</pre>
+<pre data-f="launch/control_launch.py">import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.substitutions import Command
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def generate_launch_description():
+    share = get_package_share_directory('my_robot')
+    controllers = os.path.join(share, 'config', 'controllers.yaml')
+    urdf = ParameterValue(
+        Command(['xacro ', os.path.join(share, 'urdf', 'my_robot_control.urdf.xacro')]),
+        value_type=str)
+    return LaunchDescription([
+        Node(package='robot_state_publisher', executable='robot_state_publisher',
+             parameters=[{'robot_description': urdf}]),
+        Node(package='controller_manager', executable='ros2_control_node',
+             parameters=[controllers]),
+        Node(package='controller_manager', executable='spawner',
+             arguments=['diff_drive', '--param-file', controllers]),
+    ])</pre>
+<pre data-f="Terminal">ros2 launch my_robot control_launch.py
+
+# in another terminal
+ros2 control list_controllers
+ros2 control list_hardware_interfaces
+ros2 topic pub -r 10 /diff_drive/cmd_vel geometry_msgs/msg/TwistStamped \
+  "{header: {stamp: now, frame_id: base_link}, twist: {linear: {x: 0.3}}}"
+ros2 topic echo /diff_drive/odom --field pose.pose.position</pre>
+<p>The position climbs as the mock wheels turn. To move to a real robot, you change the <code>&lt;plugin&gt;</code> line and leave the controller alone. For robot arms, <a href="https://moveit.ai">MoveIt</a> fills the role that Nav2 has here.</p>
+<div class="quiz" data-q="Your company replaces its motor supplier. In a ros2_control system, what has to change?" data-o="The hardware interface|The hardware interface and every controller|Nav2's planner" data-a="0" data-w="Controllers use named interfaces such as left_wheel_joint/velocity. Whatever provides them can be swapped."></div>
+</article>
+
+<article id="l-search" data-t="Know what employers ask for" data-p="Get hired" data-m="20" data-d="What 36 real openings say, and your résumé">
+<p class="lede">We counted the skills named in 36 engineering openings that mention ROS, at 12 robotics companies, on December 23, 2026. C++ matters as much as Python, and debugging comes up almost as often as either.</p>
+<h2>What the openings mention</h2>
+<div class="bars" id="skills"></div>
+<p class="fine">Openings out of 36 that mention each term, from public listings on the Ashby job site. It's a small sample that includes 8 internships and many senior roles, so read it as a guide, not a survey.</p>
+<h2>What that means for you</h2>
+<ul><li><b>Learn both languages.</b> 20 of the 36 mention Python and C++ together. If you know only one, do every core lesson again in the other.</li>
+<li><b>Expect to see years of experience.</b> 15 openings give a number, mostly 3 to 5. For the ones that don't, a finished project is your best evidence.</li>
+<li><b>Check internship rules before you apply.</b> Several require you to be enrolled now, or to graduate in a certain window. If you've already graduated, ask first.</li>
+<li><b>ROS is often listed as "or similar".</b> Employers want the ideas: messaging, timing, frames and integration. Be ready to explain them without ROS words.</li>
+<li><b>Not every robotics company uses ROS.</b> One listing we found said so outright. Your C++, Linux and debugging skills carry over.</li></ul>
+<h2>Titles to search for</h2>
+<dl class="cols"><div><dt>Robotics software engineer</dt><dd>Nodes, drivers, integration. The broadest match for this course.</dd></div><div><dt>Autonomy or navigation engineer</dt><dd>Planning, localization, Nav2. Often wants more math.</dd></div><div><dt>Integration or deployment engineer</dt><dd>Getting robots working at customer sites. Heavy on debugging, often with travel.</dd></div><div><dt>Test or simulation engineer</dt><dd>Test rigs, CI, Gazebo or Isaac Sim. The testing lesson applies directly.</dd></div><div><dt>Controls engineer</dt><dd>Feedback control and real-time C++. Suits mechanical and electrical graduates.</dd></div><div><dt>Forward deployed engineer</dt><dd>Software work alongside customers. Needs clear communication.</dd></div></dl>
+<h2>Write résumé lines that prove something</h2>
+<p>Say what you built, how, and what you measured. These are examples, so use your own numbers.</p>
+<div class="swap"><div><h3>Weak</h3><p>Worked with ROS 2 and Gazebo to make a robot navigate.</p></div><div><h3>Strong</h3><p>Built a simulated patrol robot in ROS 2 (C++ and Python). It completed 47 of 50 patrol runs. Traced the 3 failures to a clock mismatch using rosbag and added a regression test.</p></div>
+<div><h3>Weak</h3><p>Familiar with C++, Python, Linux, Git, ROS, SLAM, AI.</p></div><div><h3>Strong</h3><p>Wrote a C++ lifecycle node that limits speed and stops the robot within 0.6 s of losing commands, checked by unit and launch tests in GitHub Actions.</p></div></div>
+<h2>Meet the people who hire</h2>
+<ul><li>Fix a small bug or a confusing page in a project you've used, such as Nav2 or the ROS documentation. A merged pull request is public proof that you can work with a team's code.</li><li>Follow <a href="https://discourse.openrobotics.org">Open Robotics Discourse</a>, and look for a local ROS meetup or ROSCon.</li><li>Post a one-minute video of your project, with a link to the code.</li></ul>
+<div class="quiz" data-q="A listing asks for “ROS or similar middleware” and 2+ years. You have a strong project and no job experience. What's the best move?" data-o="Skip it|Apply, and lead with the project and what you measured|Claim two years of ROS experience" data-a="1" data-w="The project speaks to the technical requirement. Never inflate experience: a few follow-up questions will expose it."></div>
+</article>
+
+<article id="l-portfolio" data-t="Build your portfolio project" data-p="Get hired" data-m="600" data-w="about 2 to 4 weeks part-time" data-d="A patrol robot that shows you can ship">
+<p class="lede">One finished project beats five half-done ones. This one joins everything you've built into a robot that patrols a building, and it can be done entirely in simulation.</p>
+<h2>The brief</h2>
+<p>A robot visits a list of places in order, over and over. It avoids obstacles, never exceeds its speed limit, stops if its software fails, and logs how each lap went. A reviewer can run it with one command.</p>
+<h2>Build it in this order</h2>
+<p>Each step leaves you with something that works. Tick them off as you go.</p>
+<div id="ship"></div>
+<h2>Make it run anywhere</h2>
+<pre data-f="Dockerfile">FROM osrf/ros:lyrical-desktop
+WORKDIR /ws
+COPY src src
+RUN apt-get update \
+  &amp;&amp; rosdep update \
+  &amp;&amp; rosdep install -i --from-path src --rosdistro lyrical -y
+RUN . /opt/ros/lyrical/setup.sh &amp;&amp; colcon build
+RUN echo "source /ws/install/setup.bash" >> /root/.bashrc</pre>
+<h2>Write the README for a busy reviewer</h2>
+<pre data-f="README.md"># Patrol robot
+
+[10-second video or GIF]
+
+A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
+
+## Run it
+[one command]
+
+## How it works
+[one diagram of the nodes and topics]
+
+## Results
+[laps attempted, laps completed, average time, what caused the failures]
+
+## Decisions
+[two or three choices you made, what else you considered, and why]
+
+## What I would do next
+[known limits, stated honestly]</pre>
+<p><b>Results</b> and <b>Decisions</b> matter most. They show how you think, and they give an interviewer something to ask about.</p>
+<h2>Prefer something else?</h2>
+<dl><dt>For perception roles</dt><dd>Detect a coloured object with a simulated camera, find its position with tf2, and drive to it.</dd><dt>For controls roles</dt><dd>Write a ros2_control hardware interface for a cheap motor and an ESP32, then tune and plot its step response.</dd><dt>For test and tools roles</dt><dd>Build a harness that runs 100 randomized simulations a night and reports the failures.</dd></dl>
+<div class="quiz" data-q="Your robot finishes 43 of 50 laps. What should the README say?" data-o="Nothing about it|“Works reliably”|43 of 50, with the causes of the 7 failures" data-a="2" data-w="Honest numbers with an explanation show that you can evaluate a system, which is much of the job."></div>
+</article>
+
+<article id="l-interview" data-t="Practice the interview" data-p="Get hired" data-m="60" data-d="Fifteen questions with model answers">
+<p class="lede">Answer each question out loud before you open it. If you can't explain something simply, go back to the lesson.</p>
+<h2>ROS 2</h2><div class="qa" data-k="ros"></div>
+<h2>Robotics basics</h2><div class="qa" data-k="rob"></div>
+<h2>Judgment</h2><div class="qa" data-k="jud"></div>
+<h2>Coding practice</h2>
+<p>Practice these in both languages, with tests, and time yourself:</p>
+<ul><li>A* on a grid with obstacles, then with a cost for passing close to walls</li><li>A rolling median filter for noisy range readings</li><li>A bounded queue that is safe to use from two threads, in C++</li><li>Combining two 2D transforms, and inverting one</li><li>Finding the closest pair of timestamps in two sorted lists of sensor messages</li></ul>
+<h2>Talk through your project</h2>
+<p>Prepare a two-minute version: the problem, the design, the hardest bug and how you found it, the result, and what you'd change. The bug is usually the best part, so keep the bag file and the plots.</p>
+<div class="try"><h3>Questions to ask them</h3><ul><li>How do you test changes before they reach a real robot?</li><li>What happens when a robot fails in the field? Who looks at the logs?</li><li>Which parts of ROS do you use, and what have you replaced?</li><li>What would I ship in my first three months?</li></ul></div>
+<div class="quiz" data-q="An interviewer asks about something you've never used. What's the best answer?" data-o="Guess with confidence|Say you haven't used it, then explain how you'd approach it and what it reminds you of|Change the subject" data-a="1" data-w="Interviewers often look for how you reason. Admitting a gap and then reasoning well is a good answer."></div>
+</article>
+
+<div id="pager"></div></div></div>
+
+<section id="v-cheatsheet" class="view" hidden><div class="band"><div class="wrap"><div class="row"><h1>Cheat sheet</h1><label class="find">Filter commands<input id="find" type="search" autocomplete="off" placeholder="topic, build, bag…"></label></div><div id="cheats"></div></div></div></section>
+
+<section id="v-fixes" class="view" hidden><div class="band"><div class="wrap narrow"><h1>Fixes for common problems</h1>
+<details open><summary>ros2: command not found</summary><p>This terminal hasn't loaded ROS. Run <code>source /opt/ros/lyrical/setup.bash</code>.</p></details>
+<details open><summary>Package 'my_turtle' not found</summary><p>Run <code>source ~/ros2_ws/install/setup.bash</code> in this terminal. If that doesn't help, check that <code>colcon build</code> finished without errors.</p></details>
+<details open><summary>No executable found</summary><p>The program is missing from <code>console_scripts</code> in <code>setup.py</code>, or you haven't built since adding it.</p></details>
+<details open><summary>My code changes do nothing</summary><p>Build again. <code>ros2 run</code> starts the installed copy, not the file you edited.</p></details>
+<details open><summary>option --editable not recognized</summary><p>This comes from using <code>colcon build --symlink-install</code> on a Python package with a recent version of setuptools. Use plain <code>colcon build</code>. If it still fails, delete <code>build/my_turtle</code> and <code>install/my_turtle</code>, which are generated files, and build again.</p></details>
+<details open><summary>ModuleNotFoundError: No module named 'turtlesim_msgs'</summary><p>You're on Jazzy or older, where these types are in <code>turtlesim</code>. Use <code>from turtlesim.msg import Pose</code>, and change the dependency in <code>package.xml</code> too.</p></details>
+<details open><summary>'NoneType' object does not support the context manager protocol</summary><p>On Jazzy or older, <code>rclpy.init()</code> can't be used with <code>with</code>. Write <code>main</code> like this instead:</p><pre data-f="main() for Jazzy and Humble">def main(args=None):
+    rclpy.init(args=args)
+    node = Circle()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()</pre></details>
+<details open><summary>The subscriber never receives anything</summary><p>Run <code>ros2 topic info --verbose</code> on the topic. A publisher count of 0 means the name is wrong. Otherwise compare the types and the <a href="#qos">QoS settings</a>.</p></details>
+<details open><summary>Node not found, right after starting it</summary><p>Discovery takes a moment. Wait a second and try again. If it persists, run <code>ros2 daemon stop</code> and repeat the command.</p></details>
+<details open><summary>The simulated robot spawns, but there is no lidar data</summary><p>The lidar is drawn by the graphics card, so Gazebo needs working graphics drivers. In a virtual machine or container, look for rendering errors in the Gazebo output.</p></details>
+<details open><summary>Lifecycle node in a container never becomes active</summary><p>In our tests on Lyrical, <code>autostart</code> did nothing for a lifecycle node loaded into a component container. Use <code>ros2 lifecycle set</code> to configure and activate it.</p></details>
+<details open><summary>Strange messages from someone else's robot</summary><p>Computers on the same network share a graph. Give each team its own number from 0 to 101 with <code>export ROS_DOMAIN_ID=7</code>, or keep everything on one computer with <code>export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST</code>.</p></details>
+<details open><summary>Two computers can't see each other</summary><p>Check that both use the same <code>ROS_DOMAIN_ID</code> and the same network. School, office and guest Wi-Fi often blocks the multicast traffic that ROS uses for discovery, so try your own router.</p></details>
+<details open><summary>The node freezes, or says “Executor is already spinning”</summary><p>You're waiting for the answer inside a callback, probably with <code>client.call()</code>. Use <code>call_async</code> with a done callback, as shown in <a href="#executors">Control threads and timing</a>. If you see <code>Executor is already spinning</code>, the cause and the fix are the same.</p></details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>Turtle to Robot, a ROS 2 course for new robotics engineers. The nodes, tests and simulation were built and run on ROS 2 Lyrical. The turtle on this page is a simulation written for the course, and it knows only the commands taught here.</p><p>Your progress is saved in this browser only. <button id="wipe" type="button">Clear progress</button></p></div></footer>
+
+<div id="sim"><div class="term"><div id="log" tabindex="0" role="log" aria-label="Terminal output"></div><div id="jobs"></div><form id="tf0"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a ROS 2 command" placeholder="ros2 topic list"><button>Run</button></form><div id="chips"></div></div><div class="pool"><canvas id="cv" role="img" aria-label="Turtlesim window"></canvas><div id="keys" hidden><button data-k="ArrowUp" aria-label="Forward">↑</button><button data-k="ArrowLeft" aria-label="Turn left">←</button><button data-k="ArrowDown" aria-label="Back">↓</button><button data-k="ArrowRight" aria-label="Turn right">→</button></div></div></div>
+<script>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const boot=self.claude?.hot?.data||{};
+let done={};try{done=JSON.parse(localStorage.getItem('ttr-done'))||{}}catch{}
+const save=()=>{try{localStorage.setItem('ttr-done',JSON.stringify(done))}catch{}};
+
+/* ---------- code blocks ---------- */
+const KW=/^(import|from|class|def|return|if|else|elif|not|and|or|while|for|in|try|except|with|as|pass|continue|lambda|True|False|None|self|public|private|using|namespace|auto|int|const|this)$/;
+const paint=(t,py)=>t.replace(/(#include[^\n]*|(?:^|(?<=\s))#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\w+)|([\s\S])/g,(m,c,s,w)=>
+  c?`<span class="${c.startsWith('#include')?'k':'m'}">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:w&&py&&KW.test(w)?`<span class="k">${w}</span>`:esc(m));
+for(const p of $$('pre[data-f]')){
+  const t=p.textContent.replace(/\n$/,''),f=p.dataset.f,box=document.createElement('div');
+  box.className='pre';box.innerHTML=`<header><span>${esc(f)}</span>${/^(Output|What was)/.test(f)?'<span style="height:36px"></span>':'<button type="button">Copy</button>'}</header>`;
+  p.replaceWith(box);box.append(p);p.tabIndex=0;
+  if(!/^(Output|What was)/.test(f))p.innerHTML=paint(t,!/Terminal|PowerShell|Docker|README|yml|yaml|xml|sdf|xacro|CMake/.test(f));
+  const b=$('button',box);if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
+}
+
+/* ---------- language tabs ---------- */
+let lang='Python';try{lang=localStorage.getItem('ttr-lang')||lang}catch{}
+const setLang=l=>{lang=l;try{localStorage.setItem('ttr-lang',l)}catch{}for(const t of $$('.tabs')){$$('pre',t).forEach(p=>p.parentNode.hidden=p.dataset.l!==l);$$('.lang button',t).forEach(b=>b.setAttribute('aria-pressed',b.textContent===l))}};
+for(const t of $$('.tabs')){t.insertAdjacentHTML('afterbegin','<div class="lang"><button type="button">Python</button><button type="button">C++</button></div>');
+  $('.lang',t).onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=t.getBoundingClientRect().top;setLang(b.textContent);scrollBy(0,t.getBoundingClientRect().top-y)}}
+setLang(lang==='C++'?'C++':'Python');
+
+/* ---------- job openings, counted 23 Dec 2026 ---------- */
+$('#skills').innerHTML=[['Python',28],['C++',28],['Debugging',26],['Linux',23],['Both languages',20],['Simulation',12],['Docker',11],['CI or automated tests',9]].map(([n,v])=>`<div class="${v>=26?'top':''}"><span>${n}</span><i style="width:${v/36*100}%"></i><b>${v} of 36</b></div>`).join('');
+
+/* ---------- project steps ---------- */
+const SHIP=[['sim','Robot in a simulated building','Start from the Gazebo lesson and add rooms and a doorway.'],['map','A map, and the robot knows where it is','Build the map with SLAM, save it, and localize on it with Nav2.'],['patrol','A patrol action','Your own action takes a list of places, reports which one is next, and can be cancelled.'],['limit','Speed limiter in the chain','Route Nav2’s output through your safety node. Kill Nav2 mid-run and check that the robot stops.'],['log','A log of every lap','Write start, finish, time and failure reason to a CSV file.'],['tests','Tests and CI','Unit tests for your logic, a launch test for the limiter, and a green build.'],['run','Fifty laps, measured','Record bags. Find the cause of every failure and fix the most common one.'],['ship','README, video and Docker','Ask a friend to run it from the README without your help.']];
+let ship={};try{ship=JSON.parse(localStorage.getItem('ttr-ship'))||{}}catch{}
+$('#ship').innerHTML=SHIP.map(([i,t,d])=>`<label for="s-${i}"><input type="checkbox" id="s-${i}" ${ship[i]?'checked':''}><span><b>${t}</b>${d}</span></label>`).join('');
+$('#ship').onchange=e=>{ship[e.target.id.slice(2)]=e.target.checked;try{localStorage.setItem('ttr-ship',JSON.stringify(ship))}catch{}};
+
+/* ---------- interview questions ---------- */
+const QA={ros:[
+['When would you use a topic, a service or an action?','A topic for continuous data where the sender doesn’t care who listens. A service for a quick request that needs an answer. An action for anything that takes noticeable time, because the caller can follow progress and cancel. Give an example of each from your project.'],
+['A subscriber receives nothing. How do you find out why?','Work from the outside in. Is the node running? Does ros2 topic info show a publisher and a subscriber on the same name and type? Is data flowing, according to ros2 topic hz? Do the QoS settings match with --verbose? If the two are on different machines, check ROS_DOMAIN_ID and whether the network blocks multicast. If all that is fine, something may be blocking the executor.'],
+['What QoS would you choose for a lidar, a map and velocity commands?','Lidar: best effort with a short queue, since a late scan is useless. Map: reliable and transient local, so nodes that start later still receive it. Velocity: reliable with a queue of 1, because only the newest command matters, plus a timeout on the receiving side.'],
+['How do executors and callback groups work together?','The executor supplies threads and the groups decide which callbacks may overlap. A multi-threaded executor with everything in the default group still runs one callback at a time.'],
+['Why can calling a service from a callback deadlock?','The reply arrives through another callback. If you block while waiting, and no other thread is allowed to run that callback, it never arrives. Use an asynchronous call with a done callback, or a separate callback group with several threads.'],
+['Why use lifecycle nodes and components?','Lifecycle gives controlled start-up and shutdown, so motors aren’t enabled before sensors are ready. Components let nodes share a process, which avoids copying large messages. The cost is that a crash in one component takes down the whole process.']],
+rob:[
+['Why are there separate map and odom frames?','Odometry, map to odom to base_link, splits two needs. The odom frame is smooth but drifts, which suits control. The map frame is accurate over time but can jump when localization corrects itself. The localizer publishes map to odom, and that transform absorbs the jumps.'],
+['Derive the motion of a two-wheeled robot.','With wheel radius r, wheel separation L and wheel speeds ωl and ωr: forward speed v = r(ωr + ωl) / 2, and turning rate ω = r(ωr − ωl) / L. Check it with simple cases: equal speeds go straight, opposite speeds spin on the spot.'],
+['Explain PID, and one way it goes wrong.','P reacts to the current error, I to its accumulated sum, D to its rate of change. A common failure is integral windup: the motor is at its limit, the integral keeps growing, and the robot badly overshoots. Clamp the integral or stop adding to it while the output is saturated.'],
+['What does a Kalman filter do?','It keeps an estimate and its uncertainty. It predicts forward with a motion model, then corrects with a measurement, weighting each by how certain it is. For robots, which are nonlinear, people use variants such as the EKF, for example to combine wheel odometry with an IMU.'],
+['Why quaternions instead of roll, pitch and yaw?','Three angles have orientations where two axes line up and one degree of freedom is lost, called gimbal lock. Quaternions avoid that and interpolate smoothly. They must be kept at unit length, and q and −q mean the same rotation.'],
+['What does real-time mean?','Meeting deadlines predictably. It doesn’t mean fast. Inside a real-time loop, avoid memory allocation, file access and locks that may block. On Linux you would add a real-time kernel and thread priorities, then measure the worst case, not the average.']],
+jud:[
+['It works in simulation but fails on the robot. What do you do?','Record a bag on the robot, then compare it with simulation one stage at a time: sensors, frames, estimates, commands, response. Usual suspects are delay, noise, wheel slip, calibration, clock differences and an overloaded computer. Change one thing at a time.'],
+['Would you write this in Python or C++?','It depends on rate, delay and team. Python for orchestration, tools and prototypes. C++ for control loops, drivers and heavy sensor data. Say that you’d measure first, and mention the timing gap you saw in the threads lesson.'],
+['Tell me about a bug that took you a long time.','Structure it: what you saw, what you suspected, how you ruled things out, the cause, the fix, and the test that stops it coming back. Pick one where the evidence led you, not one you solved by luck.']]};
+QA.rob[0][1]=QA.rob[0][1].replace('Odometry, map to odom to base_link, splits two needs.','The chain map, odom, base_link separates two needs.');
+for(const e of $$('.qa'))e.innerHTML=QA[e.dataset.k].map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
+
+/* ---------- lessons ---------- */
+const L=$$('article').map((el,i)=>({el,id:el.id.slice(2),n:i+1,t:el.dataset.t,p:el.dataset.p,m:el.dataset.m,w:el.dataset.w,d:el.dataset.d}));
+const parts=[...new Set(L.map(l=>l.p))];
+L.forEach(l=>l.el.insertAdjacentHTML('afterbegin',`<h1>${l.t}</h1><p class="meta">Lesson ${l.n} of ${L.length}, ${l.w||`about ${l.m} minutes`}</p>`));
+for(const q of $$('.quiz')){
+  const id=q.closest('article').id.slice(2),d=q.dataset,o=d.o.split('|');
+  q.innerHTML=`<h3>Check yourself</h3><p class="q">${esc(d.q)}</p>${o.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}<p role="status"></p>`;
+  q.onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.dataset.i===d.a;
+    $$('button',q).forEach(x=>x.className='');b.className=ok?'yes':'no';
+    $('[role=status]',q).textContent=ok?'Correct. '+d.w:'Not quite. Have another look and try again.';
+    if(ok){done[id]=1;save();lists()}};
+}
+const mark=l=>`<span class="num">${done[l.id]?'✓':l.n}</span>`;
+function lists(){
+  $('#path').innerHTML=parts.map(p=>`<div><h3>${p}</h3><ol>${L.filter(l=>l.p===p).map(l=>`<li><a href="#${l.id}" class="${done[l.id]?'done':''}">${mark(l)}<b>${l.t}</b><small>${l.d}</small></a></li>`).join('')}</ol></div>`).join('');
+  $('#side').innerHTML=parts.map(p=>`<b>${p}</b>`+L.filter(l=>l.p===p).map(l=>`<a href="#${l.id}" class="${done[l.id]?'done':''}" ${l.id===cur?'aria-current="page"':''}>${mark(l)}${l.t}</a>`).join('')).join('');
+  const n=L.filter(l=>done[l.id]).length,nx=L.find(l=>!done[l.id])||L[0];
+  $('#prog').textContent=n?`${n} of ${L.length} lessons complete`:`About ${Math.round(L.reduce((a,l)=>a+(l.w?0:+l.m),0)/60)} hours of lessons, plus the project. Answer the question at the end of a lesson to complete it.`;
+  $('#resume').textContent=n&&n<L.length?`Continue with lesson ${nx.n}`:n?'Review from lesson 1':'Start lesson 1';$('#resume').href='#'+nx.id;
+}
+let cur='';
+function route(first){
+  const h=location.hash.slice(1),l=L.find(x=>x.id===h),v=l?'reader':['cheatsheet','fixes'].includes(h)?h:'home';
+  cur=l?l.id:'';$$('.view').forEach(x=>x.hidden=x.id!=='v-'+v);L.forEach(x=>x.el.hidden=x!==l);
+  $$('header nav a').forEach(a=>a.hash==='#'+v||l&&a.hash==='#home'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  lists();
+  if(l){const p=L[l.n-2],n=L[l.n];$('#pager').innerHTML=(p?`<a href="#${p.id}">Back: ${p.t}</a>`:'<span></span>')+(n?`<a class="btn" href="#${n.id}">Next: ${n.t}</a>`:'<a class="btn" href="#home">Finish the course</a>');
+    const s=$('#side'),a=$('[aria-current]',s);if(a&&innerWidth<=1000)s.scrollLeft=a.offsetLeft-s.offsetLeft-16;else if(a)s.scrollTop+=a.getBoundingClientRect().top-s.getBoundingClientRect().top-s.clientHeight/2}
+  const slot=$('.slot',l?l.el:$('#v-'+v));
+  if(slot){slot.append($('#sim'));$('#sim').hidden=false;$('#chips').innerHTML=slot.dataset.c.split('|').map(c=>`<button type="button">${esc(c)}</button>`).join('');wake()}else $('#sim').hidden=true;
+  if(first!==true)scrollTo(0,0);
+}
+
+/* ---------- cheat sheet ---------- */
+const C={'Workspace':[['source /opt/ros/lyrical/setup.bash','Load ROS in this terminal'],['ros2 pkg create --build-type ament_python my_pkg','New Python package'],['rosdep install -i --from-path src --rosdistro lyrical -y','Install dependencies'],['colcon build','Build everything'],['colcon build --packages-select my_pkg','Build one package'],['source install/setup.bash','Load your own packages'],['colcon test --packages-select my_pkg','Run a package’s tests'],['colcon test-result --verbose','Show test failures']],
+'Run':[['ros2 run my_pkg my_node','Start one node'],['ros2 run my_pkg my_node --ros-args -p speed:=1.0','Start with a parameter'],['ros2 run my_pkg my_node --ros-args -r old:=new','Start with a topic renamed'],['ros2 launch my_pkg demo_launch.py speed:=1.0','Start a launch file'],['ros2 pkg executables my_pkg','List a package’s programs']],
+'Nodes and topics':[['ros2 node list','Running nodes'],['ros2 node info /turtlesim','What a node publishes and accepts'],['ros2 topic list -t','Topics with their types'],['ros2 topic echo /turtle1/pose','Print messages'],['ros2 topic hz /turtle1/pose','Message rate'],['ros2 topic info /turtle1/pose --verbose','Publishers, subscribers and QoS'],['ros2 topic pub --once /chat std_msgs/msg/String "{data: hi}"','Send one message'],['ros2 topic pub -r 10 /chat std_msgs/msg/String "{data: hi}"','Send 10 a second']],
+'Services and actions':[['ros2 service list -t','Services with their types'],['ros2 service call /reset_count std_srvs/srv/Trigger','Call a service'],['ros2 action list -t','Actions with their types'],['ros2 action send_goal /drive_to my_interfaces/action/DriveTo "{x: 8.0, y: 8.0}" --feedback','Send a goal and watch progress'],['ros2 interface show geometry_msgs/msg/Twist','Fields of any type']],
+'Parameters':[['ros2 param list','All parameters'],['ros2 param get /circle speed','Read one'],['ros2 param set /circle speed 3.0','Change one'],['ros2 param dump /circle','Print all as YAML']],
+'Record and debug':[['ros2 bag record -o my_run --topics /tf /scan','Record topics'],['ros2 bag info my_run','What a bag contains'],['ros2 bag play my_run','Replay it'],['ros2 run tf2_ros tf2_echo map base_link','Position between two frames'],['ros2 lifecycle set /speed_limiter activate','Change a lifecycle node’s state'],['ros2 component list','Nodes loaded in containers'],['ros2 control list_controllers','Controllers and their state'],['ros2 run tf2_tools view_frames','Save the frame tree as a PDF'],['ros2 doctor','Check the setup'],['rqt_graph','See the graph'],['rviz2','See sensors and frames in 3D']],
+'rclcpp in a node':[['create_publisher<Twist>("cmd_vel", 10)','Publish'],['create_subscription<Pose>("pose", 10, [this](const Pose & p) {on_pose(p);})','Subscribe'],['create_wall_timer(100ms, [this] {tick();})','Repeat'],['declare_parameter("speed", 1.0)','Add a parameter'],['get_parameter("speed").as_double()','Read it'],['RCLCPP_INFO(get_logger(), "speed %.2f", v)','Log']],
+'rclpy in a node':[["self.create_publisher(Twist, 'cmd_vel', 10)",'Publish'],["self.create_subscription(Pose, 'pose', self.on_pose, 10)",'Subscribe'],['self.create_timer(0.1, self.tick)','Repeat'],["self.create_service(Trigger, 'reset', self.on_reset)",'Offer a service'],["self.create_client(Trigger, 'reset')",'Use a service'],["self.declare_parameter('speed', 1.0)",'Add a parameter'],["self.get_parameter('speed').value",'Read it'],["self.get_logger().info('hello')",'Log']]};
+const cheats=()=>{const q=$('#find').value.trim().toLowerCase();$('#cheats').innerHTML=Object.entries(C).map(([h,r])=>{const m=r.filter(x=>(h+x.join(' ')).toLowerCase().includes(q));return m.length?`<section><h2>${h}</h2>${m.map(([c,d])=>`<div><code>${esc(c)}</code>${esc(d)}</div>`).join('')}</section>`:''}).join('')||'<p>No command matches that. Try a shorter word.</p>'};
+$('#find').value=boot.find||'';$('#find').oninput=cheats;cheats();
+
+/* ---------- QoS checker ---------- */
+const qos=()=>{const v=i=>+$(i).value,r=v('#pr')>=v('#sr'),d=v('#pd')>=v('#sd'),o=$('#qr');o.style.background=r&&d?'#a9efc4':'#ffb7a5';
+  o.textContent=r&&d?'They connect. '+(v('#sr')?'Lost messages are resent.':'Lost messages are not resent.')+(v('#sd')?' Late subscribers also get earlier messages.':' Subscribers get new messages only.'):'No messages will arrive. The subscriber demands '+[!r&&'reliable delivery',!d&&'transient local durability'].filter(Boolean).join(' and ')+', which the publisher does not offer.'};
+$$('.qos select').forEach(s=>s.onchange=qos);qos();
+
+/* ---------- turtlesim ---------- */
+const W=11.088889,cv=$('#cv'),ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let T={},trail=[],bg,jobs=[],clock=0,raf=0,last=0,hits=0;
+const mk=(name,x,y,th)=>T[name]={name,x,y,th,v:0,s:0,w:0,cmd:-9,av:0,aw:0,pen:{r:179,g:184,b:255,w:3,off:0},goal:null};
+const reset=()=>{T={};trail=[];bg={r:69,g:86,b:255};mk('turtle1',5.544445,5.544445,0)};
+const norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function step(dt){
+  clock+=dt;
+  for(const j of [...jobs])j.tick?.(dt);
+  for(const t of Object.values(T)){
+    if(t.goal){const e=norm(t.goal.th-t.th);t.goal.t+=dt;if(Math.abs(e)<.02){const g=t.goal;t.goal=null;t.w=0;g.end(norm(g.from-t.th))}else{t.v=t.s=0;t.w=Math.sign(e);t.cmd=clock}}
+    if(clock-t.cmd>1)t.v=t.s=t.w=0;
+    const ox=t.x,oy=t.y;t.th=norm(t.th+t.w*dt);
+    t.x+=(Math.cos(t.th)*t.v-Math.sin(t.th)*t.s)*dt;t.y+=(Math.sin(t.th)*t.v+Math.cos(t.th)*t.s)*dt;
+    const cx=Math.min(W,Math.max(0,t.x)),cy=Math.min(W,Math.max(0,t.y));
+    if((cx!==t.x||cy!==t.y)&&clock-hits>2){hits=clock;say(`[WARN] [turtlesim]: Oh no! I hit the wall! (Clamping from [x=${t.x.toFixed(6)}, y=${t.y.toFixed(6)}])`,'e')}
+    t.x=cx;t.y=cy;t.av=t.v;t.aw=t.w;
+    if((ox!==t.x||oy!==t.y)&&!t.pen.off)trail.push([ox,oy,t.x,t.y,`rgb(${t.pen.r},${t.pen.g},${t.pen.b})`,t.pen.w]);
+  }
+  if(trail.length>14000)trail.splice(0,2000);
+}
+function draw(){
+  const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;
+  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  const k=Math.min(r.width,r.height)/(W+.5),ox=(r.width-W*k)/2,oy=(r.height+W*k)/2;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=`rgb(${bg.r},${bg.g},${bg.b})`;ctx.fillRect(0,0,r.width,r.height);
+  ctx.strokeStyle='#ffffff55';ctx.lineWidth=1.5;ctx.strokeRect(ox,oy-W*k,W*k,W*k);
+  ctx.lineCap='round';let c='',w=0,open=false;
+  for(const s of trail){if(s[4]!==c||s[5]!==w){if(open)ctx.stroke();ctx.beginPath();open=true;ctx.strokeStyle=c=s[4];w=s[5];ctx.lineWidth=w*k/45}ctx.moveTo(ox+s[0]*k,oy-s[1]*k);ctx.lineTo(ox+s[2]*k,oy-s[3]*k)}
+  if(open)ctx.stroke();
+  for(const t of Object.values(T)){
+    ctx.save();ctx.translate(ox+t.x*k,oy-t.y*k);ctx.rotate(-t.th);const u=k*.021;ctx.scale(u,u);
+    const e=(x,y,a,b,f)=>{ctx.fillStyle=f;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,7);ctx.fill()};
+    e(3,4,25,21,'#0b1a7a55');for(const[x,y]of[[13,-17],[13,17],[-14,-17],[-14,17]])e(x,y,7,6,'#7ee081');e(27,0,9,8,'#7ee081');e(-24,0,5,3,'#7ee081');e(31,-3.5,1.8,1.8,'#14143a');e(31,3.5,1.8,1.8,'#14143a');
+    e(0,0,22,18,'#14713c');e(0,-1,20,16,'#1f9d55');ctx.fillStyle='#6fd08a';ctx.beginPath();for(let i=0;i<6;i++)ctx.lineTo(9*Math.cos(i*Math.PI/3),8*Math.sin(i*Math.PI/3));ctx.fill();
+    ctx.strokeStyle='#6fd08a';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.moveTo(9*Math.cos(a),8*Math.sin(a));ctx.lineTo(18*Math.cos(a),14*Math.sin(a))}ctx.stroke();ctx.restore();
+    if(Object.keys(T).length>1){ctx.fillStyle='#fff';ctx.font='500 14px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText(t.name,ox+t.x*k,oy-t.y*k+(t.y<1.2?-22:32))}
+  }
+}
+const busy=()=>jobs.length||Object.values(T).some(t=>t.goal||t.v||t.w||t.s);
+function frame(now){raf=0;let d=Math.min(.1,(now-last)/1000||.016);last=now;while(d>0){step(Math.min(d,.016));d-=.016}draw();if(busy()&&!$('#sim').hidden)raf=requestAnimationFrame(frame)}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+const twist=(n,v,w,s=0)=>{const t=T[n];if(t&&!t.goal){t.v=v;t.w=w;t.s=s;t.cmd=clock}};
+
+/* ---------- terminal ---------- */
+const log=$('#log');
+function say(s,c=''){const d=document.createElement('div');d.textContent=s;d.className=c;log.append(d);while(log.childElementCount>250)log.firstChild.remove();log.scrollTop=log.scrollHeight}
+function job(name,o){const j={name,...o,stop(){jobs=jobs.filter(x=>x!==j);o.end?.();chips()}};jobs.push(j);chips();wake();return j}
+function chips(){const b=$('#jobs');b.innerHTML='';for(const j of jobs){const e=document.createElement('button');e.type='button';e.textContent='Stop '+j.name;e.onclick=()=>{say('^C');j.stop()};b.append(e)}$('#keys').hidden=!jobs.some(j=>j.keys)}
+const every=(s,f)=>{let a=s;return dt=>{a+=dt;if(a>=s-1e-6){a=0;f()}}};
+const words=s=>{const o=[];let m,re=/"((?:[^"\\]|\\.)*)"|'([^']*)'|((?:[^\s"'])+)/g;while(m=re.exec(s))o.push(m[1]??m[2]??m[3]);return o};
+function yaml(s){let i=0;const ws=()=>{while(/\s/.test(s[i]||''))i++},bad=()=>{throw Error('Failed to parse the message. Check the braces, colons and commas.')};
+  const val=()=>{ws();if(s[i]==='{'){i++;const o={};ws();while(s[i]!=='}'){ws();const m=/^['"]?([\w]+)['"]?\s*:(?=\s|\{)/.exec(s.slice(i));if(!m)bad();i+=m[0].length;o[m[1]]=val();ws();if(s[i]===','){i++;ws()}else if(s[i]!=='}')bad()}i++;return o}
+    const m=/^(?:'([^']*)'|"([^"]*)"|([^,{}]*))/.exec(s.slice(i));i+=m[0].length;if(m[3]!==undefined){const t=m[3].trim();if(!t)bad();return isNaN(t)?t:+t}return m[1]??m[2]};
+  if(!s?.trim())return{};const v=val();ws();if(i<s.length||typeof v!=='object')bad();return v}
+const num=(o,k,d=0)=>{if(o[k]===undefined)return d;if(typeof o[k]!=='number')throw Error(`The field '${k}' needs a number.`);return o[k]};
+const only=(o,ks)=>{for(const k in o)if(!ks.includes(k))throw Error(`This message type has no field called '${k}'.`)};
+const I={'geometry_msgs/msg/Twist':'# This expresses velocity in free space broken into its linear and angular parts.\n\nVector3  linear\n\tfloat64 x\n\tfloat64 y\n\tfloat64 z\nVector3  angular\n\tfloat64 x\n\tfloat64 y\n\tfloat64 z','turtlesim_msgs/msg/Pose':'float32 x\nfloat32 y\nfloat32 theta\n\nfloat32 linear_velocity\nfloat32 angular_velocity','turtlesim_msgs/msg/Color':'uint8 r\nuint8 g\nuint8 b','turtlesim_msgs/srv/SetPen':'uint8 r\nuint8 g\nuint8 b\nuint8 width\nuint8 off\n---','turtlesim_msgs/srv/Spawn':'float32 x\nfloat32 y\nfloat32 theta\nstring name # Optional.  A unique name will be created and returned if this is empty\n---\nstring name','turtlesim_msgs/srv/Kill':'string name\n---','turtlesim_msgs/srv/TeleportAbsolute':'float32 x\nfloat32 y\nfloat32 theta\n---','turtlesim_msgs/srv/TeleportRelative':'float32 linear\nfloat32 angular\n---','std_srvs/srv/Empty':'---','std_srvs/srv/Trigger':'---\nbool success   # indicate successful run of triggered service\nstring message # informational, e.g. for error messages','turtlesim_msgs/action/RotateAbsolute':'# The desired heading in radians\nfloat32 theta\n---\n# The angular displacement in radians to the starting position\nfloat32 delta\n---\n# The remaining rotation in radians\nfloat32 remaining','my_interfaces/action/DriveTo':'# Goal\nfloat32 x\nfloat32 y\n---\n# Result\nfloat32 final_distance\n---\n# Feedback\nfloat32 distance_left'};
+const run=n=>jobs.find(j=>j.node===n),P={circle:{speed:2,turn_rate:1}};
+const nodes=()=>['/turtlesim',...jobs.filter(j=>j.node).map(j=>'/'+j.node)].sort();
+const topics=()=>[['/parameter_events','rcl_interfaces/msg/ParameterEvent'],['/rosout','rcl_interfaces/msg/Log'],...Object.keys(T).flatMap(n=>[[`/${n}/cmd_vel`,'geometry_msgs/msg/Twist'],[`/${n}/color_sensor`,'turtlesim_msgs/msg/Color'],[`/${n}/pose`,'turtlesim_msgs/msg/Pose']])];
+const services=()=>[['/clear','std_srvs/srv/Empty'],['/kill','turtlesim_msgs/srv/Kill'],['/reset','std_srvs/srv/Empty'],['/spawn','turtlesim_msgs/srv/Spawn'],...Object.keys(T).flatMap(n=>[[`/${n}/set_pen`,'turtlesim_msgs/srv/SetPen'],[`/${n}/teleport_absolute`,'turtlesim_msgs/srv/TeleportAbsolute'],[`/${n}/teleport_relative`,'turtlesim_msgs/srv/TeleportRelative']]),...(run('reset_counter')?[['/reset_count','std_srvs/srv/Trigger']]:[])];
+const actions=()=>[...(run('drive_server')?[['/drive_to','my_interfaces/action/DriveTo']]:[]),...Object.keys(T).map(n=>[`/${n}/rotate_absolute`,'turtlesim_msgs/action/RotateAbsolute'])];
+const list=(a,t)=>say(a.map(([n,k])=>t?`${n} [${k}]`:n).join('\n'));
+const find=(a,n,what)=>{const x=a.find(r=>r[0]===n);if(!x)throw Error(`There is no ${what} called '${n||''}' right now. List them with: ros2 ${what} list`);return x[1]};
+const type=(want,got)=>{if(want!==got)throw Error(got?`The type should be ${want}.`:`Add the message type: ${want}`)};
+const pubs=n=>jobs.filter(j=>j.pub?.includes(n)).length,subs=n=>jobs.filter(j=>j.sub?.includes(n)).length;
+const pose=t=>`x: ${t.x}\ny: ${t.y}\ntheta: ${t.th}\nlinear_velocity: ${t.av}\nangular_velocity: ${t.aw}\n---`;
+const NODES={
+  circle:()=>({pub:['/turtle1/cmd_vel'],tick:every(.1,()=>twist('turtle1',P.circle.speed,P.circle.turn_rate))}),
+  wall_guard:()=>({pub:['/turtle1/cmd_vel'],sub:['/turtle1/pose'],tick(){const t=T.turtle1;if(!t)return;const near=!(t.x>2&&t.x<9&&t.y>2&&t.y<9);twist('turtle1',near?1:2,near?1.5:0)}}),
+  drive_server:()=>({sub:['/turtle1/pose'],pub:['/turtle1/cmd_vel']}),
+  reset_counter:()=>({n:0,tick(dt){this.n+=dt}}),
+  pose_logger:()=>({sub:['/turtle1/pose'],tick:every(1,()=>{const t=T.turtle1;if(t)say(`[INFO] [pose_logger]: x=${t.x.toFixed(2)} y=${t.y.toFixed(2)}`)})})};
+function exec(line){
+  line=line.trim();if(!line)return;say('$ '+line,'c');
+  try{cmd(words(line.replace(/\\\n/g,' ')))}catch(e){say(e.message,'e')}wake()}
+function cmd(a){
+  const [p,g,v,...r]=a,flag=f=>{const i=r.indexOf(f);return i>=0?(r.splice(i,1),true):false},opt=(...f)=>{const i=r.findIndex(x=>f.includes(x));return i>=0?r.splice(i,2)[1]:undefined};
+  if(p==='clear'){log.innerHTML='';return}
+  if(p==='help')return say('This terminal understands:\n  ros2 node list | info\n  ros2 topic list | info | type | echo | hz | pub\n  ros2 service list | type | call\n  ros2 action list | info | send_goal\n  ros2 param list | get | set | dump\n  ros2 interface show\n  ros2 run turtlesim turtle_teleop_key\n  ros2 run my_turtle circle | wall_guard | drive_server | reset_counter | qos_listener | pen_client\n  clear');
+  if(p==='source'||p==='colcon')return say('No need for that here: everything is already built and sourced.','n');
+  if(p!=='ros2')throw Error(`${p}: command not found. Type help to see what works here.`);
+  const k=g+' '+(v||'');
+  if(k==='node list')return say(nodes().join('\n'));
+  if(k==='node info'){const n=(r[0]||'').replace(/^\//,'');if(!nodes().includes('/'+n))throw Error(`Unable to find node '${r[0]||''}'`);
+    const j=run(n),tt=Object.fromEntries(topics()),f=x=>x.map(q=>`    ${q}: ${tt[q]}`).join('\n');
+    const S=j?j.sub||[]:Object.keys(T).map(q=>`/${q}/cmd_vel`),Q=j?j.pub||[]:topics().map(q=>q[0]).filter(q=>/color|pose/.test(q));
+    return say(`/${n}\n  Subscribers:\n${f(S)}\n  Publishers:\n${f(['/parameter_events','/rosout',...Q])}\n  Service Servers:\n${(j?n==='reset_counter'?[['/reset_count','std_srvs/srv/Trigger']]:[]:services().filter(s=>s[0]!=='/reset_count')).map(s=>`    ${s[0]}: ${s[1]}`).join('\n')}\n  Action Servers:\n${actions().filter(x=>(x[0]==='/drive_to')===(n==='drive_server')&&(!j||n==='drive_server')).map(s=>`    ${s[0]}: ${s[1]}`).join('\n')}`)}
+  if(k==='topic list')return list(topics(),flag('-t'));
+  if(k==='service list')return list(services(),flag('-t'));
+  if(k==='action list')return list(actions(),flag('-t'));
+  if(k==='topic type')return say(find(topics(),r[0],'topic'));
+  if(k==='service type')return say(find(services(),r[0],'service'));
+  if(k==='topic info'){flag('--verbose');flag('-v');const n=r[0],t=find(topics(),n,'topic'),c=/cmd_vel/.test(n);return say(`Type: ${t}\nPublisher count: ${c?pubs(n):/pose|color/.test(n)?1:nodes().length}\nSubscription count: ${c?1:subs(n)}`)}
+  if(k==='action info'){const n=r[0];find(actions(),n,'action');return say(`Action: ${n}\nAction clients: 0\nAction servers: 1\n    ${n==='/drive_to'?'/drive_server':'/turtlesim'}`)}
+  if(k==='interface show'){if(!I[r[0]])throw Error(`This page only knows these types:\n${Object.keys(I).join('\n')}`);return say(I[r[0]])}
+  if(k==='topic hz'||k==='topic echo'){
+    const once=flag('--once'),n=r[0];find(topics(),n,'topic');const m=/^\/(\w+)\/(pose|cmd_vel|color_sensor)$/.exec(n);if(!m)throw Error('Try this with a topic of the turtle, such as /turtle1/pose.');
+    const [,tn,q]=m,cmdv=q==='cmd_vel';
+    if(v==='hz'){return job('hz '+n,{sub:[n],tick:every(1,()=>{const j=jobs.find(x=>x.pub?.includes(n)&&!x.keys);const h=cmdv?(j?j.rate||(/circle/.test(j.node)?10:62.5):0):62.5;say(h?`average rate: ${(h+(Math.random()-.5)*.02).toFixed(3)}`:`WARNING: topic [${n}] does not appear to be published yet`)})})}
+    const out=()=>{const t=T[tn];if(!t)return;say(q==='pose'?pose(t):cmdv?`linear:\n  x: ${t.v}\n  y: ${t.s}\n  z: 0.0\nangular:\n  x: 0.0\n  y: 0.0\n  z: ${t.w}\n---`:`r: ${t.pen.r}\ng: ${t.pen.g}\nb: ${t.pen.b}\n---`)};
+    if(once&&!cmdv)return out();
+    if(cmdv&&!pubs(n))say('Waiting. Nothing is publishing here yet, so start a node such as circle.','n');else if(!once)say('Showing one message a second. A real terminal prints every one.','n');
+    const j=job('echo '+n,{sub:[n],tick:every(1,()=>{if(cmdv&&!pubs(n))return;out();if(once)j.stop()})});return}
+  if(k==='topic pub'){
+    const once=flag('--once')||flag('-1'),rate=+(opt('-r','--rate')??1),[n,t,y]=r;type(find(topics(),n,'topic'),t);const m=/^\/(\w+)\/cmd_vel$/.exec(n);if(!m)throw Error('In this page you can publish to cmd_vel topics only.');
+    if(!(rate>0))throw Error('The rate must be a number above zero.');
+    const o=yaml(y);only(o,['linear','angular']);const l=o.linear||{},w=o.angular||{};only(l,['x','y','z']);only(w,['x','y','z']);const f=[num(l,'x'),num(w,'z'),num(l,'y')];
+    const msg=i=>say(`publishing #${i}: geometry_msgs.msg.Twist(linear=geometry_msgs.msg.Vector3(x=${f[0]}, y=${f[2]}, z=0), angular=geometry_msgs.msg.Vector3(x=0, y=0, z=${f[1]}))`);
+    say('publisher: beginning loop');if(once){msg(1);twist(m[1],...f);return say('The turtle drives for one second after each message, then stops.','n')}
+    let i=0;job(`pub ${n}`,{pub:[n],rate,tick:every(1/rate,()=>{twist(m[1],...f);if(++i<4)msg(i);else if(i===4)say('(still publishing)','n')})});return}
+  if(k==='service call'){
+    const [n,t,y]=r;type(find(services(),n,'service'),t);const o=yaml(y);let res='';const m=/^\/(\w+)\/(\w+)$/.exec(n);
+    if(n==='/clear')trail=[];else if(n==='/reset'){[...jobs].forEach(j=>j.goal&&j.stop());reset()}
+    else if(n==='/spawn'){only(o,['x','y','theta','name']);let nm=String(o.name||'');if(!nm){let i=1;while(T['turtle'+i])i++;nm='turtle'+i}if(!/^[A-Za-z_]\w*$/.test(nm))throw Error('A name can use letters, digits and underscores, and must not start with a digit.');if(T[nm])throw Error(`[ERROR] [turtlesim]: A turtle named [${nm}] already exists`);if(Object.keys(T).length>11)throw Error('That is enough turtles for this small pond. Remove one with /kill.');const c=z=>Math.min(W,Math.max(0,z));mk(nm,c(num(o,'x')),c(num(o,'y')),num(o,'theta'));res=`name='${nm}'`}
+    else if(n==='/kill'){if(!Object.hasOwn(T,o.name))throw Error(`[ERROR] [turtlesim]: Tried to kill turtle [${o.name||''}], which does not exist`);delete T[o.name]}
+    else if(n==='/reset_count'){const j=run('reset_counter');res=`success=True, message='count was ${Math.floor(j.n)}'`;j.n=0}
+    else{const u=T[m[1]],q=m[2];if(q==='set_pen'){only(o,['r','g','b','width','off']);const b=z=>{const x=num(o,z);if(x<0||x>255||x%1)throw Error(`'${z}' must be a whole number from 0 to 255.`);return x};u.pen={r:b('r'),g:b('g'),b:b('b'),w:b('width')||1,off:b('off')}}
+      else{const x0=u.x,y0=u.y;if(q==='teleport_absolute'){only(o,['x','y','theta']);u.x=num(o,'x');u.y=num(o,'y');u.th=num(o,'theta')}else{only(o,['linear','angular']);u.th+=num(o,'angular');u.x+=Math.cos(u.th)*num(o,'linear');u.y+=Math.sin(u.th)*num(o,'linear')}u.x=Math.min(W,Math.max(0,u.x));u.y=Math.min(W,Math.max(0,u.y));if(!u.pen.off)trail.push([x0,y0,u.x,u.y,`rgb(${u.pen.r},${u.pen.g},${u.pen.b})`,u.pen.w])}}
+    const ty=t.replace(/\//g,'.');return say(`requester: making request: ${ty}_Request(${Object.entries(o).map(([a,b])=>`${a}=${typeof b==='string'?`'${b}'`:b}`).join(', ')})\n\nresponse:\n${ty}_Response(${res})`)}
+  if(k==='action send_goal'){
+    const fb=flag('--feedback')||flag('-f'),[n,t,y]=r;type(find(actions(),n,'action'),t);const o=yaml(y);
+    const id=[...Array(32)].map(()=>(Math.random()*16|0).toString(16)).join('');
+    if(n==='/drive_to'){only(o,['x','y']);const gx=num(o,'x'),gy=num(o,'y');if(gx<0||gy<0||gx>W||gy>W)throw Error('That point is outside the walls. Use values from 0 to 11.');jobs.filter(j=>j.goal).forEach(j=>j.stop());
+      say(`Waiting for an action server to become available...\nSending goal:\n     x: ${gx}\ny: ${gy}\n\nGoal accepted with ID: ${id}\n`);
+      let ok=false,d=0;const f=every(.5,()=>fb&&say(`Feedback:\n    distance_left: ${d.toFixed(4)}`));
+      const j=job('goal /drive_to',{goal:1,end(){twist('turtle1',0,0);say(`Result:\n    final_distance: ${d.toFixed(4)}\n\nGoal finished with status: ${ok?'SUCCEEDED':'CANCELED'}`)},tick(dt){const u=T.turtle1;if(!u||!run('drive_server'))return j.stop();const dx=gx-u.x,dy=gy-u.y;d=Math.hypot(dx,dy);if(d<.1){ok=true;return j.stop()}const e=norm(Math.atan2(dy,dx)-u.th);twist('turtle1',Math.abs(e)<.5?Math.min(1.5*d,2):0,4*e);f(dt)}});return}
+    only(o,['theta']);const u=T[n.split('/')[1]];if(u.goal)throw Error('This turtle is already turning. Wait for it to finish.');const th=num(o,'theta');
+    say(`Waiting for an action server to become available...\nSending goal:\n     theta: ${th}\n\nGoal accepted with ID: ${id}\n`);u.goal={th,from:u.th,t:0,end:x=>say(`Result:\n    delta: ${x}\n\nGoal finished with status: SUCCEEDED`)};return}
+  if(g==='param'){
+    const own={turtlesim:{background_b:bg.b,background_g:bg.g,background_r:bg.r},...(run('circle')?{circle:P.circle}:{})},n=(r[0]||'').replace(/^\//,''),fl=n==='circle';
+    const show=x=>fl&&x%1===0?x.toFixed(1):x;
+    if(v==='list'){if(r[0]&&!own[n])throw Error('Node not found');return say(Object.entries(own).filter(([q])=>!n||q===n).map(([q,x])=>(n?'':`/${q}:\n`)+Object.keys(x).concat('use_sim_time').map(z=>'  '+z).join('\n')).join('\n'))}
+    if(!own[n])throw Error('Node not found. Start it first, then try again.');
+    if(v==='dump')return say(`/${n}:\n  ros__parameters:\n${Object.entries(own[n]).map(([q,x])=>`    ${q}: ${show(x)}`).join('\n')}`);
+    const q=r[1];if(!Object.hasOwn(own[n],q||''))throw Error(`This node has no parameter called '${q||''}'. See: ros2 param list /${n}`);
+    if(v==='get')return say(`${fl?'Double':'Integer'} value is: ${show(own[n][q])}`);
+    if(v==='set'){const s=r[2]??'';if(!/^-?\d+(\.\d*)?$/.test(s))throw Error('Give a number as the new value.');
+      if(fl){if(!s.includes('.'))throw Error(`Setting parameter failed: Wrong parameter type, expected 'Type.DOUBLE' got 'Type.INTEGER'. Write ${s}.0 instead.`);P.circle[q]=+s}
+      else{if(s.includes('.')||+s<0||+s>255)throw Error('Setting parameter failed: this needs a whole number from 0 to 255.');bg[q.slice(-1)]=+s}
+      return say('Set parameter successful')}}
+  if(g==='run'){
+    const e=r[0];
+    if(v==='turtlesim'){
+      if(e==='turtlesim_node')return say('Turtlesim is already running: it is the blue window.','n');
+      if(e==='turtle_teleop_key'){if(run('teleop_turtle'))throw Error('Teleop is already running.');say('Reading from keyboard\n---------------------------\nUse arrow keys to move the turtle.');say('Use the on-screen arrows, or click outside the text box and use your keyboard.','n');document.activeElement?.blur();job('teleop',{node:'teleop_turtle',keys:1,pub:['/turtle1/cmd_vel']});return}
+      throw Error(`No executable found. Try turtle_teleop_key.`)}
+    if(!/^my_turtle(_cpp)?$/.test(v||''))throw Error(`Package '${v||''}' not found. This page has turtlesim and my_turtle.`);
+    if(e==='pen_client'){if(T.turtle1)T.turtle1.pen={r:255,g:90,b:60,w:6,off:0};return say('[INFO] [pen_client]: pen changed')}
+    const n=e==='qos_listener'?'pose_logger':e;if(!Object.hasOwn(NODES,n||''))throw Error('No executable found. Type help to see the programs in my_turtle.');
+    if(run(n))throw Error(`${e} is already running. Stop it with the red button first.`);
+    if(['circle','wall_guard'].includes(n)){jobs.filter(j=>['circle','wall_guard'].includes(j.node)||j.goal).forEach(j=>{say(`Stopped ${j.name} so that two programs don't fight over the turtle.`,'n');j.stop()})}
+    if(n==='circle'){P.circle={speed:2,turn_rate:1};for(let i=1;i<r.length;i++)if(r[i]==='-p'){const m=/^(\w+):=(-?\d+\.\d*)$/.exec(r[i+1]||'');if(!m||!Object.hasOwn(P.circle,m[1]))throw Error('Write parameters like this: -p speed:=1.0');P.circle[m[1]]=+m[2]}}
+    if(!T.turtle1)say('turtle1 is gone, so nothing will move. Bring it back with: ros2 service call /reset std_srvs/srv/Empty','n');
+    job(e,{node:n,...NODES[n]()});return}
+  throw Error(`ros2 ${g||''} ${v||''} isn't available in this page. Type help to see what is.`);
+}
+const hist=[];let hi=0;
+$('#tf0').onsubmit=e=>{e.preventDefault();const c=$('#cmd');if(c.value.trim()){hist.push(c.value);hi=hist.length}exec(c.value);c.value=''};
+$('#cmd').onkeydown=e=>{if(e.key==='ArrowUp'&&hi>0){e.preventDefault();e.target.value=hist[--hi]}else if(e.key==='ArrowDown'&&hi<hist.length){e.preventDefault();e.target.value=hist[++hi]||''}else if(e.key==='c'&&e.ctrlKey&&e.target.selectionStart===e.target.selectionEnd&&jobs.length){say('^C');jobs.at(-1).stop()}};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){hist.push(b.textContent);hi=hist.length;exec(b.textContent)}};
+const KEY={ArrowUp:[2,0],ArrowDown:[-2,0],ArrowLeft:[0,2],ArrowRight:[0,-2]};
+const key=k=>{if(KEY[k]&&jobs.some(j=>j.keys)){twist('turtle1',...KEY[k]);wake();return true}};
+addEventListener('keydown',e=>{if(!/INPUT|SELECT/.test(e.target.tagName)&&!$('#sim').hidden&&key(e.key))e.preventDefault()});
+$('#keys').onclick=e=>key(e.target.dataset.k);
+
+/* opening picture: twelve circles, turning 30 degrees between each */
+reset();{const t=T.turtle1;for(let i=0;i<12;i++){t.pen=i%2?{r:255,g:210,b:63,w:3,off:0}:{r:255,g:255,b:255,w:3,off:0};t.th=i*Math.PI/6;for(let s=0;s<120;s++){twist('turtle1',3.3,2);step(Math.PI/120)}t.x=t.y=5.544445}t.v=t.w=0;t.th=.6;t.pen={r:179,g:184,b:255,w:3,off:0}}
+say('This is a practice terminal. The pattern is twelve circles, each turned 30 degrees from the last.\nTap a command below, or type help.','n');say('$ ros2 node list','c');say('/turtlesim');
+$('#cmd').value=boot.cmd||'';
+const ro=new ResizeObserver(()=>{draw()});ro.observe(cv);
+$('#wipe').onclick=()=>{done={};save();route(true);$('#wipe').textContent='Progress cleared'};
+self.claude?.hot?.snapshot?.(()=>({cmd:$('#cmd').value,find:$('#find').value}));
+addEventListener('hashchange',route);route(true);
+}</script></body></html>
