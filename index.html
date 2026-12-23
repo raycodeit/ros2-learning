@@ -74,7 +74,7 @@ article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>detai
 </div></div>
 <div class="band"><div class="wrap"><div class="row"><h2>The course</h2><p id="prog"></p></div><div id="path"></div></div></div>
 <div class="band alt"><div class="wrap"><h2>What you'll be able to show an employer</h2><div class="show"><div><h3>A C++ safety node</h3><p>A lifecycle component that limits speed and stops the robot when commands stop.</p></div><div><h3>Tests that run on every push</h3><p>Unit tests, launch tests and a GitHub Actions build.</p></div><div><h3>A simulated robot</h3><p>Your own robot model with a lidar, driving itself around a room in Gazebo.</p></div><div><h3>A finished project</h3><p>A patrol robot with measured results and a README a reviewer can follow.</p></div></div></div></div>
-<div class="band"><div class="wrap two"><div><h2>What you need</h2><p>Comfort with Python or C++, the command line and Git. You don't need robotics experience or a robot. If C++ is new to you, start in Python and read the C++ version of each node beside it.</p></div>
+<div class="band"><div class="wrap two"><div><h2>What you need</h2><p>Comfort with Python or C++, the command line and Git. You don't need robotics experience or a robot. If C++ is new to you, start in Python and read the C++ version of each node beside it.</p><p style="margin-top:12px">No Ubuntu computer? You can <a href="#install">run ROS 2 in your browser</a> with a free GitHub account.</p></div>
 <div><h2>Which ROS 2 this teaches</h2><p>Lyrical Luth, the current long-term release, supported until May 2031. Many teams still run Jazzy or Humble. The ideas are the same there, and <a href="#fixes">Fixes</a> shows the code that differs.</p></div></div></div>
 <div class="band alt"><div class="wrap"><h2>What this course doesn't cover</h2>
 <p style="margin-top:12px">This is a starting point, and it won't make you a robotics engineer by itself. These are the main gaps, with a good place to start on each.</p>
@@ -105,7 +105,12 @@ article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>detai
 
 <article id="l-install" data-t="Install ROS 2" data-p="Foundations" data-m="30" data-d="Ubuntu, Windows or Mac">
 <p class="lede">The smoothest home for ROS 2 Lyrical is Ubuntu 26.04. Other computers can run Ubuntu inside them.</p>
-<h2>Get to an Ubuntu 26.04 terminal</h2>
+<h2>Quickest: use ROS 2 in your browser</h2>
+<p>GitHub Codespaces gives you a ready-made ROS 2 computer in a browser tab, with nothing to install. You need a GitHub account. Free personal accounts include a monthly allowance, about 60 hours on the smallest machine.</p>
+<p><a class="btn" href="https://codespaces.new/raycodeit/ros2-learning">Open in Codespaces</a></p>
+<p>The first start takes several minutes. Then run <code>ros2 run turtlesim turtlesim_node</code>, open the <b>Ports</b> tab and click the globe next to <b>Robot desktop</b> to see the turtle. ROS 2 is already loaded in every terminal, so you can skip to the <a href="#turtlesim">next lesson</a>.</p>
+<div class="note"><b>Save your work to GitHub.</b> Deleting a codespace deletes the code in it. Stop it when you finish for the day, so it doesn't use up your hours. For the Gazebo and Nav2 lessons, a computer with a graphics card will probably run better.</div>
+<h2>Or install it: get to an Ubuntu 26.04 terminal</h2>
 <dl><dt>Ubuntu 26.04</dt><dd>You're there. Go to the next step.</dd>
 <dt>Windows</dt><dd>Open PowerShell as administrator, run the command below, restart if asked, then open Ubuntu from the Start menu. Windows like turtlesim's open normally on Windows 11.
 <pre data-f="PowerShell">wsl --install -d Ubuntu-26.04</pre></dd>
