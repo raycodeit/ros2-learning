@@ -1,0 +1,21 @@
+{
+  "name": "ROS 2 Lyrical course",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "containerEnv": {
+    "DISPLAY": ":1",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST"
+  },
+  "postCreateCommand": "course-setup",
+  "postStartCommand": "course-desktop",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Robot desktop", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-vscode.cpptools"]
+    }
+  }
+}
