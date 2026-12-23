@@ -20,13 +20,17 @@ EOF
 RUN echo '<meta http-equiv="refresh" content="0;url=vnc.html?autoconnect=true&resize=remote">' \
   > /usr/share/novnc/index.html
 
-# Runs once: keep the workspace in /workspaces, which survives a rebuild
+# Runs once: put the workspace inside the repository, so it shows in the
+# editor's file list and can be saved with git
 COPY --chmod=755 <<'EOF' /usr/local/bin/course-setup
 #!/bin/bash
 set -e
-sudo mkdir -p /workspaces/ros2_ws/src
-sudo chown -R "$(id -u):$(id -g)" /workspaces/ros2_ws
-ln -sfn /workspaces/ros2_ws ~/ros2_ws
+ws="$PWD/ros2_ws"
+# Codespaces made before this change keep the workspace they already have
+if [ -n "$(ls -A /workspaces/ros2_ws/src 2>/dev/null)" ]; then ws=/workspaces/ros2_ws; fi
+mkdir -p "$ws/src"
+[ -f "$ws/.gitignore" ] || printf 'build/\ninstall/\nlog/\n' > "$ws/.gitignore"
+ln -sfn "$ws" ~/ros2_ws
 sudo apt-get update || true
 rosdep update || true
 EOF

@@ -60,6 +60,7 @@ article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>detai
 @media(prefers-reduced-motion:reduce){.dot{display:none}}
 #v-reader pre,#v-fixes pre,code,#cheats code,#log,#cmd,#chips button{font-variant-ligatures:none}
 .gaps{margin-top:18px;gap:14px 40px}.gaps dt{margin-top:0}
+.op{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-bottom:1px solid var(--line);font-size:14px}.op span{flex:none;color:var(--soft)}.op code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:none;padding:4px 0}
 </style></head><body>
 <header id="top"><a class="brand" href="#home"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="#7ee081"><circle cx="33" cy="20" r="5"/><circle cx="12" cy="8" r="4"/><circle cx="26" cy="8" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="26" cy="32" r="4"/></g><ellipse cx="19" cy="20" rx="13" ry="11.500" fill="#1f9d55"/><path d="M19 12l7 4v8l-7 4-7-4v-8z" fill="#7ee081"/></svg>Turtle to Robot</a>
 <nav><a href="#home">Course</a><a href="#cheatsheet">Cheat sheet</a><a href="#fixes">Fixes</a></nav></header>
@@ -108,8 +109,18 @@ article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>detai
 <h2>Quickest: use ROS 2 in your browser</h2>
 <p>GitHub Codespaces gives you a ready-made ROS 2 computer in a browser tab, with nothing to install. You need a GitHub account. Free personal accounts include a monthly allowance, about 60 hours on the smallest machine.</p>
 <p><a class="btn" href="https://codespaces.new/raycodeit/ros2-learning">Open in Codespaces</a></p>
-<p>The first start takes several minutes. Then run <code>ros2 run turtlesim turtlesim_node</code>, open the <b>Ports</b> tab and click the globe next to <b>Robot desktop</b> to see the turtle. ROS 2 is already loaded in every terminal, so you can skip to the <a href="#turtlesim">next lesson</a>.</p>
-<div class="note"><b>Save your work to GitHub.</b> Deleting a codespace deletes the code in it. Stop it when you finish for the day, so it doesn't use up your hours. For the Gazebo and Nav2 lessons, a computer with a graphics card will probably run better.</div>
+<ol><li>Click the button, then <b>Create codespace</b>. The first start takes several minutes. Wait until the terminal at the bottom shows a line ending in <code>$</code>.</li>
+<li>Paste this into the terminal and press Enter. If your browser asks to use the clipboard, allow it.
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre></li>
+<li>Click the <b>Ports</b> tab next to the terminal, then the globe next to <b>Robot desktop</b>. A new browser tab opens with the turtle in it.</li>
+<li>Go back to the terminal and press <b>Ctrl+C</b> to stop the turtle.</li></ol>
+<p>If you can see the turtle, ROS 2 works. Skip the rest of this page, answer the question at the bottom and go to the next lesson.</p>
+<h2>Find your way around a codespace</h2>
+<dl><dt>Terminals</dt><dd>Lessons often need two or three at once. Click <b>+</b> in the terminal panel to open another, and use the list beside it to switch. "Terminal 2" in a lesson means your second one.</dd>
+<dt>Windows</dt><dd>Turtlesim, RViz and Gazebo all open in the <b>Robot desktop</b> tab, not in the editor. Keep that tab open. If one window hides another, drag it by its title bar. If a window is partly off the screen, double-click its title bar to make it fill the screen.</dd>
+<dt>Files</dt><dd>Your code goes in <code>~/ros2_ws</code>, which is the <code>ros2_ws</code> folder in the file list on the left.</dd>
+<dt>Stopping</dt><dd>When you finish for the day, go to <a href="https://github.com/codespaces">github.com/codespaces</a>, open the <b>…</b> menu and choose <b>Stop codespace</b>, so it doesn't use up your hours. Open it from the same page next time. Your files will be there, but you'll need to start your programs again.</dd>
+<dt>Deleting</dt><dd>Deleting a codespace deletes any work you haven't pushed to GitHub. <a href="#package">Lesson 4</a> shows how to push it.</dd></dl>
 <h2>Or install it: get to an Ubuntu 26.04 terminal</h2>
 <dl><dt>Ubuntu 26.04</dt><dd>You're there. Go to the next step.</dd>
 <dt>Windows</dt><dd>Open PowerShell as administrator, run the command below, restart if asked, then open Ubuntu from the Start menu. Windows like turtlesim's open normally on Windows 11.
@@ -146,9 +157,11 @@ source ~/.bashrc</pre>
 <p class="lede">On your first day you'll be handed a robot with dozens of nodes and thin documentation. These commands are how you find your way around it.</p>
 <h2>Start the turtle and drive it</h2>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<p>In a codespace, the turtle's window is in the <b>Robot desktop</b> tab. Leave the first terminal running, open a second one and run:</p>
 <pre data-f="Terminal 2">ros2 run turtlesim turtle_teleop_key</pre>
-<p><code>ros2 run</code> takes a package name, then a program in that package. Click the second terminal and use the arrow keys.</p>
+<p><code>ros2 run</code> takes a package name, then a program in that package. Click inside the second terminal and press the arrow keys. The turtle moves while you type in the terminal, not in its window, so put the two browser tabs side by side.</p>
 <h2>Ask what is running</h2>
+<p>Open a third terminal and run these one at a time. The last two keep going until you press <b>Ctrl+C</b>.</p>
 <pre data-f="Terminal 3">ros2 node list                      # which nodes are running?
 ros2 node info /turtlesim           # what does this one publish and accept?
 ros2 topic list -t                  # which topics exist, and of what type?
@@ -158,11 +171,11 @@ ros2 topic hz /turtle1/pose         # how often do they arrive?</pre>
 <p>The habit to learn is: <b>list</b> to find a name, <b>info</b> to find its type, <b>interface show</b> to see the fields, then <b>echo</b> or <b>pub</b> to use it.</p>
 <h2>Try the same steps here</h2>
 <div class="slot" data-c="ros2 node info /turtlesim|ros2 topic info /turtle1/cmd_vel|ros2 run turtlesim turtle_teleop_key|ros2 topic hz /turtle1/pose|ros2 action send_goal /turtle1/rotate_absolute turtlesim_msgs/action/RotateAbsolute &quot;{theta: 1.57}&quot;"></div>
-<p>To see the graph as a picture on your own computer, run <code>rqt_graph</code> while the turtle is running.</p>
+<p>To see the graph as a picture, run <code>rqt_graph</code> while the turtle is running. In a codespace it opens in the <b>Robot desktop</b> tab.</p>
 <div class="quiz" data-q="You know a topic is called /scan but not what is in it. What do you run first?" data-o="ros2 topic info /scan|ros2 topic pub /scan|ros2 node list" data-a="0" data-w="info tells you the message type. Then ros2 interface show with that type lists every field."></div>
 </article>
 
-<article id="l-package" data-t="Make a workspace and package" data-p="Foundations" data-m="15" data-d="Where your code lives and how it builds">
+<article id="l-package" data-t="Make a workspace and package" data-p="Foundations" data-m="25" data-d="Where your code lives and how it builds">
 <p class="lede">Your code lives in <b>packages</b>, and packages live in a <b>workspace</b>. You'll keep a Python package and a C++ package, and write the core nodes in both.</p>
 <h2>Create both</h2>
 <pre data-f="Terminal">mkdir -p ~/ros2_ws/src
@@ -171,6 +184,7 @@ ros2 pkg create --build-type ament_python --license Apache-2.0 my_turtle \
   --dependencies rclpy geometry_msgs turtlesim_msgs std_srvs tf2_ros</pre>
 <pre data-f="Terminal">ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_turtle_cpp \
   --dependencies rclcpp geometry_msgs turtlesim_msgs std_srvs</pre>
+<div class="note"><b>Did it say "The directory already exists"?</b> You already created that package. That's fine, so carry on with the next step.</div>
 <p>The Python package gets this layout. The two marked files are the ones people forget to edit.</p>
 <pre data-f="What was created">ros2_ws/
 └── src/
@@ -188,9 +202,24 @@ ros2 pkg create --build-type ament_python --license Apache-2.0 my_turtle \
 rosdep install -i --from-path src --rosdistro lyrical -y
 colcon build
 source install/setup.bash</pre>
-<p><code>rosdep</code> installs anything your package needs. The first time you use it, run <code>sudo rosdep init</code> and <code>rosdep update</code>. <code>colcon build</code> copies your code into <code>install/</code>, and that copy is what runs.</p>
-<p>Put <code>src/</code> under Git now, and ignore <code>build/</code>, <code>install/</code> and <code>log/</code>. Your commit history is part of your portfolio.</p>
+<p><code>rosdep</code> installs anything your package needs. On your own computer, run <code>sudo rosdep init</code> and <code>rosdep update</code> once first. A codespace has done that for you. <code>colcon build</code> copies your code into <code>install/</code>, and that copy is what runs.</p>
 <div class="note"><b>Each time you change code:</b> build from <code>~/ros2_ws</code>, source <code>install/setup.bash</code>, then run. If your change seems to have no effect, you probably skipped the build.</div>
+<h2>How to add or edit a file</h2>
+<p>From here on, each file in a lesson has two <b>Copy</b> buttons. The top one copies a command that opens the file. The bottom one copies the code. Try it with this file, which the lessons don't use for anything else:</p>
+<pre data-f="src/notes.md"># My ROS 2 notes</pre>
+<ol><li>Copy the top line, paste it into the terminal and press Enter. The file opens in an editor tab, which is empty if the file is new.</li>
+<li>Copy the code, click inside the editor tab, and paste with <b>Ctrl+V</b> (<b>Cmd+V</b> on a Mac).</li>
+<li>Save with <b>Ctrl+S</b> (<b>Cmd+S</b>).</li></ol>
+<p>If a file already has something in it, the lesson says whether to replace all of it or only part. To replace everything, press <b>Ctrl+A</b> (<b>Cmd+A</b>) before you paste. The <code>code</code> command needs VS Code, which a codespace has built in. On your own computer, any editor will do.</p>
+<h2>Save your work to GitHub</h2>
+<p>Do this at the end of every lesson.</p>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Create my first packages"</pre>
+<p>In a codespace, the first commit asks whether to link to a <b>fork</b>, which is your own copy of the course repository on GitHub. Type <code>y</code> and press Enter. When it finishes, send your code there:</p>
+<pre data-f="Terminal">git push -u origin HEAD</pre>
+<p>Later lessons put these commands in one block, because GitHub only asks once.</p>
+<p>On your own computer, set up Git first: run <code>git init</code> in <code>~/ros2_ws</code>, put <code>build/</code>, <code>install/</code> and <code>log/</code> in a <code>.gitignore</code> file, and connect it to a new GitHub repository. Your commit history is part of your portfolio.</p>
 <div class="quiz" data-q="You fix a bug in your node and run it again, but the bug is still there. Why?" data-o="Python cached the error|ros2 run uses the copy in install/, so you need to build again|The node must be renamed" data-a="1" data-w="ros2 run starts the installed copy, not the file you edited. Run colcon build again."></div>
 </article>
 
@@ -276,24 +305,27 @@ int main(int argc, char ** argv)
 <dt><code>rclpy.spin(...)</code></dt><dd>Hands control to ROS, which waits for events and calls your functions. Without it the program would end at once.</dd></dl>
 <p>In C++ the pieces match one for one. The main differences are that publishers and timers are held in shared pointers, and that they are destroyed if you don't store them in a member variable. A timer that never fires is often one nobody kept.</p>
 <h2>Register it</h2>
-<p>Tell <code>ros2 run</code> about your program by adding a line in <code>setup.py</code>.</p>
-<pre data-f="src/my_turtle/setup.py">entry_points={
-    'console_scripts': [
-        'circle = my_turtle.circle:main',
-    ],
-},</pre>
-<p>Read it as: the command <code>circle</code> runs <code>main</code> from the file <code>my_turtle/circle.py</code>.</p>
-<p>In C++, tell CMake instead:</p>
-<pre data-f="src/my_turtle_cpp/CMakeLists.txt, below the find_package lines">add_executable(circle src/circle.cpp)
+<p><code>ros2 run</code> only finds programs you've registered.</p>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+        ],
+    },</pre>
+<p>Read it as: the command <code>circle</code> runs <code>main</code> from the file <code>my_turtle/circle.py</code>. Keep the <code>)</code> that ends the file.</p>
+<p>For C++, add this to <code>CMakeLists.txt</code>, just above <code>if(BUILD_TESTING)</code>:</p>
+<pre data-f="src/my_turtle_cpp/CMakeLists.txt, above if(BUILD_TESTING)" data-e="src/my_turtle_cpp/CMakeLists.txt">add_executable(circle src/circle.cpp)
 target_link_libraries(circle PUBLIC rclcpp::rclcpp geometry_msgs::geometry_msgs)
-
 install(TARGETS circle DESTINATION lib/${PROJECT_NAME})</pre>
 <h2>Build and run</h2>
-<p>Keep turtlesim running in another terminal.</p>
-<pre data-f="Terminal">cd ~/ros2_ws
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<p>Then build your code and run it. If you wrote only one version, build only that package.</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build --packages-select my_turtle my_turtle_cpp
 source install/setup.bash
 ros2 run my_turtle circle        # or: ros2 run my_turtle_cpp circle</pre>
+<p>The turtle should draw a circle. Press <b>Ctrl+C</b> in Terminal 2 to stop it. You can also try the finished node here:</p>
 <div class="slot" data-c="ros2 run my_turtle circle|ros2 topic hz /turtle1/cmd_vel|ros2 topic info /turtle1/cmd_vel"></div>
 <div class="try"><h3>Your turn</h3><p>The radius of the circle is linear speed divided by angular speed. Change the node to draw a circle with a radius of 1, then a spiral.</p><details><summary>Show a spiral</summary><pre data-f="Changes to circle.py"># at the end of __init__
 self.speed = 0.5
@@ -302,6 +334,11 @@ self.speed = 0.5
 msg.linear.x = self.speed
 msg.angular.z = 2.0
 self.speed += 0.01</pre></details></div>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add circle node"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="What does rclpy.spin(node) do?" data-o="Rotates the robot|Waits for events and calls your callbacks|Builds the node" data-a="1" data-w="Timers and subscriptions only run while the node is spinning."></div>
 </article>
 
@@ -392,17 +429,31 @@ int main(int argc, char ** argv)
 <dl><dt><code>create_subscription(Pose, '/turtle1/pose', self.on_pose, 10)</code></dt><dd>ROS calls <code>on_pose</code> with every new message. The type and the topic name must both match the publisher's, or nothing arrives.</dd>
 <dt>No timer</dt><dd>The incoming messages set the pace. Turtlesim sends its position about 60 times a second.</dd></dl>
 <h2>Register, build and run</h2>
-<pre data-f="Add to console_scripts in setup.py">'wall_guard = my_turtle.wall_guard:main',</pre>
-<pre data-f="Or in CMakeLists.txt for C++">add_executable(wall_guard src/wall_guard.cpp)
-target_link_libraries(wall_guard PUBLIC
-  rclcpp::rclcpp geometry_msgs::geometry_msgs turtlesim_msgs::turtlesim_msgs)
-
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+        ],
+    },</pre>
+<p>For C++, add this to <code>CMakeLists.txt</code>, just above <code>if(BUILD_TESTING)</code>:</p>
+<pre data-f="src/my_turtle_cpp/CMakeLists.txt, above if(BUILD_TESTING)" data-e="src/my_turtle_cpp/CMakeLists.txt">add_executable(wall_guard src/wall_guard.cpp)
+target_link_libraries(wall_guard PUBLIC rclcpp::rclcpp geometry_msgs::geometry_msgs turtlesim_msgs::turtlesim_msgs)
 install(TARGETS wall_guard DESTINATION lib/${PROJECT_NAME})</pre>
-<pre data-f="Terminal">colcon build --packages-select my_turtle
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select my_turtle my_turtle_cpp
 source install/setup.bash
-ros2 run my_turtle wall_guard</pre>
+ros2 run my_turtle wall_guard        # or: ros2 run my_turtle_cpp wall_guard</pre>
+<p>The turtle should drive around and turn away from each wall. Press <b>Ctrl+C</b> to stop it.</p>
 <div class="slot" data-c="ros2 run my_turtle wall_guard|ros2 topic echo /turtle1/pose|ros2 node list"></div>
 <div class="note"><b>Keep callbacks short.</b> A node runs one callback at a time by default. If one sleeps for two seconds, every other message waits for two seconds.</div>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add wall guard"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="Your subscriber runs without errors but its callback is never called. What should you check first?" data-o="Whether the topic name and type match the publisher|Whether Python is up to date|Whether the queue size is large enough" data-a="0" data-w="A misspelled topic isn't an error in ROS: you simply subscribe to a topic nobody publishes on. ros2 topic info shows the publisher count."></div>
 </article>
 
@@ -517,19 +568,42 @@ int main(int argc, char ** argv)
   return 0;
 }</pre>
 </div>
-<pre data-f="Add to console_scripts in setup.py">'pen_client = my_turtle.pen_client:main',
-'reset_counter = my_turtle.reset_counter:main',</pre>
-<p>For the C++ version, add it to CMake as before and link <code>std_srvs::std_srvs</code>. The <a href="#executors">lesson on threads</a> shows why waiting inside a callback freezes a node.</p>
-<p>Build, source and run <code>reset_counter</code>, then call it from another terminal:</p>
-<pre data-f="Terminal">ros2 service call /reset_count std_srvs/srv/Trigger</pre>
+<h2>Register, build and run</h2>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+        ],
+    },</pre>
+<p>For C++, add this to <code>CMakeLists.txt</code>, just above <code>if(BUILD_TESTING)</code>:</p>
+<pre data-f="src/my_turtle_cpp/CMakeLists.txt, above if(BUILD_TESTING)" data-e="src/my_turtle_cpp/CMakeLists.txt">add_executable(reset_counter src/reset_counter.cpp)
+target_link_libraries(reset_counter PUBLIC rclcpp::rclcpp std_srvs::std_srvs)
+install(TARGETS reset_counter DESTINATION lib/${PROJECT_NAME})</pre>
+<p>Start the turtle in Terminal 1 with <code>ros2 run turtlesim turtlesim_node</code>, because the pen client talks to it. Then build and run both nodes:</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select my_turtle my_turtle_cpp
+source install/setup.bash
+ros2 run my_turtle pen_client
+ros2 run my_turtle reset_counter     # or: ros2 run my_turtle_cpp reset_counter</pre>
+<p>The pen client changes the turtle's pen and exits. The counter keeps running, so call it from a new terminal:</p>
+<pre data-f="Terminal 3">ros2 service call /reset_count std_srvs/srv/Trigger</pre>
 <pre data-f="Output">std_srvs.srv.Trigger_Response(success=True, message='count was 4')</pre>
+<p>The <a href="#executors">lesson on threads</a> shows why waiting inside a callback freezes a node.</p>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add service client and server"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="Which of these is a good fit for a service?" data-o="Streaming camera images|Driving across the building, which takes two minutes|Asking a map node to save its map to a file" data-a="2" data-w="It's a single, quick request with a clear answer. The drive is long and should be cancellable, so it suits an action."></div>
 </article>
 
 <article id="l-parameters" data-t="Add parameters" data-p="Core nodes" data-m="15" data-d="Change settings without editing code">
 <p class="lede">Speeds, limits and port names shouldn't be buried in code. Make them parameters and you can change them while the node runs.</p>
 <h2>Update the circle node</h2>
-<p>Replace <code>circle.py</code> with this version. The changes are the two <code>declare_parameter</code> lines and the way <code>tick</code> reads them.</p>
+<p>Open your circle node and replace everything in it with this version. The changes are the two <code>declare_parameter</code> lines and the way <code>tick</code> reads them.</p>
 <div class="tabs">
 <pre data-l="Python" data-f="src/my_turtle/my_turtle/circle.py">import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -564,45 +638,84 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()</pre>
-<pre data-l="C++" data-f="The changed parts of circle.cpp">Circle()
-: Node("circle")
-{
-  declare_parameter("speed", 2.0);
-  declare_parameter("turn_rate", 1.0);
-  pub_ = create_publisher&lt;geometry_msgs::msg::Twist&gt;("/turtle1/cmd_vel", 10);
-  timer_ = create_wall_timer(100ms, [this] {tick();});
-}
+<pre data-l="C++" data-f="src/my_turtle_cpp/src/circle.cpp">#include &lt;chrono&gt;
+#include &lt;memory&gt;
 
-void tick()
+#include "geometry_msgs/msg/twist.hpp"
+#include "rclcpp/rclcpp.hpp"
+
+using namespace std::chrono_literals;
+
+class Circle : public rclcpp::Node
 {
-  geometry_msgs::msg::Twist msg;
-  msg.linear.x = get_parameter("speed").as_double();
-  msg.angular.z = get_parameter("turn_rate").as_double();
-  pub_-&gt;publish(msg);
+public:
+  Circle()
+  : Node("circle")
+  {
+    declare_parameter("speed", 2.0);
+    declare_parameter("turn_rate", 1.0);
+    pub_ = create_publisher&lt;geometry_msgs::msg::Twist&gt;("/turtle1/cmd_vel", 10);
+    timer_ = create_wall_timer(100ms, [this] {tick();});
+  }
+
+private:
+  void tick()
+  {
+    geometry_msgs::msg::Twist msg;
+    msg.linear.x = get_parameter("speed").as_double();
+    msg.angular.z = get_parameter("turn_rate").as_double();
+    pub_-&gt;publish(msg);
+  }
+
+  rclcpp::Publisher&lt;geometry_msgs::msg::Twist&gt;::SharedPtr pub_;
+  rclcpp::TimerBase::SharedPtr timer_;
+};
+
+int main(int argc, char ** argv)
+{
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared&lt;Circle&gt;());
+  rclcpp::shutdown();
+  return 0;
 }</pre>
 </div>
 <p>The default value also sets the type. <code>2.0</code> makes a decimal parameter, so setting it to <code>3</code> is rejected. Write <code>3.0</code>.</p>
 <h2>Set them at start, or live</h2>
-<pre data-f="Terminal 1">ros2 run my_turtle circle --ros-args -p speed:=1.0</pre>
-<pre data-f="Terminal 2">ros2 param list /circle
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<p>Build again, then start the circle with a slower speed:</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select my_turtle my_turtle_cpp
+source install/setup.bash
+ros2 run my_turtle circle --ros-args -p speed:=1.0</pre>
+<p>While it runs, change it from a third terminal and watch the turtle:</p>
+<pre data-f="Terminal 3">ros2 param list /circle
 ros2 param set /circle speed 3.0
 ros2 param dump /circle</pre>
 <p>Because <code>tick</code> reads the parameter every time, a change shows immediately. Try it here, on your node and on turtlesim's own background color:</p>
 <div class="slot" data-c="ros2 run my_turtle circle|ros2 param set /circle speed 4.0|ros2 param set /circle turn_rate 3.0|ros2 param set /turtlesim background_g 160|ros2 param list"></div>
 <h2>Keep settings in a file</h2>
-<pre data-f="circle.yaml">/circle:
+<pre data-f="circle.yaml" data-e="circle.yaml">/circle:
   ros__parameters:
     speed: 1.5
     turn_rate: 0.8</pre>
-<pre data-f="Terminal">ros2 run my_turtle circle --ros-args --params-file circle.yaml</pre>
+<p>Stop the circle with <b>Ctrl+C</b>, then start it with the file:</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+ros2 run my_turtle circle --ros-args --params-file circle.yaml</pre>
 <p>Note the double underscore in <code>ros__parameters</code>.</p>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add parameters"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="You read a parameter once in __init__ and store it. What happens after ros2 param set?" data-o="The node uses the new value immediately|The parameter changes, but the node keeps using the old stored value|The node restarts" data-a="1" data-w="Setting succeeds, but your stored copy doesn't change. Read it where you use it, or register a callback with add_on_set_parameters_callback."></div>
 </article>
 
 <article id="l-launch" data-t="Start everything with launch" data-p="Core nodes" data-m="15" data-d="One command for the whole system">
 <p class="lede">Real robots run dozens of nodes. A launch file starts them all, with their settings, from one command.</p>
 <h2>Write the launch file</h2>
-<p>Make a <code>launch</code> folder next to <code>setup.py</code>.</p>
+<p>Make a <code>launch</code> folder in the package, then create the file.</p>
+<pre data-f="Terminal">mkdir -p ~/ros2_ws/src/my_turtle/launch</pre>
 <pre data-f="src/my_turtle/launch/demo_launch.py">from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
@@ -625,26 +738,35 @@ def generate_launch_description():
         ),
     ])</pre>
 <h2>Install it with the package</h2>
-<p>Python packages only install what <code>setup.py</code> lists, so add one line to <code>data_files</code>.</p>
-<pre data-f="src/my_turtle/setup.py">data_files=[
-    ('share/ament_index/resource_index/packages',
-        ['resource/' + package_name]),
-    ('share/' + package_name, ['package.xml']),
-    ('share/' + package_name + '/launch', ['launch/demo_launch.py']),
-],</pre>
+<p>Python packages only install what <code>setup.py</code> lists, so the launch file needs its own line. Replace the whole <code>data_files</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the data_files block" data-e="src/my_turtle/setup.py">    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', ['launch/demo_launch.py']),
+    ],</pre>
 <h2>Run it</h2>
-<pre data-f="Terminal">colcon build --packages-select my_turtle
+<p>First stop any turtlesim that is still running, because this starts its own.</p>
+<pre data-f="Terminal 1">cd ~/ros2_ws
+colcon build --packages-select my_turtle
 source install/setup.bash
 ros2 launch my_turtle demo_launch.py speed:=1.0</pre>
-<p>Ctrl+C stops every node together.</p>
+<p>A turtle appears, already driving in a circle. In a codespace, look in the <b>Robot desktop</b> tab. <b>Ctrl+C</b> stops every node together.</p>
 <h2>Reuse nodes by renaming their topics</h2>
-<p>A node written for one topic can be pointed at another without changing its code. This is called <b>remapping</b>. Here the circle node drives a second turtle:</p>
-<pre data-f="Another entry in the launch file">Node(
-    package='my_turtle',
-    executable='circle',
-    name='circle_leo',
-    remappings=[('/turtle1/cmd_vel', '/leo/cmd_vel')],
-),</pre>
+<p>A node written for one topic can be pointed at another without changing its code. This is called <b>remapping</b>. Here the circle node drives a second turtle. Paste this into <code>demo_launch.py</code>, just above the last line that has <code>])</code>:</p>
+<pre data-f="src/my_turtle/launch/demo_launch.py, above the last ])" data-e="src/my_turtle/launch/demo_launch.py">        Node(
+            package='my_turtle',
+            executable='circle',
+            name='circle_leo',
+            remappings=[('/turtle1/cmd_vel', '/leo/cmd_vel')],
+        ),</pre>
+<p>Build and launch again as above. Then add the second turtle, which starts circling at once:</p>
+<pre data-f="Terminal 2">ros2 service call /spawn turtlesim_msgs/srv/Spawn "{x: 2.0, y: 7.0, theta: 0.0, name: 'leo'}"</pre>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add launch file"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="ros2 launch says your launch file was not found in the package. What did you probably miss?" data-o="Adding it to data_files in setup.py, then building|Making it executable|Starting turtlesim first" data-a="0" data-w="ros2 launch looks in the installed package, so the file must be listed in data_files and built."></div>
 </article>
 
@@ -654,7 +776,7 @@ ros2 launch my_turtle demo_launch.py speed:=1.0</pre>
 <p>Interfaces go in their own package, and it has to be a CMake package even when all your nodes are Python.</p>
 <pre data-f="Terminal">cd ~/ros2_ws/src
 ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_interfaces
-mkdir my_interfaces/action</pre>
+mkdir -p my_interfaces/action</pre>
 <h2>Describe the data</h2>
 <pre data-f="src/my_interfaces/action/DriveTo.action"># Goal
 float32 x
@@ -668,19 +790,27 @@ float32 distance_left</pre>
 <p>Each line is a type and a name. The number of <code>---</code> separators depends on what you're defining:</p>
 <dl><dt><code>.msg</code> in <code>msg/</code></dt><dd>One part, no separator.</dd><dt><code>.srv</code> in <code>srv/</code></dt><dd>Request, then response.</dd><dt><code>.action</code> in <code>action/</code></dt><dd>Goal, then result, then feedback.</dd></dl>
 <h2>Generate the code</h2>
-<pre data-f="CMakeLists.txt, below find_package(ament_cmake REQUIRED)">find_package(rosidl_default_generators REQUIRED)
+<p>In <code>CMakeLists.txt</code>, paste this below the line <code>find_package(ament_cmake REQUIRED)</code>:</p>
+<pre data-e="src/my_interfaces/CMakeLists.txt" data-f="src/my_interfaces/CMakeLists.txt, below find_package(ament_cmake REQUIRED)">find_package(rosidl_default_generators REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "action/DriveTo.action"
 )</pre>
-<pre data-f="package.xml, above &lt;export&gt;">&lt;buildtool_depend>rosidl_default_generators&lt;/buildtool_depend>
+<p>In <code>package.xml</code>, paste this just above <code>&lt;export&gt;</code>:</p>
+<pre data-e="src/my_interfaces/package.xml" data-f="src/my_interfaces/package.xml, above &lt;export&gt;">&lt;buildtool_depend>rosidl_default_generators&lt;/buildtool_depend>
 &lt;exec_depend>rosidl_default_runtime&lt;/exec_depend>
 &lt;member_of_group>rosidl_interface_packages&lt;/member_of_group></pre>
+<p>Then build it:</p>
 <pre data-f="Terminal">cd ~/ros2_ws
 colcon build --packages-select my_interfaces
 source install/setup.bash
 ros2 interface show my_interfaces/action/DriveTo</pre>
 <p>If the last command prints your file, both Python and C++ can now use it.</p>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add DriveTo action"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="How many --- lines does a .srv file have?" data-o="None|One|Two" data-a="1" data-w="One, between the request and the response. An action has two, because it has three parts."></div>
 </article>
 
@@ -782,17 +912,35 @@ if __name__ == '__main__':
 <h2>Why two extra pieces are needed</h2>
 <p><code>execute</code> runs for several seconds. With the default setup, it would block <code>on_pose</code> and the turtle would never learn that it had moved. <code>MultiThreadedExecutor</code> provides several threads, and <code>ReentrantCallbackGroup</code> allows these callbacks to overlap.</p>
 <h2>Build and send a goal</h2>
-<pre data-f="Add to package.xml">&lt;depend>my_interfaces&lt;/depend></pre>
-<pre data-f="Add to console_scripts in setup.py">'drive_server = my_turtle.drive_server:main',</pre>
-<pre data-f="Terminal 1">cd ~/ros2_ws
+<p>In <code>package.xml</code>, paste this below the other <code>&lt;depend&gt;</code> lines:</p>
+<pre data-e="src/my_turtle/package.xml" data-f="src/my_turtle/package.xml, below the other depend lines">  &lt;depend>my_interfaces&lt;/depend></pre>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+            'drive_server = my_turtle.drive_server:main',
+        ],
+    },</pre>
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build
 source install/setup.bash
 ros2 run my_turtle drive_server</pre>
-<pre data-f="Terminal 2">source ~/ros2_ws/install/setup.bash
+<p>The server waits quietly for a goal. Send one from a third terminal:</p>
+<pre data-f="Terminal 3">source ~/ros2_ws/install/setup.bash
 ros2 action send_goal /drive_to my_interfaces/action/DriveTo "{x: 8.0, y: 8.0}" --feedback</pre>
-<p>Press Ctrl+C in the second terminal while the turtle is moving to cancel the goal. Here, use the stop button:</p>
+<p>The turtle drives to the target and Terminal 3 ends with <code>SUCCEEDED</code>. To cancel a goal, press <b>Ctrl+C</b> in Terminal 3 while the turtle is moving. You can also try it here, where the stop button cancels:</p>
 <div class="slot" data-c="ros2 run my_turtle drive_server|ros2 action send_goal /drive_to my_interfaces/action/DriveTo &quot;{x: 9.0, y: 9.0}&quot; --feedback|ros2 action send_goal /drive_to my_interfaces/action/DriveTo &quot;{x: 2.0, y: 3.0}&quot;|ros2 action list -t"></div>
 <div class="try"><h3>Your turn</h3><p>Write a client node that visits four corners in order. Send the next goal when the result of the last one arrives. You'll need <code>ActionClient</code> from <code>rclpy.action</code>, <code>send_goal_async</code> and <code>get_result_async</code>.</p></div>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add drive_to action server"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="Why does the server need a multi-threaded executor?" data-o="To drive faster|So position updates keep arriving while execute is running|Because actions only work with threads" data-a="1" data-w="With one thread, the long execute callback would block on_pose, and the distance would never change."></div>
 </article>
 
@@ -836,9 +984,31 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()</pre>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+            'drive_server = my_turtle.drive_server:main',
+            'qos_listener = my_turtle.qos_listener:main',
+        ],
+    },</pre>
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select my_turtle
+source install/setup.bash
+ros2 run my_turtle qos_listener</pre>
+<p>It prints the turtle's position once a second. Leave it running.</p>
 <h2>Find a mismatch</h2>
-<pre data-f="Terminal">ros2 topic info /turtle1/pose --verbose</pre>
-<p>This lists the QoS of every publisher and subscriber. ROS also prints a warning when it finds a mismatch, so read your node's output:</p>
+<pre data-f="Terminal 3">ros2 topic info /turtle1/pose --verbose</pre>
+<p>This lists the QoS of every publisher and subscriber. Your listener asks for best effort and turtlesim offers reliable, so they connect.</p>
+<p>To see a mismatch, publish best effort in one terminal and ask for reliable in another:</p>
+<pre data-f="Terminal 3">ros2 topic pub -r 1 --qos-reliability best_effort /chat std_msgs/msg/String "{data: hello}"</pre>
+<pre data-f="Terminal 4">ros2 topic echo --qos-reliability reliable /chat std_msgs/msg/String</pre>
+<p>No messages arrive, and Terminal 4 warns you why:</p>
 <pre data-f="Output">[WARN] New publisher discovered on topic '/chat', offering incompatible QoS.
 No messages will be received from it. Last incompatible policy: RELIABILITY</pre>
 <div class="quiz" data-q="A lidar driver publishes best effort. Your subscriber uses the default of 10. What happens?" data-o="It works, but slowly|Nothing arrives, because reliable was demanded and best effort offered|The driver switches to reliable" data-a="1" data-w="Use qos_profile_sensor_data in your subscriber and the messages will arrive."></div>
@@ -900,10 +1070,29 @@ def main():
 
 if __name__ == '__main__':
     main()</pre>
-<p>Register it, build, and run it with and without <code>--threads</code>. We got:</p>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+            'drive_server = my_turtle.drive_server:main',
+            'qos_listener = my_turtle.qos_listener:main',
+            'starvation = my_turtle.starvation:main',
+        ],
+    },</pre>
+<p>Run it once each way. Let each run print a few lines, then press <b>Ctrl+C</b>.</p>
+<pre data-f="Terminal">cd ~/ros2_ws
+colcon build --packages-select my_turtle
+source install/setup.bash
+ros2 run my_turtle starvation</pre>
+<pre data-f="Terminal">ros2 run my_turtle starvation --threads</pre>
+<p>With <code>--threads</code>, stopping it may print a long <code>KeyboardInterrupt</code> message. That's harmless. We got:</p>
 <div class="bars"><div><span>One thread</span><i style="width:100%"></i><b>303 to 319 ms</b></div><div><span>Several threads</span><i style="width:6%"></i><b>14 to 26 ms</b></div></div>
 <p>At 1 m/s, a 300 ms gap means the robot travels 30 cm without control. Even the better figure misses the 10 ms target, and your numbers will vary with the computer. This is a big part of why tight control loops are usually written in C++.</p>
 <h2>The classic deadlock</h2>
+<p>You don't need to type in the rest of this lesson. Read it, and come back when a node freezes.</p>
 <pre data-f="Broken: this freezes the node">def on_timer(self):
     response = self.client.call(request)   # never returns</pre>
 <p>The reply is delivered by a callback, but the only thread is busy inside this one. In our test the node froze so firmly that it ignored an ordinary stop signal. Calling <code>rclpy.spin_until_future_complete</code> here fails too: on Lyrical it raises <code>Executor is already spinning</code>. The simplest fix is not to wait:</p>
@@ -926,7 +1115,7 @@ executor.spin();</pre>
 <div class="quiz" data-q="You switch to a MultiThreadedExecutor, but your callbacks still never overlap. Why?" data-o="The computer has too few cores|They are all in the node's default mutually exclusive group|Timers can't run in parallel" data-a="1" data-w="Extra threads only help callbacks that are allowed to overlap. Put them in separate groups, or in a reentrant one."></div>
 </article>
 
-<article id="l-lifecycle" data-t="Build a safety node" data-p="Production skills" data-m="35" data-d="Lifecycle, components and a watchdog in C++">
+<article id="l-lifecycle" data-t="Build a safety node" data-p="Production skills" data-m="45" data-d="Lifecycle, components and a watchdog in C++">
 <p class="lede">Something should always sit between your clever software and the motors. You'll build a speed limiter that also stops the robot when commands stop arriving, using the structure found in production C++ nodes.</p>
 <h2>Two patterns in one node</h2>
 <dl><dt>Lifecycle node</dt><dd>It has explicit states. <b>Configure</b> loads settings and opens hardware, <b>activate</b> allows output, <b>deactivate</b> stops it. A supervisor can then start a whole robot in order and know that each part is ready. Nav2 works this way.</dd>
@@ -939,7 +1128,7 @@ cd speed_limiter
 mkdir -p include/speed_limiter src launch test</pre>
 <h2>Write it</h2>
 <p>The arithmetic goes in its own header with no ROS in it, so the next lesson can test it alone.</p>
-<pre data-f="include/speed_limiter/limits.hpp">#pragma once
+<pre data-f="src/speed_limiter/include/speed_limiter/limits.hpp">#pragma once
 #include &lt;algorithm&gt;
 
 namespace speed_limiter
@@ -950,7 +1139,7 @@ inline double clamp_speed(double value, double limit)
   return std::clamp(value, -limit, limit);
 }
 }  // namespace speed_limiter</pre>
-<pre data-f="src/limiter.cpp">#include &lt;chrono&gt;
+<pre data-f="src/speed_limiter/src/limiter.cpp">#include &lt;chrono&gt;
 #include &lt;memory&gt;
 
 #include "geometry_msgs/msg/twist.hpp"
@@ -1036,8 +1225,8 @@ private:
 
 RCLCPP_COMPONENTS_REGISTER_NODE(speed_limiter::Limiter)</pre>
 <h2>Build it as a component</h2>
-<p>This is the whole file. The last block is for the next lesson, so leave it out until you have written the tests.</p>
-<pre data-f="CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
+<p>Replace everything in <code>CMakeLists.txt</code> with this:</p>
+<pre data-f="src/speed_limiter/CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
 project(speed_limiter)
 
 if(NOT CMAKE_CXX_STANDARD)
@@ -1071,17 +1260,9 @@ install(TARGETS limiter
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 
-if(BUILD_TESTING)
-  find_package(ament_cmake_gtest REQUIRED)
-  find_package(launch_testing_ament_cmake REQUIRED)
-  ament_add_gtest(test_limits test/test_limits.cpp)
-  target_include_directories(test_limits PRIVATE include)
-  add_launch_test(test/test_limiter_launch.py)
-endif()
-
 ament_package()</pre>
 <h2>Load it into a container</h2>
-<pre data-f="launch/bringup_launch.py">from launch import LaunchDescription
+<pre data-f="src/speed_limiter/launch/bringup_launch.py">from launch import LaunchDescription
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
 
@@ -1102,12 +1283,26 @@ def generate_launch_description():
                 ),
             ]),
     ])</pre>
-<p>Start turtlesim and the launch file, then move the node through its states by hand:</p>
-<pre data-f="Terminal">ros2 lifecycle set /speed_limiter configure
-ros2 lifecycle set /speed_limiter activate
-ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 3.0}, angular: {z: 0.5}}"</pre>
-<p>You asked for 3 m/s and the turtle does 1. Stop the publisher and the node prints <code>commands stopped arriving, stopping</code>.</p>
+<h2>Build and run it</h2>
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select speed_limiter
+source install/setup.bash
+ros2 launch speed_limiter bringup_launch.py</pre>
+<p>The node is loaded but not active yet. Move it through its states by hand, one command at a time. Each should answer <code>Transitioning successful</code>.</p>
+<pre data-f="Terminal 3">ros2 lifecycle set /speed_limiter configure</pre>
+<div class="note"><b>Did it say "Node not found"?</b> Wait a few seconds and run the same command again. ROS needs a moment to notice new nodes.</div>
+<pre data-f="Terminal 3">ros2 lifecycle set /speed_limiter activate</pre>
+<p>Now send it a speed that's too high:</p>
+<pre data-f="Terminal 3">ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 3.0}, angular: {z: 0.5}}"</pre>
+<p>You asked for 3 m/s and the turtle does 1. Press <b>Ctrl+C</b> in Terminal 3 to stop the commands. The turtle stops, and Terminal 2 prints <code>commands stopped arriving, stopping</code>.</p>
 <div class="note"><b>Worth raising in an interview:</b> this is a software limit, not a certified safety system. On real robots an emergency stop cuts motor power in hardware, whatever the software is doing.</div>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add speed limiter"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="Why does the limiter stop the robot when commands stop arriving, instead of repeating the last one?" data-o="It saves network traffic|If the planner crashes, the last command could drive the robot into something|Twist messages expire" data-a="1" data-w="Silence usually means something has failed. The safe response is to stop."></div>
 </article>
 
@@ -1209,6 +1404,20 @@ class TestLimiter(unittest.TestCase):
         self.assertTrue(self.wait_for(lambda m: m.linear.x == 0.5, fast))
         self.assertTrue(self.wait_for(lambda m: m.linear.x == 0.0))</pre>
 <p>Notice that it waits for a condition with a time limit. It never sleeps for a fixed time and hopes. Fixed sleeps make tests fail at random on slower machines.</p>
+<h2>Tell the build about the tests</h2>
+<p>Python tests are found automatically. For the C++ package, paste this into <code>CMakeLists.txt</code>, just above <code>ament_package()</code>:</p>
+<pre data-e="src/speed_limiter/CMakeLists.txt" data-f="src/speed_limiter/CMakeLists.txt, above ament_package()">if(BUILD_TESTING)
+  find_package(ament_cmake_gtest REQUIRED)
+  find_package(launch_testing_ament_cmake REQUIRED)
+  ament_add_gtest(test_limits test/test_limits.cpp)
+  target_include_directories(test_limits PRIVATE include)
+  add_launch_test(test/test_limiter_launch.py)
+endif()</pre>
+<p>In <code>package.xml</code>, paste the test dependencies just above <code>&lt;export&gt;</code>:</p>
+<pre data-e="src/speed_limiter/package.xml" data-f="src/speed_limiter/package.xml, above &lt;export&gt;">&lt;test_depend>ament_cmake_gtest&lt;/test_depend>
+&lt;test_depend>launch_testing_ament_cmake&lt;/test_depend>
+&lt;test_depend>launch_ros&lt;/test_depend>
+&lt;test_depend>rclpy&lt;/test_depend></pre>
 <h2>Run them</h2>
 <pre data-f="Terminal">cd ~/ros2_ws
 colcon build
@@ -1217,13 +1426,11 @@ colcon test --packages-select speed_limiter
 colcon test --packages-select my_turtle --pytest-args -k steering
 colcon test-result --verbose</pre>
 <p>Without the <code>-k steering</code> filter, <code>my_turtle</code> also runs the style checks that <code>ros2 pkg create</code> adds. Expect them to ask for copyright headers and docstrings.</p>
-<p>Add the test dependencies to <code>speed_limiter/package.xml</code>:</p>
-<pre data-f="package.xml">&lt;test_depend>ament_cmake_gtest&lt;/test_depend>
-&lt;test_depend>launch_testing_ament_cmake&lt;/test_depend>
-&lt;test_depend>launch_ros&lt;/test_depend>
-&lt;test_depend>rclpy&lt;/test_depend></pre>
 <h2>Run them on every push</h2>
-<p>With this file in your repository, GitHub builds and tests each change. A passing badge in the README tells a reviewer your project works before they read any code.</p>
+<p>GitHub can build and test each change for you. The file has to be at the top of your repository, so these commands find that folder and open the file:</p>
+<pre data-f="Terminal">cd "$(git -C ~/ros2_ws rev-parse --show-toplevel)"
+mkdir -p .github/workflows
+code .github/workflows/ci.yml</pre>
 <pre data-f=".github/workflows/ci.yml">name: CI
 on: [push, pull_request]
 
@@ -1240,25 +1447,35 @@ jobs:
         run: |
           apt-get update
           rosdep update
-          rosdep install -i --from-path src --rosdistro lyrical -y
+          rosdep install -i --from-path . --rosdistro lyrical -y
       - name: Build and test
         run: |
           source /opt/ros/lyrical/setup.bash
           colcon build
           source install/setup.bash
-          colcon test
+          colcon test --packages-select speed_limiter
+          colcon test --packages-select my_turtle --pytest-args -k steering
           colcon test-result --verbose</pre>
-<p>This assumes your packages sit in <code>src/</code> at the top of the repository.</p>
+<p>Save it, then commit and push from that same folder:</p>
+<pre data-f="Terminal">git add .
+git commit -m "Add tests and CI"
+git push -u origin HEAD</pre>
+<p>Open your repository on GitHub and click the <b>Actions</b> tab. If you're using a fork, GitHub asks you to enable workflows first, and the tests start from your next push. A green check tells a reviewer that your project works before they read any code.</p>
 <div class="quiz" data-q="Which test would you write first for a node that follows a path?" data-o="A full simulation run|Unit tests of the function that turns a position error into a velocity|A test that the node's name is correct" data-a="1" data-w="Most bugs are in the logic, and pure functions are fast to test and never flaky. Add a few launch and simulation tests on top."></div>
 </article>
 
-<article id="l-debug" data-t="Record and debug" data-p="Production skills" data-m="15" data-d="Bags, logs and a checklist">
+<article id="l-debug" data-t="Record and debug" data-p="Production skills" data-m="25" data-d="Bags, logs and a checklist">
 <p class="lede">Debugging appears in 26 of the 36 job openings we checked. Robots fail in ways that are hard to repeat, so the core skill is to record what happened and replay it at your desk.</p>
 <h2>Record and replay a bag</h2>
-<pre data-f="Terminal">ros2 bag record -o my_run --topics /turtle1/cmd_vel /turtle1/pose
-# Ctrl+C to stop
-ros2 bag info my_run
+<p>Use three terminals. Start the turtle and the circle node, then record them:</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">ros2 run my_turtle circle</pre>
+<pre data-f="Terminal 3">cd ~
+ros2 bag record -o my_run --topics /turtle1/cmd_vel /turtle1/pose</pre>
+<p>After about ten seconds, press <b>Ctrl+C</b> in Terminal 3, then in Terminal 2. The turtle stops. Now replay the recording, and it drives again without your node:</p>
+<pre data-f="Terminal 3">ros2 bag info my_run
 ros2 bag play my_run</pre>
+<p>Each recording needs a new name, so use <code>my_run2</code> next time.</p>
 <p>Playing a bag publishes the recorded messages again with the original timing. Your nodes can't tell the difference, so you can test new code against yesterday's sensor data.</p>
 <h2>Log with levels</h2>
 <pre data-f="Inside a node">self.get_logger().debug('details, hidden by default')
@@ -1270,11 +1487,13 @@ self.get_logger().info('not too often', throttle_duration_sec=1.0)</pre>
 <h2>When nothing happens</h2>
 <ol><li><code>ros2 node list</code>: is the node running?</li><li><code>ros2 topic info</code>: does the topic have at least one publisher and one subscriber?</li><li><code>ros2 topic hz</code>: are messages flowing?</li><li><code>ros2 topic echo</code>: do the values make sense?</li><li><code>ros2 topic info --verbose</code>: do the QoS settings match?</li><li><code>ros2 doctor</code>: is something wrong with the setup itself?</li></ol>
 <h2>See it</h2>
-<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both come with the desktop install.</p>
+<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both are already installed, and in a codespace their windows open in the <b>Robot desktop</b> tab.</p>
 <h2>When a C++ node crashes</h2>
-<pre data-f="Terminal">colcon build --packages-select my_turtle_cpp --cmake-args -DCMAKE_BUILD_TYPE=Debug
+<p>Run it inside a debugger:</p>
+<pre data-f="Terminal">cd ~/ros2_ws
+colcon build --packages-select my_turtle_cpp --cmake-args -DCMAKE_BUILD_TYPE=Debug
 ros2 run --prefix 'gdb -ex run --args' my_turtle_cpp circle</pre>
-<p>When it stops, type <code>bt</code> to see the chain of calls that led there.</p>
+<p>When it crashes, type <code>bt</code> to see the chain of calls that led there. This node doesn't crash, so press <b>Ctrl+C</b> to pause it, then type <code>quit</code> to leave.</p>
 <div class="quiz" data-q="A robot misbehaved once, in the field. What helps most afterwards?" data-o="A bag recorded during the run|A faster computer|Running it again and hoping" data-a="0" data-w="With a bag you can replay the exact inputs until you find the cause."></div>
 </article>
 
@@ -1326,9 +1545,28 @@ if __name__ == '__main__':
     main()</pre>
 <p>The last two transform lines are a <b>quaternion</b>, the four-number way ROS stores rotation. For a robot on flat ground only <code>z</code> and <code>w</code> are used, and the half-angle formula shown is all you need.</p>
 <h2>Look it up</h2>
-<pre data-f="Add to console_scripts in setup.py">'frame_publisher = my_turtle.frame_publisher:main',</pre>
-<p>Build and run <code>frame_publisher</code> alongside turtlesim, then ask where the turtle is:</p>
-<pre data-f="Terminal">ros2 run tf2_ros tf2_echo world turtle1</pre>
+<p>In <code>setup.py</code>, replace the whole <code>entry_points</code> block with this:</p>
+<pre data-f="src/my_turtle/setup.py, the entry_points block" data-e="src/my_turtle/setup.py">    entry_points={
+        'console_scripts': [
+            'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+            'drive_server = my_turtle.drive_server:main',
+            'qos_listener = my_turtle.qos_listener:main',
+            'starvation = my_turtle.starvation:main',
+            'frame_publisher = my_turtle.frame_publisher:main',
+        ],
+    },</pre>
+<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+colcon build --packages-select my_turtle
+source install/setup.bash
+ros2 run my_turtle frame_publisher</pre>
+<p>Now ask where the turtle is:</p>
+<pre data-f="Terminal 3">ros2 run tf2_ros tf2_echo world turtle1</pre>
+<p>It may print one error before the first transform arrives. After that, the position changes as you drive the turtle with <code>ros2 run turtlesim turtle_teleop_key</code> in a fourth terminal.</p>
 <p>In your own code, a <code>Buffer</code> collects transforms and answers questions:</p>
 <pre data-f="Looking up a transform">from rclpy.time import Time
 from tf2_ros import Buffer, TransformException, TransformListener
@@ -1346,20 +1584,30 @@ except TransformException as error:
 <p><code>Time()</code> means "the latest available". Always catch the exception: for the first moments after startup there is nothing in the buffer.</p>
 <p>Fixed parts, like a camera bolted to the body, need only one command:</p>
 <pre data-f="Terminal">ros2 run tf2_ros static_transform_publisher --x 0.1 --z 0.3 --frame-id base_link --child-frame-id camera</pre>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add frame publisher"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="How many parents can a frame have in tf2?" data-o="One|Two|Any number" data-a="0" data-w="It's a tree, so each frame has one parent. If two nodes publish different parents for the same frame, positions jump back and forth."></div>
 </article>
 
-<article id="l-sim" data-t="Simulate a robot in Gazebo" data-p="Real robots" data-m="45" data-d="URDF, lidar, physics and ROS together">
+<article id="l-sim" data-t="Simulate a robot in Gazebo" data-p="Real robots" data-m="60" data-d="URDF, lidar, physics and ROS together">
 <p class="lede">Turtlesim has no physics and no sensors. Here you describe a two-wheeled robot with a lidar, drop it into a walled room, and make it avoid the walls.</p>
+<h2>Before you start</h2>
+<p>These steps work in a <a href="#install">codespace</a> or on your own Ubuntu computer. In a codespace, Gazebo and RViz open in the <b>Robot desktop</b> tab: click the <b>Ports</b> tab, then the globe. Gazebo is heavy, so if you have the choice, use a 4-core machine. It uses your free hours twice as fast.</p>
 <h2>Install and create the package</h2>
-<pre data-f="Terminal">sudo apt install ros-lyrical-ros-gz ros-lyrical-xacro
+<pre data-f="Terminal">sudo apt update
+sudo apt install -y ros-lyrical-ros-gz ros-lyrical-xacro
 cd ~/ros2_ws/src
 ros2 pkg create --build-type ament_cmake --license Apache-2.0 my_robot
 cd my_robot
-mkdir urdf worlds config launch scripts</pre>
+mkdir -p urdf worlds config launch scripts</pre>
+<div class="note"><b>Did it say "The directory already exists"?</b> You created the package on an earlier try, and ROS won't overwrite it. That's fine. Skip the <code>ros2 pkg create</code> line and run the last two.</div>
+<p>You'll create five files inside <code>my_robot</code> and edit two that are already there. Open, paste and save each one, as in <a href="#package">lesson 4</a>.</p>
 <h2>Describe the robot</h2>
 <p>A URDF file is a tree of <b>links</b> (rigid parts) connected by <b>joints</b>. Each link can have a visual shape, a simpler collision shape, and inertia. Xacro adds variables and macros, so both wheels come from one definition.</p>
-<details><summary>Show my_robot.urdf.xacro</summary><pre data-f="urdf/my_robot.urdf.xacro">&lt;?xml version="1.0"?&gt;
+<details><summary>Create urdf/my_robot.urdf.xacro (open for the code)</summary><pre data-f="src/my_robot/urdf/my_robot.urdf.xacro">&lt;?xml version="1.0"?&gt;
 &lt;robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro"&gt;
 
   &lt;xacro:property name="wheel_radius" value="0.05"/&gt;
@@ -1391,10 +1639,11 @@ mkdir urdf worlds config launch scripts</pre>
     &lt;xacro:box_inertia m="4" x="0.35" y="0.25" z="0.10"/&gt;
   &lt;/link&gt;
 
+  &lt;!-- The wheels touch the floor as balls: one contact point keeps odometry accurate --&gt;
   &lt;xacro:macro name="wheel" params="side y"&gt;
     &lt;link name="${side}_wheel"&gt;
       &lt;visual&gt;&lt;geometry&gt;&lt;cylinder radius="${wheel_radius}" length="0.03"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
-      &lt;collision&gt;&lt;geometry&gt;&lt;cylinder radius="${wheel_radius}" length="0.03"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
+      &lt;collision&gt;&lt;geometry&gt;&lt;sphere radius="${wheel_radius}"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
       &lt;xacro:box_inertia m="0.3" x="0.1" y="0.1" z="0.03"/&gt;
     &lt;/link&gt;
     &lt;joint name="${side}_wheel_joint" type="continuous"&gt;
@@ -1452,6 +1701,10 @@ mkdir urdf worlds config launch scripts</pre>
       &lt;right_joint&gt;right_wheel_joint&lt;/right_joint&gt;
       &lt;wheel_separation&gt;${wheel_gap}&lt;/wheel_separation&gt;
       &lt;wheel_radius&gt;${wheel_radius}&lt;/wheel_radius&gt;
+      &lt;max_linear_acceleration&gt;0.5&lt;/max_linear_acceleration&gt;
+      &lt;min_linear_acceleration&gt;-0.5&lt;/min_linear_acceleration&gt;
+      &lt;max_angular_acceleration&gt;1.5&lt;/max_angular_acceleration&gt;
+      &lt;min_angular_acceleration&gt;-1.5&lt;/min_angular_acceleration&gt;
       &lt;topic&gt;cmd_vel&lt;/topic&gt;
       &lt;odom_topic&gt;odom&lt;/odom_topic&gt;
       &lt;tf_topic&gt;tf&lt;/tf_topic&gt;
@@ -1460,9 +1713,11 @@ mkdir urdf worlds config launch scripts</pre>
     &lt;/plugin&gt;
   &lt;/gazebo&gt;
 &lt;/robot&gt;</pre></details>
+<p>Check the file. A few lines of XML mean it's good. An error usually means part of the code wasn't pasted.</p>
+<pre data-f="Terminal">xacro ~/ros2_ws/src/my_robot/urdf/my_robot.urdf.xacro | head -5</pre>
 <div class="note"><b>If a simulated robot shakes or flies away,</b> check the inertia values first. Copying one matrix onto every link is the usual cause. The macro here calculates each from mass and size.</div>
 <h2>Build a room</h2>
-<details><summary>Show room.sdf</summary><pre data-f="worlds/room.sdf">&lt;?xml version="1.0"?&gt;
+<details><summary>Create worlds/room.sdf (open for the code)</summary><pre data-f="src/my_robot/worlds/room.sdf">&lt;?xml version="1.0"?&gt;
 &lt;sdf version="1.10"&gt;
   &lt;world name="room"&gt;
     &lt;physics name="1ms" type="ignored"&gt;
@@ -1482,34 +1737,40 @@ mkdir urdf worlds config launch scripts</pre>
       &lt;static&gt;true&lt;/static&gt;
       &lt;link name="link"&gt;
         &lt;collision name="c"&gt;&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;0 0 1&lt;/normal&gt;&lt;/plane&gt;&lt;/geometry&gt;&lt;/collision&gt;
-        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;0 0 1&lt;/normal&gt;&lt;size&gt;20 20&lt;/size&gt;&lt;/plane&gt;&lt;/geometry&gt;&lt;/visual&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;0 0 1&lt;/normal&gt;&lt;size&gt;20 20&lt;/size&gt;&lt;/plane&gt;&lt;/geometry&gt;
+          &lt;material&gt;&lt;ambient&gt;0.8 0.8 0.8 1&lt;/ambient&gt;&lt;diffuse&gt;0.8 0.8 0.8 1&lt;/diffuse&gt;&lt;/material&gt;&lt;/visual&gt;
       &lt;/link&gt;
     &lt;/model&gt;
     &lt;model name="walls"&gt;
       &lt;static&gt;true&lt;/static&gt;
       &lt;link name="north"&gt;&lt;pose&gt;3 0 0.25 0 0 0&lt;/pose&gt;
         &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
-        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;
+          &lt;material&gt;&lt;ambient&gt;0.27 0.34 1.0 1&lt;/ambient&gt;&lt;diffuse&gt;0.27 0.34 1.0 1&lt;/diffuse&gt;&lt;/material&gt;&lt;/visual&gt;&lt;/link&gt;
       &lt;link name="south"&gt;&lt;pose&gt;-3 0 0.25 0 0 0&lt;/pose&gt;
         &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
-        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;0.1 6 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;
+          &lt;material&gt;&lt;ambient&gt;0.27 0.34 1.0 1&lt;/ambient&gt;&lt;diffuse&gt;0.27 0.34 1.0 1&lt;/diffuse&gt;&lt;/material&gt;&lt;/visual&gt;&lt;/link&gt;
       &lt;link name="west"&gt;&lt;pose&gt;0 3 0.25 0 0 0&lt;/pose&gt;
         &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
-        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;
+          &lt;material&gt;&lt;ambient&gt;0.27 0.34 1.0 1&lt;/ambient&gt;&lt;diffuse&gt;0.27 0.34 1.0 1&lt;/diffuse&gt;&lt;/material&gt;&lt;/visual&gt;&lt;/link&gt;
       &lt;link name="east"&gt;&lt;pose&gt;0 -3 0.25 0 0 0&lt;/pose&gt;
         &lt;collision name="c"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/collision&gt;
-        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;&lt;/visual&gt;&lt;/link&gt;
+        &lt;visual name="v"&gt;&lt;geometry&gt;&lt;box&gt;&lt;size&gt;6 0.1 0.5&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;
+          &lt;material&gt;&lt;ambient&gt;0.27 0.34 1.0 1&lt;/ambient&gt;&lt;diffuse&gt;0.27 0.34 1.0 1&lt;/diffuse&gt;&lt;/material&gt;&lt;/visual&gt;&lt;/link&gt;
     &lt;/model&gt;
   &lt;/world&gt;
 &lt;/sdf&gt;</pre></details>
 <h2>Connect Gazebo to ROS</h2>
 <p>Gazebo has its own messaging system. The bridge copies chosen topics in one direction each: sensors out, commands in.</p>
-<pre data-f="config/bridge.yaml">- {ros_topic_name: /clock, gz_topic_name: /clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+<pre data-f="src/my_robot/config/bridge.yaml">- {ros_topic_name: /clock, gz_topic_name: /clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
 - {ros_topic_name: /scan, gz_topic_name: /scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
 - {ros_topic_name: /odom, gz_topic_name: /odom, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
 - {ros_topic_name: /tf, gz_topic_name: /tf, ros_type_name: tf2_msgs/msg/TFMessage, gz_type_name: gz.msgs.Pose_V, direction: GZ_TO_ROS}
 - {ros_topic_name: /cmd_vel, gz_topic_name: /cmd_vel, ros_type_name: geometry_msgs/msg/Twist, gz_type_name: gz.msgs.Twist, direction: ROS_TO_GZ}</pre>
-<pre data-f="launch/sim_launch.py">import os
+<p>The launch file starts Gazebo, adds the robot and runs the bridge.</p>
+<pre data-f="src/my_robot/launch/sim_launch.py">import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -1545,7 +1806,7 @@ def generate_launch_description():
     ])</pre>
 <h2>Avoid the walls</h2>
 <p>This is the wall guard again, now with a real sensor message and the sensor QoS profile.</p>
-<pre data-f="scripts/avoider.py">#!/usr/bin/env python3
+<pre data-f="src/my_robot/scripts/avoider.py">#!/usr/bin/env python3
 import math
 
 import rclpy
@@ -1590,7 +1851,9 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()</pre>
-<pre data-f="CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
+<h2>Edit the two existing files</h2>
+<p>In <code>CMakeLists.txt</code>, delete everything and paste this. It installs your files where <code>ros2 launch</code> can find them.</p>
+<pre data-f="src/my_robot/CMakeLists.txt">cmake_minimum_required(VERSION 3.20)
 project(my_robot)
 find_package(ament_cmake REQUIRED)
 
@@ -1598,36 +1861,72 @@ install(DIRECTORY urdf worlds config launch DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS scripts/avoider.py DESTINATION lib/${PROJECT_NAME})
 
 ament_package()</pre>
-<pre data-f="package.xml, above &lt;export&gt;">&lt;exec_depend>robot_state_publisher&lt;/exec_depend>
+<p>In <code>package.xml</code>, keep what is there and paste these lines just above <code>&lt;export&gt;</code>:</p>
+<pre data-e="src/my_robot/package.xml" data-f="src/my_robot/package.xml, above &lt;export&gt;">&lt;exec_depend>robot_state_publisher&lt;/exec_depend>
 &lt;exec_depend>ros_gz_sim&lt;/exec_depend>
 &lt;exec_depend>ros_gz_bridge&lt;/exec_depend>
 &lt;exec_depend>xacro&lt;/exec_depend>
 &lt;exec_depend>rclpy&lt;/exec_depend>
 &lt;exec_depend>geometry_msgs&lt;/exec_depend>
 &lt;exec_depend>sensor_msgs&lt;/exec_depend></pre>
-<h2>Run it</h2>
+<h2>Build and run it</h2>
+<p>Check that all the files are in place first. This should list six paths and no errors:</p>
+<pre data-f="Terminal">cd ~/ros2_ws/src/my_robot
+ls urdf/my_robot.urdf.xacro worlds/room.sdf config/bridge.yaml \
+  launch/sim_launch.py scripts/avoider.py CMakeLists.txt</pre>
+<p>Build the package and start the simulation. Leave this terminal running.</p>
 <pre data-f="Terminal 1">chmod +x ~/ros2_ws/src/my_robot/scripts/avoider.py
 cd ~/ros2_ws
 colcon build --packages-select my_robot
 source install/setup.bash
 ros2 launch my_robot sim_launch.py</pre>
+<p>Look for the Gazebo window, which in a codespace is in the <b>Robot desktop</b> tab. It can take a minute to open the first time. Then open a second terminal and start the avoider:</p>
 <pre data-f="Terminal 2">source ~/ros2_ws/install/setup.bash
 ros2 run my_robot avoider.py</pre>
-<p>The robot should circle the room without touching anything. Open <code>rviz2</code>, set the fixed frame to <code>odom</code> and add the <code>/scan</code> topic to see what the lidar sees.</p>
+<p>The robot should drive around the room and turn before each wall, without touching anything.</p>
+<div class="note"><b>Too slow?</b> A codespace has no graphics card, so expect about half speed. To speed it up, stop Terminal 1 with <b>Ctrl+C</b> and start it without the Gazebo window. You can still watch the robot in RViz, which is the next step.</div>
+<pre data-f="Terminal 1, without the Gazebo window">ros2 launch my_robot sim_launch.py gz_flags:='-s --headless-rendering'</pre>
+<h2>See what the lidar sees</h2>
+<p>Gazebo shows the simulated world. RViz shows what the robot senses. Keep the first two terminals running and open a third:</p>
+<pre data-f="Terminal 3">rviz2 --ros-args -p use_sim_time:=true</pre>
+<p>The first time, it prints <code>Could not open file: .../persistent_settings</code>. Ignore that: it only means there are no saved settings yet. RViz may open behind Gazebo, so move the Gazebo window aside. Then:</p>
+<ol><li>In the <b>Displays</b> panel on the left, under <b>Global Options</b>, change <b>Fixed Frame</b> from <code>map</code> to <code>odom</code> and press Enter.</li>
+<li>Click <b>Add</b>, open the <b>By topic</b> tab, choose <b>LaserScan</b> under <code>/scan</code>, and click <b>OK</b>.</li>
+<li>Expand <b>LaserScan</b> and set <b>Size (m)</b> to <code>0.05</code>, so the dots are easy to see.</li>
+<li>In the <b>Views</b> panel on the right, set <b>Type</b> to <b>TopDownOrtho</b> and click <b>Zero</b>. Scroll to zoom in.</li>
+<li>To see the robot as well, click <b>Add</b>, choose <b>RobotModel</b> on the <b>By display type</b> tab, and set its <b>Description Topic</b> to <code>/robot_description</code>.</li></ol>
+<figure class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="Top view in RViz: a square of dots for the four walls, centered on the grid, with the robot inside"><rect width="640" height="250" fill="#303030"/><path d="M220 25V225M220 25H420M240 25V225M220 45H420M260 25V225M220 65H420M280 25V225M220 85H420M300 25V225M220 105H420M320 25V225M220 125H420M340 25V225M220 145H420M360 25V225M220 165H420M380 25V225M220 185H420M400 25V225M220 205H420M420 25V225M220 225H420" stroke="#777" stroke-width="1" fill="none"/><rect x="260" y="65" width="120" height="120" fill="none" stroke="#ff4a3d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"/><rect x="290" y="158" width="14" height="10" fill="#ffd23f"/></svg></figure>
+<p>From above, you should see this: a square of dots about 6 meters wide, centered on the grid. Each dot is where a laser beam hit a wall. The lidar measures one flat slice, so there is no 3D picture. The robot moves and the walls stay still.</p>
+<h2>If something looks wrong</h2>
+<dl><dt>Fixed Frame shows an error</dt><dd>Check that it says <code>odom</code> and that Terminal 1 is still running.</dd>
+<dt><code>/scan</code> is missing, or there are no dots</dt><dd>Run <code>ros2 topic hz /scan</code> in a fourth terminal. You should see roughly 5 to 10 messages a second. If you see none, look for errors in Terminal 1.</dd>
+<dt>The robot doesn't move</dt><dd>Check that the avoider is still running in Terminal 2.</dd>
+<dt>The whole square turns with the robot</dt><dd><b>Fixed Frame</b> is set to a part of the robot. Change it to <code>odom</code>.</dd>
+<dt>The square jumps briefly while the robot turns</dt><dd>The simulation is running slowly. Turn off the Gazebo window as shown above.</dd>
+<dt>The square slowly rotates or wanders away</dt><dd>The odometry is drifting. The robot works out its position by counting wheel turns, so any slip adds an error that never goes away. This model limits acceleration and uses ball-shaped wheel contacts to keep slip small. Real robots drift too, which is why the next lesson uses a map to correct it.</dd></dl>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add simulated robot"
+git push -u origin HEAD</pre>
+<p>When you finish, press <b>Ctrl+C</b> in each terminal. In a codespace, stop it too, so it doesn't use up your free hours.</p>
 <div class="note"><b>Simulated time:</b> nodes that use timestamps need <code>use_sim_time:=true</code> so that they follow <code>/clock</code>. Mixing the two clocks causes most "transform is too old" errors in simulation.</div>
 <div class="quiz" data-q="Your robot works in Gazebo but oscillates on real hardware. What is the most likely reason?" data-o="Real sensors and motors add delay that the simulation left out|The URDF colors are wrong|Real robots can't use ROS topics" data-a="0" data-w="Delay makes a controller react to old information and overshoot. Add latency and noise to the simulation, and lower the gain."></div>
 </article>
 
-<article id="l-nav" data-t="Use Nav2 and ros2_control" data-p="Real robots" data-m="40" data-d="The two frameworks to know by name">
+<article id="l-nav" data-t="Use Nav2 and ros2_control" data-p="Real robots" data-m="60" data-d="The two frameworks to know by name">
 <p class="lede">Teams rarely write navigation or motor control from scratch. They configure, extend and debug these two frameworks. You should be able to run both and explain how they fit together.</p>
 <h2>From goal to wheels</h2>
 <ol class="flow"><li><b>Your application</b>Sends a goal, such as "go to dock 3"</li><li><b>Nav2</b>Plans a path and picks a velocity</li><li><b>Speed limiter</b>Enforces limits</li><li><b>ros2_control</b>Turns velocity into wheel speeds</li><li><b>Motors</b>And encoders report back</li></ol>
 <h2>Nav2: send a robot across a map</h2>
 <p>Nav2 combines a localizer (where am I on the map?), a global planner (which route?), a local controller (what speed now?) and recovery behaviors, all run by a behavior tree.</p>
-<pre data-f="Terminal 1">sudo apt install ros-lyrical-navigation2 ros-lyrical-nav2-bringup
-ros2 launch nav2_bringup tb3_simulation_launch.py headless:=False</pre>
+<pre data-f="Terminal 1">sudo apt update
+sudo apt install -y ros-lyrical-navigation2 ros-lyrical-nav2-bringup
+ros2 launch nav2_bringup tb3_simulation_launch.py headless:=True</pre>
+<p>RViz opens with a map of a small building. In a codespace it's in the <b>Robot desktop</b> tab. If it's partly off the screen, double-click its title bar. <code>headless:=True</code> hides the Gazebo window to save power. If your computer has a graphics card, use <code>False</code> to see both.</p>
+<p>RViz shows errors until the robot knows where it is. The script below tells it.</p>
 <p>Its main interface is an action, just like your <code>drive_to</code>. This script uses the Python helper:</p>
-<pre data-f="go_to.py">from geometry_msgs.msg import PoseStamped
+<pre data-e="go_to.py" data-f="go_to.py">from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 import rclpy
 
@@ -1663,14 +1962,20 @@ def main():
 
 if __name__ == '__main__':
     main()</pre>
-<pre data-f="Terminal 2">python3 go_to.py</pre>
-<p>To build a map while driving instead of using a saved one, launch with <code>slam:=True</code>, then save it:</p>
-<pre data-f="Terminal">ros2 run nav2_map_server map_saver_cli -f my_map</pre>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+python3 go_to.py</pre>
+<p>It prints the distance left, then <code>arrived</code>, while the robot moves on the map in RViz.</p>
+<p>To build a map while driving instead of using a saved one, add <code>slam:=True</code> to the launch command. Once the robot has driven around, save the map:</p>
+<pre data-f="Terminal 2">ros2 run nav2_map_server map_saver_cli -f my_map</pre>
 <h2>ros2_control: one controller, any hardware</h2>
+<p>Press <b>Ctrl+C</b> in Terminal 1 to stop Nav2 first.</p>
 <p>You write a small driver for your motors, called a <b>hardware interface</b>, and reuse standard controllers on top. Here a mock driver stands in for the motors, so it runs without hardware.</p>
-<pre data-f="Terminal">sudo apt install ros-lyrical-ros2-control ros-lyrical-ros2-controllers</pre>
-<p>Copy your robot file to <code>urdf/my_robot_control.urdf.xacro</code>, delete everything from the Gazebo comment down, and add this before <code>&lt;/robot&gt;</code>:</p>
-<pre data-f="urdf/my_robot_control.urdf.xacro">&lt;ros2_control name="wheels" type="system"&gt;
+<pre data-f="Terminal">sudo apt install -y ros-lyrical-ros2-control ros-lyrical-ros2-controllers</pre>
+<p>Make a copy of your robot from lesson 18 without its Gazebo parts:</p>
+<pre data-f="Terminal">cd ~/ros2_ws/src/my_robot/urdf
+sed '/Everything below is for Gazebo only/,$d' my_robot.urdf.xacro > my_robot_control.urdf.xacro</pre>
+<p>Open the copy and paste this at the very end:</p>
+<pre data-e="src/my_robot/urdf/my_robot_control.urdf.xacro" data-f="src/my_robot/urdf/my_robot_control.urdf.xacro, at the end">&lt;ros2_control name="wheels" type="system"&gt;
   &lt;hardware&gt;
     &lt;plugin&gt;mock_components/GenericSystem&lt;/plugin&gt;
     &lt;param name="calculate_dynamics"&gt;true&lt;/param&gt;
@@ -1685,8 +1990,9 @@ if __name__ == '__main__':
     &lt;state_interface name="position"/&gt;
     &lt;state_interface name="velocity"/&gt;
   &lt;/joint&gt;
-&lt;/ros2_control&gt;</pre>
-<pre data-f="config/controllers.yaml">controller_manager:
+&lt;/ros2_control&gt;
+&lt;/robot></pre>
+<pre data-f="src/my_robot/config/controllers.yaml">controller_manager:
   ros__parameters:
     update_rate: 100   # Hz
 
@@ -1698,7 +2004,7 @@ diff_drive:
     wheel_separation: 0.30
     wheel_radius: 0.05
     base_frame_id: base_footprint</pre>
-<pre data-f="launch/control_launch.py">import os
+<pre data-f="src/my_robot/launch/control_launch.py">import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -1721,15 +2027,24 @@ def generate_launch_description():
         Node(package='controller_manager', executable='spawner',
              arguments=['diff_drive', '--param-file', controllers]),
     ])</pre>
-<pre data-f="Terminal">ros2 launch my_robot control_launch.py
-
-# in another terminal
-ros2 control list_controllers
+<p>Build and start it. No window opens.</p>
+<pre data-f="Terminal 1">cd ~/ros2_ws
+colcon build --packages-select my_robot
+source install/setup.bash
+ros2 launch my_robot control_launch.py</pre>
+<p>Check that the controller is active, then send it a speed:</p>
+<pre data-f="Terminal 2">ros2 control list_controllers
 ros2 control list_hardware_interfaces
 ros2 topic pub -r 10 /diff_drive/cmd_vel geometry_msgs/msg/TwistStamped \
-  "{header: {stamp: now, frame_id: base_link}, twist: {linear: {x: 0.3}}}"
-ros2 topic echo /diff_drive/odom --field pose.pose.position</pre>
+  "{header: {stamp: now, frame_id: base_link}, twist: {linear: {x: 0.3}}}"</pre>
+<p>While that keeps sending, watch the position in a third terminal:</p>
+<pre data-f="Terminal 3">ros2 topic echo /diff_drive/odom --field pose.pose.position</pre>
 <p>The position climbs as the mock wheels turn. To move to a real robot, you change the <code>&lt;plugin&gt;</code> line and leave the controller alone. For robot arms, <a href="https://moveit.ai">MoveIt</a> fills the role that Nav2 has here.</p>
+<h2>Save your work</h2>
+<pre data-f="Terminal">cd ~/ros2_ws
+git add .
+git commit -m "Add Nav2 script and ros2_control"
+git push -u origin HEAD</pre>
 <div class="quiz" data-q="Your company replaces its motor supplier. In a ros2_control system, what has to change?" data-o="The hardware interface|The hardware interface and every controller|Nav2's planner" data-a="0" data-w="Controllers use named interfaces such as left_wheel_joint/velocity. Whatever provides them can be swapped."></div>
 </article>
 
@@ -1762,16 +2077,25 @@ ros2 topic echo /diff_drive/odom --field pose.pose.position</pre>
 <h2>Build it in this order</h2>
 <p>Each step leaves you with something that works. Tick them off as you go.</p>
 <div id="ship"></div>
+<h2>Set up the repository</h2>
+<p>If you've worked in a codespace, your code is already in your fork of the course. Turn that into your project:</p>
+<ol><li>On GitHub, open your fork, go to <b>Settings</b>, and rename it to something like <code>patrol-robot</code>.</li>
+<li>Delete the course's <code>index.html</code>, and replace its <code>README.md</code> with your own, using the outline below.</li>
+<li>Keep the <code>.devcontainer</code> folder. It lets a reviewer open your project in a codespace, with ROS 2 ready to use.</li></ol>
+<p>Simulating a building with Nav2 is heavy, so use a 4-core codespace or a computer with a graphics card.</p>
 <h2>Make it run anywhere</h2>
-<pre data-f="Dockerfile">FROM osrf/ros:lyrical-desktop
+<p>This is for reviewers who prefer Docker. The course's codespace can't build Docker images, so test this on a computer that has Docker.</p>
+<pre data-e="Dockerfile" data-f="Dockerfile">FROM osrf/ros:lyrical-desktop
 WORKDIR /ws
 COPY src src
 RUN apt-get update \
   &amp;&amp; rosdep update \
   &amp;&amp; rosdep install -i --from-path src --rosdistro lyrical -y
 RUN . /opt/ros/lyrical/setup.sh &amp;&amp; colcon build
+RUN echo "source /opt/ros/lyrical/setup.bash" >> /root/.bashrc
 RUN echo "source /ws/install/setup.bash" >> /root/.bashrc</pre>
 <h2>Write the README for a busy reviewer</h2>
+<p>This replaces the <code>README.md</code> at the top of your repository, so open it from the file list on the left.</p>
 <pre data-f="README.md"># Patrol robot
 
 [10-second video or GIF]
@@ -1794,7 +2118,7 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
 [known limits, stated honestly]</pre>
 <p><b>Results</b> and <b>Decisions</b> matter most. They show how you think, and they give an interviewer something to ask about.</p>
 <h2>Prefer something else?</h2>
-<dl><dt>For perception roles</dt><dd>Detect a coloured object with a simulated camera, find its position with tf2, and drive to it.</dd><dt>For controls roles</dt><dd>Write a ros2_control hardware interface for a cheap motor and an ESP32, then tune and plot its step response.</dd><dt>For test and tools roles</dt><dd>Build a harness that runs 100 randomized simulations a night and reports the failures.</dd></dl>
+<dl><dt>For perception roles</dt><dd>Detect a colored object with a simulated camera, find its position with tf2, and drive to it.</dd><dt>For controls roles</dt><dd>Write a ros2_control hardware interface for a cheap motor and an ESP32, then tune and plot its step response.</dd><dt>For test and tools roles</dt><dd>Build a harness that runs 100 randomized simulations a night and reports the failures.</dd></dl>
 <div class="quiz" data-q="Your robot finishes 43 of 50 laps. What should the README say?" data-o="Nothing about it|“Works reliably”|43 of 50, with the causes of the 7 failures" data-a="2" data-w="Honest numbers with an explanation show that you can evaluate a system, which is much of the job."></div>
 </article>
 
@@ -1804,6 +2128,7 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
 <h2>Robotics basics</h2><div class="qa" data-k="rob"></div>
 <h2>Judgment</h2><div class="qa" data-k="jud"></div>
 <h2>Coding practice</h2>
+<p>Your codespace works for this too: make a <code>~/ros2_ws/practice</code> folder, then run Python with <code>python3 file.py</code> and C++ with <code>g++ -std=c++20 file.cpp -o test &amp;&amp; ./test</code>.</p>
 <p>Practice these in both languages, with tests, and time yourself:</p>
 <ul><li>A* on a grid with obstacles, then with a cost for passing close to walls</li><li>A rolling median filter for noisy range readings</li><li>A bounded queue that is safe to use from two threads, in C++</li><li>Combining two 2D transforms, and inverting one</li><li>Finding the closest pair of timestamps in two sorted lists of sensor messages</li></ul>
 <h2>Talk through your project</h2>
@@ -1817,6 +2142,8 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
 <section id="v-cheatsheet" class="view" hidden><div class="band"><div class="wrap"><div class="row"><h1>Cheat sheet</h1><label class="find">Filter commands<input id="find" type="search" autocomplete="off" placeholder="topic, build, bag…"></label></div><div id="cheats"></div></div></div></section>
 
 <section id="v-fixes" class="view" hidden><div class="band"><div class="wrap narrow"><h1>Fixes for common problems</h1>
+<details open><summary>I ran turtlesim, RViz or Gazebo in a codespace and see no window</summary><p>Windows open in a separate browser tab. Click <b>Ports</b>, then the globe next to <b>Robot desktop</b>. If the page won't connect, run <code>course-desktop</code> in a terminal and reload it.</p></details>
+<details open><summary>git push is refused, or says permission denied</summary><p>You're pushing to the course repository instead of your own copy. Run <code>git remote -v</code>. If <code>origin</code> is <code>raycodeit/ros2-learning</code>, make a new commit and type <code>y</code> when the codespace offers to create a fork, then push again.</p></details>
 <details open><summary>ros2: command not found</summary><p>This terminal hasn't loaded ROS. Run <code>source /opt/ros/lyrical/setup.bash</code>.</p></details>
 <details open><summary>Package 'my_turtle' not found</summary><p>Run <code>source ~/ros2_ws/install/setup.bash</code> in this terminal. If that doesn't help, check that <code>colcon build</code> finished without errors.</p></details>
 <details open><summary>No executable found</summary><p>The program is missing from <code>console_scripts</code> in <code>setup.py</code>, or you haven't built since adding it.</p></details>
@@ -1834,6 +2161,7 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
         node.destroy_node()
         rclpy.try_shutdown()</pre></details>
 <details open><summary>The subscriber never receives anything</summary><p>Run <code>ros2 topic info --verbose</code> on the topic. A publisher count of 0 means the name is wrong. Otherwise compare the types and the <a href="#qos">QoS settings</a>.</p></details>
+<details open><summary>The directory already exists</summary><p>You ran <code>ros2 pkg create</code> for that package before. Nothing is broken. Skip that command and carry on with the next one. To start over instead, rename the old folder first, for example <code>mv my_robot ~/my_robot_old</code>, so you don't lose any code.</p></details>
 <details open><summary>Node not found, right after starting it</summary><p>Discovery takes a moment. Wait a second and try again. If it persists, run <code>ros2 daemon stop</code> and repeat the command.</p></details>
 <details open><summary>The simulated robot spawns, but there is no lidar data</summary><p>The lidar is drawn by the graphics card, so Gazebo needs working graphics drivers. In a virtual machine or container, look for rendering errors in the Gazebo output.</p></details>
 <details open><summary>Lifecycle node in a container never becomes active</summary><p>In our tests on Lyrical, <code>autostart</code> did nothing for a lifecycle node loaded into a component container. Use <code>ros2 lifecycle set</code> to configure and activate it.</p></details>
@@ -1856,12 +2184,15 @@ const save=()=>{try{localStorage.setItem('ttr-done',JSON.stringify(done))}catch{
 const KW=/^(import|from|class|def|return|if|else|elif|not|and|or|while|for|in|try|except|with|as|pass|continue|lambda|True|False|None|self|public|private|using|namespace|auto|int|const|this)$/;
 const paint=(t,py)=>t.replace(/(#include[^\n]*|(?:^|(?<=\s))#[^\n]*|\/\/[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\w+)|([\s\S])/g,(m,c,s,w)=>
   c?`<span class="${c.startsWith('#include')?'k':'m'}">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:w&&py&&KW.test(w)?`<span class="k">${w}</span>`:esc(m));
+const cp=(b,t,el)=>b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{getSelection().selectAllChildren(el);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
 for(const p of $$('pre[data-f]')){
   const t=p.textContent.replace(/\n$/,''),f=p.dataset.f,box=document.createElement('div');
   box.className='pre';box.innerHTML=`<header><span>${esc(f)}</span>${/^(Output|What was)/.test(f)?'<span style="height:36px"></span>':'<button type="button">Copy</button>'}</header>`;
   p.replaceWith(box);box.append(p);p.tabIndex=0;
   if(!/^(Output|What was)/.test(f))p.innerHTML=paint(t,!/Terminal|PowerShell|Docker|README|yml|yaml|xml|sdf|xacro|CMake/.test(f));
-  const b=$('button',box);if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{getSelection().selectAllChildren(p);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
+  const b=$('header button',box);if(b)cp(b,t,p);
+  const e=p.dataset.e||(/^src\/\S+$/.test(f)&&f);
+  if(e){const o='code ~/ros2_ws/'+e;box.insertAdjacentHTML('afterbegin',`<div class="op"><span>Open</span><code tabindex="0">${esc(o)}</code><button type="button" aria-label="Copy the open command">Copy</button></div>`);cp($('.op button',box),o,$('.op code',box))}
 }
 
 /* ---------- language tabs ---------- */
