@@ -112,12 +112,12 @@ article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>detai
 <ol><li>Click the button, then <b>Create codespace</b>. The first start takes several minutes. Wait until the terminal at the bottom shows a line ending in <code>$</code>.</li>
 <li>Paste this into the terminal and press Enter. If your browser asks to use the clipboard, allow it.
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre></li>
-<li>Click the <b>Ports</b> tab next to the terminal, then the globe next to <b>Robot desktop</b>. A new browser tab opens with the turtle in it.</li>
+<li>Click the <b>Ports</b> tab next to the terminal, then the globe next to the port labeled "Robot desktop". A new browser tab opens, where you can view the turtle.</li>
 <li>Go back to the terminal and press <b>Ctrl+C</b> to stop the turtle.</li></ol>
 <p>If you can see the turtle, ROS 2 works. Skip the rest of this page, answer the question at the bottom and go to the next lesson.</p>
 <h2>Find your way around a codespace</h2>
 <dl><dt>Terminals</dt><dd>Lessons often need two or three at once. Click <b>+</b> in the terminal panel to open another, and use the list beside it to switch. "Terminal 2" in a lesson means your second one.</dd>
-<dt>Windows</dt><dd>Turtlesim, RViz and Gazebo all open in the <b>Robot desktop</b> tab, not in the editor. Keep that tab open. If one window hides another, drag it by its title bar. If a window is partly off the screen, double-click its title bar to make it fill the screen.</dd>
+<dt>Windows</dt><dd>You can view turtlesim, RViz and Gazebo through the port labeled "Robot desktop", not in the editor. Keep that browser tab open. If one window hides another, drag it by its title bar. If a window is partly off the screen, double-click its title bar to make it fill the screen.</dd>
 <dt>Files</dt><dd>Your code goes in <code>~/ros2_ws</code>, which is the <code>ros2_ws</code> folder in the file list on the left.</dd>
 <dt>Stopping</dt><dd>When you finish for the day, go to <a href="https://github.com/codespaces">github.com/codespaces</a>, open the <b>…</b> menu and choose <b>Stop codespace</b>, so it doesn't use up your hours. Open it from the same page next time. Your files will be there, but you'll need to start your programs again.</dd>
 <dt>Deleting</dt><dd>Deleting a codespace deletes any work you haven't pushed to GitHub. <a href="#package">Lesson 4</a> shows how to push it.</dd></dl>
@@ -157,7 +157,7 @@ source ~/.bashrc</pre>
 <p class="lede">On your first day you'll be handed a robot with dozens of nodes and thin documentation. These commands are how you find your way around it.</p>
 <h2>Start the turtle and drive it</h2>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
-<p>In a codespace, the turtle's window is in the <b>Robot desktop</b> tab. Leave the first terminal running, open a second one and run:</p>
+<p>In a codespace, you can view the turtle through the port labeled "Robot desktop". Leave the first terminal running, open a second one and run:</p>
 <pre data-f="Terminal 2">ros2 run turtlesim turtle_teleop_key</pre>
 <p><code>ros2 run</code> takes a package name, then a program in that package. Click inside the second terminal and press the arrow keys. The turtle moves while you type in the terminal, not in its window, so put the two browser tabs side by side.</p>
 <h2>Ask what is running</h2>
@@ -171,7 +171,7 @@ ros2 topic hz /turtle1/pose         # how often do they arrive?</pre>
 <p>The habit to learn is: <b>list</b> to find a name, <b>info</b> to find its type, <b>interface show</b> to see the fields, then <b>echo</b> or <b>pub</b> to use it.</p>
 <h2>Try the same steps here</h2>
 <div class="slot" data-c="ros2 node info /turtlesim|ros2 topic info /turtle1/cmd_vel|ros2 run turtlesim turtle_teleop_key|ros2 topic hz /turtle1/pose|ros2 action send_goal /turtle1/rotate_absolute turtlesim_msgs/action/RotateAbsolute &quot;{theta: 1.57}&quot;"></div>
-<p>To see the graph as a picture, run <code>rqt_graph</code> while the turtle is running. In a codespace it opens in the <b>Robot desktop</b> tab.</p>
+<p>To see the graph as a picture, run <code>rqt_graph</code> while the turtle is running. In a codespace, you can view it through the port labeled "Robot desktop".</p>
 <div class="quiz" data-q="You know a topic is called /scan but not what is in it. What do you run first?" data-o="ros2 topic info /scan|ros2 topic pub /scan|ros2 node list" data-a="0" data-w="info tells you the message type. Then ros2 interface show with that type lists every field."></div>
 </article>
 
@@ -756,7 +756,7 @@ def generate_launch_description():
 colcon build --packages-select my_turtle
 source install/setup.bash
 ros2 launch my_turtle demo_launch.py speed:=1.0</pre>
-<p>A turtle appears, already driving in a circle. In a codespace, look in the <b>Robot desktop</b> tab. <b>Ctrl+C</b> stops every node together.</p>
+<p>A turtle appears, already driving in a circle. In a codespace, you can view the turtle through the port labeled "Robot desktop". <b>Ctrl+C</b> stops every node together.</p>
 <h2>Reuse nodes by renaming their topics</h2>
 <p>A node written for one topic can be pointed at another without changing its code. This is called <b>remapping</b>. Here the circle node drives a second turtle. Paste this into <code>demo_launch.py</code>, just above the last line that has <code>])</code>:</p>
 <pre data-f="src/my_turtle/launch/demo_launch.py, above the last ])" data-e="src/my_turtle/launch/demo_launch.py">        Node(
@@ -1492,7 +1492,7 @@ self.get_logger().info('not too often', throttle_duration_sec=1.0)</pre>
 <h2>When nothing happens</h2>
 <ol><li><code>ros2 node list</code>: is the node running?</li><li><code>ros2 topic info</code>: does the topic have at least one publisher and one subscriber?</li><li><code>ros2 topic hz</code>: are messages flowing?</li><li><code>ros2 topic echo</code>: do the values make sense?</li><li><code>ros2 topic info --verbose</code>: do the QoS settings match?</li><li><code>ros2 doctor</code>: is something wrong with the setup itself?</li></ol>
 <h2>See it</h2>
-<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both are already installed, and in a codespace their windows open in the <b>Robot desktop</b> tab.</p>
+<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both are already installed, and in a codespace you can view them through the port labeled "Robot desktop".</p>
 <h2>When a C++ node crashes</h2>
 <p>Run it inside a debugger:</p>
 <pre data-f="Terminal">cd ~/ros2_ws
@@ -1600,7 +1600,7 @@ git push -u origin HEAD</pre>
 <article id="l-sim" data-t="Simulate a robot in Gazebo" data-p="Real robots" data-m="60" data-d="URDF, lidar, physics and ROS together">
 <p class="lede">Turtlesim has no physics and no sensors. Here you describe a two-wheeled robot with a lidar, drop it into a walled room, and make it avoid the walls.</p>
 <h2>Before you start</h2>
-<p>These steps work in a <a href="#install">codespace</a> or on your own Ubuntu computer. In a codespace, Gazebo and RViz open in the <b>Robot desktop</b> tab: click the <b>Ports</b> tab, then the globe. Gazebo is heavy, so if you have the choice, use a 4-core machine. It uses your free hours twice as fast.</p>
+<p>These steps work in a <a href="#install">codespace</a> or on your own Ubuntu computer. In a codespace, you can view Gazebo and RViz through the port labeled "Robot desktop": click the <b>Ports</b> tab, then the globe. Gazebo is heavy, so if you have the choice, use a 4-core machine. It uses your free hours twice as fast.</p>
 <h2>Install and create the package</h2>
 <pre data-f="Terminal">sudo apt update
 sudo apt install -y ros-lyrical-ros-gz ros-lyrical-xacro
@@ -1885,7 +1885,7 @@ cd ~/ros2_ws
 colcon build --packages-select my_robot
 source install/setup.bash
 ros2 launch my_robot sim_launch.py</pre>
-<p>Look for the Gazebo window, which in a codespace is in the <b>Robot desktop</b> tab. It can take a minute to open the first time. Then open a second terminal and start the avoider:</p>
+<p>Look for the Gazebo window. In a codespace, you can view it through the port labeled "Robot desktop". It can take a minute to open the first time. Then open a second terminal and start the avoider:</p>
 <pre data-f="Terminal 2">source ~/ros2_ws/install/setup.bash
 ros2 run my_robot avoider.py</pre>
 <p>The robot should drive around the room and turn before each wall, without touching anything.</p>
@@ -1928,7 +1928,7 @@ git push -u origin HEAD</pre>
 <pre data-f="Terminal 1">sudo apt update
 sudo apt install -y ros-lyrical-navigation2 ros-lyrical-nav2-bringup
 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=True</pre>
-<p>RViz opens with a map of a small building. In a codespace it's in the <b>Robot desktop</b> tab. If it's partly off the screen, double-click its title bar. <code>headless:=True</code> hides the Gazebo window to save power. If your computer has a graphics card, use <code>False</code> to see both.</p>
+<p>RViz opens with a map of a small building. In a codespace, you can view it through the port labeled "Robot desktop". If it's partly off the screen, double-click its title bar. <code>headless:=True</code> hides the Gazebo window to save power. If your computer has a graphics card, use <code>False</code> to see both.</p>
 <p>RViz shows errors until the robot knows where it is. The script below tells it.</p>
 <p>Its main interface is an action, just like your <code>drive_to</code>. This script uses the Python helper:</p>
 <pre data-e="go_to.py" data-f="go_to.py">from geometry_msgs.msg import PoseStamped
