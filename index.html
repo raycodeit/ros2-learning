@@ -323,7 +323,7 @@ int main(int argc, char ** argv)
 target_link_libraries(circle PUBLIC rclcpp::rclcpp geometry_msgs::geometry_msgs)
 install(TARGETS circle DESTINATION lib/${PROJECT_NAME})</pre>
 <h2>Build and run</h2>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <p>Then build your code and run it. If you wrote only one version, build only that package.</p>
 <pre data-f="Terminal 2">cd ~/ros2_ws
@@ -445,7 +445,7 @@ int main(int argc, char ** argv)
 <pre data-f="src/my_turtle_cpp/CMakeLists.txt, above if(BUILD_TESTING)" data-e="src/my_turtle_cpp/CMakeLists.txt">add_executable(wall_guard src/wall_guard.cpp)
 target_link_libraries(wall_guard PUBLIC rclcpp::rclcpp geometry_msgs::geometry_msgs turtlesim_msgs::turtlesim_msgs)
 install(TARGETS wall_guard DESTINATION lib/${PROJECT_NAME})</pre>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build --packages-select my_turtle my_turtle_cpp
@@ -686,7 +686,7 @@ int main(int argc, char ** argv)
 </div>
 <p>The default value also sets the type. <code>2.0</code> makes a decimal parameter, so setting it to <code>3</code> is rejected. Write <code>3.0</code>.</p>
 <h2>Set them at start, or live</h2>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <p>Build again, then start the circle with a slower speed:</p>
 <pre data-f="Terminal 2">cd ~/ros2_ws
@@ -929,7 +929,7 @@ if __name__ == '__main__':
             'drive_server = my_turtle.drive_server:main',
         ],
     },</pre>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build
@@ -1000,7 +1000,7 @@ if __name__ == '__main__':
             'qos_listener = my_turtle.qos_listener:main',
         ],
     },</pre>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build --packages-select my_turtle
@@ -1289,7 +1289,7 @@ def generate_launch_description():
             ]),
     ])</pre>
 <h2>Build and run it</h2>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build --packages-select speed_limiter
@@ -1563,7 +1563,7 @@ if __name__ == '__main__':
             'frame_publisher = my_turtle.frame_publisher:main',
         ],
     },</pre>
-<p>Start the turtle, and leave it running. In a codespace, its window is in the <b>Robot desktop</b> tab.</p>
+<p>Start the turtle, and leave it running. In a codespace, you can view the turtle through the port labeled "Robot desktop".</p>
 <pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
 <pre data-f="Terminal 2">cd ~/ros2_ws
 colcon build --packages-select my_turtle
