@@ -1497,6 +1497,7 @@ jobs:
 <pre data-f="Terminal">git add .
 git commit -m "Add tests and CI"
 git push -u origin HEAD</pre>
+<div class="note"><b>Go back before you build again.</b> You're now in the top folder of your repository. Run <code>cd ~/ros2_ws</code> before your next <code>colcon build</code>. Otherwise, the build files and logs end up in the wrong place.</div>
 <p>Open your repository on GitHub and click the <b>Actions</b> tab. If you're using a fork, GitHub asks you to enable workflows first, and the tests start from your next push. A green check tells a reviewer that your project works before they read any code.</p>
 <div class="quiz" data-q="Which test would you write first for a node that follows a path?" data-o="A full simulation run|Unit tests of the function that turns a position error into a velocity|A test that the node's name is correct" data-a="1" data-w="Most bugs are in the logic, and pure functions are fast to test and never flaky. Add a few launch and simulation tests on top."></div>
 </article>
@@ -2181,6 +2182,7 @@ A simulated robot that patrols a building using ROS 2 Lyrical and Nav2.
 <section id="v-fixes" class="view" hidden><div class="band"><div class="wrap narrow"><h1>Fixes for common problems</h1>
 <details open><summary>I ran turtlesim, RViz or Gazebo in a codespace and see no window</summary><p>Windows open in a separate browser tab. Click <b>Ports</b>, then the globe next to <b>Robot desktop</b>. If the page won't connect, run <code>course-desktop</code> in a terminal and reload it.</p></details>
 <details open><summary>git push is refused, or says permission denied</summary><p>You're pushing to the course repository instead of your own copy. Run <code>git remote -v</code>. If <code>origin</code> is <code>raycodeit/ros2-learning</code>, make a new commit and type <code>y</code> when the codespace offers to create a fork, then push again.</p></details>
+<details open><summary>Push declined due to repository rule violations</summary><p>GitHub found something that looks like a password or key in your commit, and blocked it. Look for <code>path:</code> in the message to see which file. If it starts with <code>log/</code>, you ran <code>colcon build</code> outside <code>~/ros2_ws</code>, and the build log recorded your codespace's temporary key.</p><p>Don't click the link to allow it. Undo the commits you haven't pushed with <code>git reset @{u}</code>, which keeps your files. Then delete the <code>build</code>, <code>install</code> and <code>log</code> folders next to <code>README.md</code>, and commit again.</p></details>
 <details open><summary>ros2: command not found</summary><p>This terminal hasn't loaded ROS. Run <code>source /opt/ros/lyrical/setup.bash</code>.</p></details>
 <details open><summary>Package 'my_turtle' not found</summary><p>Run <code>source ~/ros2_ws/install/setup.bash</code> in this terminal. If that doesn't help, check that <code>colcon build</code> finished without errors.</p></details>
 <details open><summary>No executable found</summary><p>The program is missing from <code>console_scripts</code> in <code>setup.py</code>, or you haven't built since adding it.</p></details>
