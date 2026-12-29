@@ -1,0 +1,9 @@
+# Goal
+float32 x
+float32 y
+---
+# Result
+float32 final_distance
+---
+# Feedback
+float32 distance_left

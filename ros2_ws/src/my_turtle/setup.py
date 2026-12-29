@@ -10,6 +10,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', ['launch/demo_launch.py']),
     ],
     package_data={'': ['py.typed']},
     install_requires=['setuptools'],
@@ -26,6 +27,13 @@ setup(
     entry_points={
         'console_scripts': [
             'circle = my_turtle.circle:main',
+            'wall_guard = my_turtle.wall_guard:main',
+            'pen_client = my_turtle.pen_client:main',
+            'reset_counter = my_turtle.reset_counter:main',
+            'drive_server = my_turtle.drive_server:main',
+            'drive_box_client = my_turtle.drive_box_client:main', 
+            'qos_listener = my_turtle.qos_listener:main',
+            'starvation = my_turtle.starvation:main',
         ],
     },
 )
