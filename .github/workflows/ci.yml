@@ -1,0 +1,25 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: osrf/ros:lyrical-desktop
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install -i --from-path . --rosdistro lyrical -y
+      - name: Build and test
+        run: |
+          source /opt/ros/lyrical/setup.bash
+          colcon build
+          source install/setup.bash
+          colcon test --packages-select speed_limiter
+          colcon test --packages-select my_turtle --pytest-args -k steering
+          colcon test-result --verbose
