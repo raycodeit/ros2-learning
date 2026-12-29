@@ -1097,7 +1097,7 @@ ros2 run my_turtle starvation</pre>
 <div class="bars"><div><span>One thread</span><i style="width:100%"></i><b>303 to 319 ms</b></div><div><span>Several threads</span><i style="width:6%"></i><b>14 to 26 ms</b></div></div>
 <p>At 1 m/s, a 300 ms gap means the robot travels 30 cm without control. Even the better figure misses the 10 ms target, and your numbers will vary with the computer. This is a big part of why tight control loops are usually written in C++.</p>
 <h2>The classic deadlock</h2>
-<p>You don't need to type in the rest of this lesson. Read it, and come back when a node freezes.</p>
+<p>The rest of this lesson is for reading only, so you don't need to create or run anything. The code boxes are short examples of why a node can stop responding, and how to fix it. Come back to them if that happens to one of yours.</p>
 <pre data-f="Broken: this freezes the node">def on_timer(self):
     response = self.client.call(request)   # never returns</pre>
 <p>The reply is delivered by a callback, but the only thread is busy inside this one. In our test the node froze so firmly that it ignored an ordinary stop signal. Calling <code>rclpy.spin_until_future_complete</code> here fails too: on Lyrical it raises <code>Executor is already spinning</code>. The simplest fix is not to wait:</p>
