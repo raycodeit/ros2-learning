@@ -1267,6 +1267,12 @@ install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
 
 ament_package()</pre>
 <h2>Load it into a container</h2>
+<p>In ROS 2, a <b>container</b> is a program that runs several nodes together in one process. In this lesson, the launch file starts one called <code>drive_container</code> and loads the <code>speed_limiter</code> node into it.</p>
+<p><b>Without a container,</b> each <code>ros2 run</code> starts a separate program with one node in it. Messages between them have to be copied from one program to another.</p>
+<p><b>With a container,</b> the nodes share one program and its memory. ROS can then pass messages between them without copying, if you turn that feature on. This matters for large data such as camera images, where copying many times a second wastes a lot of computer power.</p>
+<p>The downside is that if one node crashes, it takes down every other node in that container.</p>
+<p>A node written so it can be loaded into a container is called a <b>component</b>. That's why <code>speed_limiter</code> is built a little differently from your <code>circle</code> node.</p>
+<p>Create the launch file:</p>
 <pre data-f="src/speed_limiter/launch/bringup_launch.py">from launch import LaunchDescription
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
@@ -1295,6 +1301,8 @@ def generate_launch_description():
 colcon build --packages-select speed_limiter
 source install/setup.bash
 ros2 launch speed_limiter bringup_launch.py</pre>
+<p>While the launch file is running, you can see what's loaded in the container:</p>
+<pre data-f="Terminal 3">ros2 component list</pre>
 <p>The node is loaded but not active yet. Move it through its states by hand, one command at a time. Each should answer <code>Transitioning successful</code>.</p>
 <pre data-f="Terminal 3">ros2 lifecycle set /speed_limiter configure</pre>
 <div class="note"><b>Did it say "Node not found"?</b> Wait a few seconds and run the same command again. ROS needs a moment to notice new nodes.</div>
