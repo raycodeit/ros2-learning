@@ -52,7 +52,7 @@ footer{background:#14143a;color:#dcdcf5;padding:32px max(5vw,16px);font-size:15p
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;gap:12px}.bars i{height:24px;background:var(--blue);border-radius:5px;display:block}.bars .top i{background:var(--coral)}.bars b{font-size:15px}.fine{font-size:15px;color:var(--soft)}
 .flow{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;max-width:none!important}.flow li{position:relative;background:var(--blue);color:#fff;border-radius:10px;padding:12px 14px;margin:0!important;font-size:15px;line-height:1.35}.flow b{display:block;font-size:16px;margin-bottom:3px}.flow li+li::before{content:"→";position:absolute;left:-23px;top:14px;color:var(--ink);font-weight:700}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}.swap{display:grid;grid-template-columns:2fr 3fr;gap:12px}.swap>div{background:var(--alt);border-radius:12px;padding:14px 18px}.swap>:nth-child(even){background:light-dark(#dcf7e6,#143524)}.swap p{margin-top:4px}
-article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>details{margin:12px 0}article>details>summary{color:var(--link)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{padding:8px 0;line-height:1.35}.qa summary::before{flex:none}.qa p{padding:0 0 12px 22px}
+article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>details{margin:12px 0}#l-lifecycle>details>:not(summary){margin:16px 0}article>details>summary{color:var(--link)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{padding:8px 0;line-height:1.35}.qa summary::before{flex:none}.qa p{padding:0 0 12px 22px}
 #ship label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}#ship input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}#ship b{display:block}
 @media(max-width:1000px){#path{grid-template-columns:1fr 1fr}#path>:last-child{grid-column:1/-1}.show{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow li+li::before{content:"↓";left:16px;top:-24px}.ways{grid-template-columns:1fr}.ways>div{display:grid;grid-template-columns:240px 1fr;column-gap:20px;align-content:center}.ways svg{grid-row:1/3;margin:0}#v-reader{display:block}aside{border:0;border-bottom:1px solid var(--line);margin:0 -16px}#side{position:static;display:flex;padding:8px 16px;gap:4px;overflow-x:auto;max-height:none}#side b{display:none}#side a{flex:none}#page{padding-left:0}}
 @media(max-width:760px){.bars div{grid-template-columns:104px minmax(0,1fr) 84px;font-size:15px}.intro,.two,.qos{grid-template-columns:1fr}#sim{grid-template-columns:1fr}.pool{order:-1}.pool::before{padding-top:min(88%,360px)}.term{height:auto}#log{flex:none;height:190px}#cheats{columns:1}}
@@ -1310,6 +1310,30 @@ ros2 launch speed_limiter bringup_launch.py</pre>
 <p>Now send it a speed that's too high:</p>
 <pre data-f="Terminal 3">ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 3.0}, angular: {z: 0.5}}"</pre>
 <p>You asked for 3 m/s and the turtle does 1. Press <b>Ctrl+C</b> in Terminal 3 to stop the commands. The turtle stops, and Terminal 2 prints <code>commands stopped arriving, stopping</code>.</p>
+<details><summary>Additional information: how the safety feature works, and how to test it</summary>
+<p>The <code>speed_limiter</code> node sits between whatever sends commands and the turtle:</p>
+<pre data-f="How commands reach the turtle">your commands
+  → /cmd_vel_raw
+  → speed_limiter
+  → /turtle1/cmd_vel
+  → turtle</pre>
+<p><b>How it protects the robot</b></p>
+<ul><li><b>Speed limit:</b> it caps every command. The launch file sets the limit to 1.0 m/s, and turning is capped at 1.0 rad/s.</li>
+<li><b>Watchdog:</b> ten times a second, it checks when the last command arrived. After more than half a second of silence, it sends a stop.</li>
+<li><b>On/off state:</b> it passes commands on only while it's active. When you deactivate it, it sends a stop first.</li></ul>
+<p><b>Test it yourself</b></p>
+<p>Keep turtlesim and the launch file running, with the node active. In a fourth terminal, watch what reaches the turtle:</p>
+<pre data-f="Terminal 4">ros2 topic echo /turtle1/cmd_vel</pre>
+<p><b>1. Speed limit.</b> Ask for 3 m/s again. Terminal 4 should show <code>x: 1.0</code>.</p>
+<pre data-f="Terminal 3">ros2 topic pub -r 10 /cmd_vel_raw geometry_msgs/msg/Twist "{linear: {x: 3.0}, angular: {z: 0.5}}"</pre>
+<p><b>2. Watchdog.</b> Press <b>Ctrl+C</b> in Terminal 3. Terminal 4 should show one last message with all zeros. Turtlesim also stops by itself after about a second, so check for the zeros rather than only watching the turtle.</p>
+<p><b>3. Off switch.</b> Run the command from test 1 again. While it's running, deactivate the node from a fifth terminal:</p>
+<pre data-f="Terminal 5">ros2 lifecycle set /speed_limiter deactivate</pre>
+<p>The turtle should stop even though commands are still being sent. Use <code>activate</code> to let them through again.</p>
+<p><b>What it can't do</b></p>
+<ul><li><b>It can be bypassed.</b> Your <code>circle</code> node publishes straight to <code>/turtle1/cmd_vel</code>, so the limiter never sees it. On a real robot, send everything through the limiter.</li>
+<li><b>It can't help if it crashes.</b> That's one reason real robots also have a hardware emergency stop.</li></ul>
+</details>
 <div class="note"><b>Worth raising in an interview:</b> this is a software limit, not a certified safety system. On real robots an emergency stop cuts motor power in hardware, whatever the software is doing.</div>
 <h2>Save your work</h2>
 <pre data-f="Terminal">cd ~/ros2_ws
@@ -2203,9 +2227,9 @@ const paint=(t,py)=>t.replace(/(#include[^\n]*|(?:^|(?<=\s))#[^\n]*|\/\/[^\n]*)|
 const cp=(b,t,el)=>b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{getSelection().selectAllChildren(el);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)};
 for(const p of $$('pre[data-f]')){
   const t=p.textContent.replace(/\n$/,''),f=p.dataset.f,box=document.createElement('div');
-  box.className='pre';box.innerHTML=`<header><span>${esc(f)}</span>${/^(Output|What was)/.test(f)?'<span style="height:36px"></span>':'<button type="button">Copy</button>'}</header>`;
+  box.className='pre';box.innerHTML=`<header><span>${esc(f)}</span>${/^(Output|What was|How commands)/.test(f)?'<span style="height:36px"></span>':'<button type="button">Copy</button>'}</header>`;
   p.replaceWith(box);box.append(p);p.tabIndex=0;
-  if(!/^(Output|What was)/.test(f))p.innerHTML=paint(t,!/Terminal|PowerShell|Docker|README|yml|yaml|xml|sdf|xacro|CMake/.test(f));
+  if(!/^(Output|What was|How commands)/.test(f))p.innerHTML=paint(t,!/Terminal|PowerShell|Docker|README|yml|yaml|xml|sdf|xacro|CMake/.test(f));
   const b=$('header button',box);if(b)cp(b,t,p);
   const e=p.dataset.e||(/^src\/\S+$/.test(f)&&f);
   if(e){const o='code ~/ros2_ws/'+e;box.insertAdjacentHTML('afterbegin',`<div class="op"><span>Open</span><code tabindex="0">${esc(o)}</code><button type="button" aria-label="Copy the open command">Copy</button></div>`);cp($('.op button',box),o,$('.op code',box))}
