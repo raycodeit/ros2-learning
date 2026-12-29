@@ -1524,8 +1524,19 @@ self.get_logger().info('not too often', throttle_duration_sec=1.0)</pre>
 <pre data-f="Terminal">ros2 run my_turtle circle --ros-args --log-level debug</pre>
 <h2>When nothing happens</h2>
 <ol><li><code>ros2 node list</code>: is the node running?</li><li><code>ros2 topic info</code>: does the topic have at least one publisher and one subscriber?</li><li><code>ros2 topic hz</code>: are messages flowing?</li><li><code>ros2 topic echo</code>: do the values make sense?</li><li><code>ros2 topic info --verbose</code>: do the QoS settings match?</li><li><code>ros2 doctor</code>: is something wrong with the setup itself?</li></ol>
-<h2>See it</h2>
-<p><code>rviz2</code> draws sensor data, maps and frames in 3D. <code>rqt</code> has plots, a log viewer and a service caller. Both are already installed, and in a codespace you can view them through the port labeled "Robot desktop".</p>
+<h2>See your data</h2>
+<p>So far you've checked your robot by reading numbers in a terminal. Pictures make many problems easier to spot. If a robot shakes as it drives, a terminal shows numbers scrolling past, but a graph shows a zigzag right away.</p>
+<p><code>rqt</code> is a set of small tools for looking inside a running system: graphs, a log viewer, and buttons to call services. Try the graph first. Start the turtle, then the circle node:</p>
+<pre data-f="Terminal 1">ros2 run turtlesim turtlesim_node</pre>
+<pre data-f="Terminal 2">ros2 run my_turtle circle</pre>
+<p>Then graph the turtle's position:</p>
+<pre data-f="Terminal 3">ros2 run rqt_plot rqt_plot /turtle1/pose/x /turtle1/pose/y</pre>
+<p>In a codespace, you can view the graph through the port labeled "Robot desktop". It opens in a very small window, so double-click its title bar to make it fill the screen.</p>
+<div class="note"><b>Is the graph empty?</b> It may have started before it found the turtle. Type <code>/turtle1/pose/x</code> in the <b>Topic</b> box and press Enter, then do the same with <code>/turtle1/pose/y</code>.</div>
+<p>You should see two lines, one for <code>x</code> and one for <code>y</code>, that rise and fall as the turtle circles. The graph only shows the latest second. Press <b>Ctrl+C</b> in Terminal 2 to stop the circle node, and the lines go flat.</p>
+<p>To see the other tools, close the graph and open <code>rqt</code> itself. It starts with an empty window, and everything is in the <b>Plugins</b> menu.</p>
+<pre data-f="Terminal 3">rqt</pre>
+<p>Another tool, <code>rviz2</code>, shows what a robot senses in 3D, such as its map and laser readings. The turtle has no sensors, so you'll use it in <a href="#sim">lesson 18</a>.</p>
 <h2>When a C++ node crashes</h2>
 <p>Run it inside a debugger:</p>
 <pre data-f="Terminal">cd ~/ros2_ws
