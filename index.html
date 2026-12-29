@@ -1538,11 +1538,49 @@ self.get_logger().info('not too often', throttle_duration_sec=1.0)</pre>
 <pre data-f="Terminal 3">rqt</pre>
 <p>Another tool, <code>rviz2</code>, shows what a robot senses in 3D, such as its map and laser readings. The turtle has no sensors, so you'll use it in <a href="#sim">lesson 18</a>.</p>
 <h2>When a C++ node crashes</h2>
-<p>Run it inside a debugger:</p>
+<p>If you're only doing Python, you can skip this section. When Python fails, it prints the line that went wrong. A crashing C++ program often prints only <code>Segmentation fault</code>, which means it used memory it shouldn't have. A <b>debugger</b> shows you where that happened.</p>
+<p>To see how, make a small program crash on purpose. It reads a robot's position before any position has arrived, which is a common mistake in real nodes. Create the file outside your workspace, so it isn't saved with your project:</p>
+<pre data-f="Terminal">mkdir -p ~/crash_demo
+cd ~/crash_demo
+code crash.cpp</pre>
+<pre data-f="crash.cpp">#include &lt;iostream&gt;
+
+struct Pose
+{
+  double x;
+  double y;
+};
+
+void print_pose(const Pose * pose)
+{
+  std::cout &lt;&lt; "x is " &lt;&lt; pose-&gt;x &lt;&lt; "\n";
+}
+
+int main()
+{
+  const Pose * latest = nullptr;   // no position has arrived yet
+  print_pose(latest);
+}</pre>
+<p><b>1. Watch it crash.</b> Build it and run it. The <code>-g</code> keeps the line numbers, so the debugger can show them.</p>
+<pre data-f="Terminal">g++ -g crash.cpp -o crash
+./crash</pre>
+<p>It says <code>Segmentation fault</code>, and nothing about where.</p>
+<p><b>2. Find the line.</b> Run it again inside <code>gdb</code>, the debugger:</p>
+<pre data-f="Terminal">gdb -q -ex run ./crash</pre>
+<p>If it asks <code>Enable debuginfod for this session?</code>, type <code>n</code> and press Enter. When the program crashes, you get a <code>(gdb)</code> prompt. Type <code>bt</code>, short for "backtrace", to list the functions that were running:</p>
+<pre data-f="Output">#0  0x... in print_pose (pose=0x0) at crash.cpp:11
+#1  0x... in main () at crash.cpp:17</pre>
+<p>Read it from the top. The crash was in <code>print_pose</code>, on line 11. <code>pose=0x0</code> means that <code>pose</code> was empty. The next line shows that <code>main</code> called it, on line 17. Type <code>quit</code> to leave, and <code>y</code> if it asks you to confirm.</p>
+<p><b>3. Fix it.</b> Add this at the start of <code>print_pose</code>, just above the line that crashed:</p>
+<pre data-f="crash.cpp, inside print_pose">  if (pose == nullptr) {
+    std::cout &lt;&lt; "no position yet\n";
+    return;
+  }</pre>
+<p>Save it, then run the commands from step 1 again. It prints <code>no position yet</code> instead of crashing.</p>
+<p><b>For a real node,</b> the steps are the same, but you build and start it with ROS. This example needs the C++ circle node from <a href="#publisher">lesson 5</a>. If you only wrote the Python one, you'll get <code>No executable found</code>, so stop here. The circle node doesn't crash, so press <b>Ctrl+C</b> to pause it, then type <code>quit</code>.</p>
 <pre data-f="Terminal">cd ~/ros2_ws
 colcon build --packages-select my_turtle_cpp --cmake-args -DCMAKE_BUILD_TYPE=Debug
-ros2 run --prefix 'gdb -ex run --args' my_turtle_cpp circle</pre>
-<p>When it crashes, type <code>bt</code> to see the chain of calls that led there. This node doesn't crash, so press <b>Ctrl+C</b> to pause it, then type <code>quit</code> to leave.</p>
+ros2 run --prefix 'gdb -q -ex run --args' my_turtle_cpp circle</pre>
 <div class="quiz" data-q="A robot misbehaved once, in the field. What helps most afterwards?" data-o="A bag recorded during the run|A faster computer|Running it again and hoping" data-a="0" data-w="With a bag you can replay the exact inputs until you find the cause."></div>
 </article>
 
