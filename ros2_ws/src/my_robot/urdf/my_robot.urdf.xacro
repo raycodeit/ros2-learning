@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="wheel_radius" value="0.05"/>
+  <xacro:property name="wheel_gap" value="0.30"/>
+
+  <!-- Mass and inertia of a solid box -->
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" iyy="${m*(x*x+z*z)/12}"
+               izz="${m*(x*x+y*y)/12}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- The point on the floor under the robot, where odometry is measured -->
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.08"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.35 0.25 0.10"/></geometry>
+      <material name="yellow"><color rgba="1 0.8 0.2 1"/></material>
+    </visual>
+    <collision><geometry><box size="0.35 0.25 0.10"/></geometry></collision>
+    <xacro:box_inertia m="4" x="0.35" y="0.25" z="0.10"/>
+  </link>
+
+  <!-- The wheels touch the floor as balls: one contact point keeps odometry accurate -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual><geometry><cylinder radius="${wheel_radius}" length="0.03"/></geometry></visual>
+      <collision><geometry><sphere radius="${wheel_radius}"/></geometry></collision>
+      <xacro:box_inertia m="0.3" x="0.1" y="0.1" z="0.03"/>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="-0.08 ${y} -0.03" rpy="${-pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${wheel_gap/2}"/>
+  <xacro:wheel side="right" y="${-wheel_gap/2}"/>
+
+  <!-- A smooth ball that holds up the front -->
+  <link name="caster">
+    <visual><geometry><sphere radius="0.03"/></geometry></visual>
+    <collision><geometry><sphere radius="0.03"/></geometry></collision>
+    <xacro:box_inertia m="0.1" x="0.06" y="0.06" z="0.06"/>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster"/>
+    <origin xyz="0.13 0 -0.05"/>
+  </joint>
+
+  <link name="laser">
+    <visual><geometry><cylinder radius="0.04" length="0.04"/></geometry></visual>
+    <xacro:box_inertia m="0.1" x="0.08" y="0.08" z="0.04"/>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.10 0 0.08"/>
+  </joint>
+
+  <!-- Everything below is for Gazebo only -->
+  <gazebo reference="caster"><mu1>0.01</mu1><mu2>0.01</mu2></gazebo>
+  <gazebo reference="laser">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>scan</topic>
+      <gz_frame_id>laser</gz_frame_id>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan><horizontal>
+          <samples>360</samples>
+          <min_angle>-3.14159</min_angle>
+          <max_angle>3.14159</max_angle>
+        </horizontal></scan>
+        <range><min>0.12</min><max>8.0</max></range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_gap}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <max_linear_acceleration>0.5</max_linear_acceleration>
+      <min_linear_acceleration>-0.5</min_linear_acceleration>
+      <max_angular_acceleration>1.5</max_angular_acceleration>
+      <min_angular_acceleration>-1.5</min_angular_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+  </gazebo>
+</robot>
