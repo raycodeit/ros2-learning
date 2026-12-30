@@ -34,6 +34,7 @@ setup(
             'drive_box_client = my_turtle.drive_box_client:main', 
             'qos_listener = my_turtle.qos_listener:main',
             'starvation = my_turtle.starvation:main',
+            'frame_publisher = my_turtle.frame_publisher:main',
         ],
     },
 )
