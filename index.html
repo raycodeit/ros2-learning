@@ -38,7 +38,7 @@ dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
 code{font:.88em var(--mono);background:var(--alt);padding:.12em .35em;border-radius:5px;overflow-wrap:anywhere}dt code{background:none;padding:0}
 .pre{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code)}.pre header{all:unset;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 2px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}.pre button{background:none;border:0;min-height:44px;padding:0 12px;color:var(--link);font-weight:500;font-size:14px}pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 var(--mono);tab-size:4}dd .pre{margin-top:10px}
 .k{color:var(--kw);font-weight:600}.s{color:var(--st)}.m{color:var(--cm)}
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.ways p{margin-top:6px;font-size:16px}.ways svg,.fig svg{width:100%;display:block;background:var(--blue);border-radius:12px;margin-bottom:14px}.ln path{fill:none;stroke:#fff;stroke-width:2.5}.nd rect{fill:#14143a}.nd .hot{fill:var(--sun)}.tp{fill:var(--sun)}.dot{fill:var(--coral);stroke:#fff;stroke-width:1.5}.tx text{fill:#fff;text-anchor:middle;font:500 14px Rubik,sans-serif}.tx .on{fill:#16163a}.fig{margin-inline:0}figcaption{max-width:720px;color:var(--soft);font-size:16px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.ways p{margin-top:6px;font-size:16px}.ways svg,.fig svg{width:100%;display:block;background:var(--blue);border-radius:12px;margin-bottom:14px}.ln path{fill:none;stroke:#fff;stroke-width:2.5}.nd rect{fill:#14143a}.nd .hot{fill:var(--sun)}.tp{fill:var(--sun)}.dot{fill:var(--coral);stroke:#fff;stroke-width:1.5}.tx text{fill:#fff;text-anchor:middle;font:500 14px Rubik,sans-serif}.tx .on{fill:#16163a}.fig{margin-inline:0}.fig img{display:block;width:100%;max-width:560px;border-radius:12px}#ctl svg{max-width:600px}#ctl text{font-size:17px}figcaption{max-width:720px;color:var(--soft);font-size:16px}
 .note{background:light-dark(#fff3c4,#3a3216);border-radius:12px;padding:14px 18px}.try{background:var(--alt);border-radius:12px;padding:18px 20px}.try p{margin-top:6px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px;color:var(--link)}[open]>summary::before{content:"–"}.try summary{color:var(--link)}
 .quiz{border-top:4px solid var(--coral);padding-top:18px;margin-top:44px!important}.quiz p.q{font-weight:500;margin:6px 0 12px}.quiz button{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 16px;min-height:48px;margin-bottom:8px}.quiz button:hover{border-color:var(--link)}.quiz .yes{border-color:#1f9d55;background:light-dark(#dcf7e6,#143524)}.quiz .no{border-color:var(--coral);background:light-dark(#ffe6df,#42211a)}
@@ -52,7 +52,7 @@ footer{background:#14143a;color:#dcdcf5;padding:32px max(5vw,16px);font-size:15p
 .bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;gap:12px}.bars i{height:24px;background:var(--blue);border-radius:5px;display:block}.bars .top i{background:var(--coral)}.bars b{font-size:15px}.fine{font-size:15px;color:var(--soft)}
 .flow{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;max-width:none!important}.flow li{position:relative;background:var(--blue);color:#fff;border-radius:10px;padding:12px 14px;margin:0!important;font-size:15px;line-height:1.35}.flow b{display:block;font-size:16px;margin-bottom:3px}.flow li+li::before{content:"→";position:absolute;left:-23px;top:14px;color:var(--ink);font-weight:700}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}.swap{display:grid;grid-template-columns:2fr 3fr;gap:12px}.swap>div{background:var(--alt);border-radius:12px;padding:14px 18px}.swap>:nth-child(even){background:light-dark(#dcf7e6,#143524)}.swap p{margin-top:4px}
-article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>details{margin:12px 0}#l-lifecycle>details>:not(summary){margin:16px 0}article>details>summary{color:var(--link)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{padding:8px 0;line-height:1.35}.qa summary::before{flex:none}.qa p{padding:0 0 12px 22px}
+article ul{padding-left:22px;margin:14px 0}.try ul{margin-bottom:0}article>details{margin:12px 0}#l-lifecycle>details>:not(summary),#l-nav>details>:not(summary){margin:16px 0}article>details>summary{color:var(--link)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{padding:8px 0;line-height:1.35}.qa summary::before{flex:none}.qa p{padding:0 0 12px 22px}
 #ship label{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}#ship input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue)}#ship b{display:block}
 @media(max-width:1000px){#path{grid-template-columns:1fr 1fr}#path>:last-child{grid-column:1/-1}.show{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow li+li::before{content:"↓";left:16px;top:-24px}.ways{grid-template-columns:1fr}.ways>div{display:grid;grid-template-columns:240px 1fr;column-gap:20px;align-content:center}.ways svg{grid-row:1/3;margin:0}#v-reader{display:block}aside{border:0;border-bottom:1px solid var(--line);margin:0 -16px}#side{position:static;display:flex;padding:8px 16px;gap:4px;overflow-x:auto;max-height:none}#side b{display:none}#side a{flex:none}#page{padding-left:0}}
 @media(max-width:760px){.bars div{grid-template-columns:104px minmax(0,1fr) 84px;font-size:15px}.intro,.two,.qos{grid-template-columns:1fr}#sim{grid-template-columns:1fr}.pool{order:-1}.pool::before{padding-top:min(88%,360px)}.term{height:auto}#log{flex:none;height:190px}#cheats{columns:1}}
@@ -2052,11 +2052,143 @@ if __name__ == '__main__':
 <pre data-f="Terminal 2">cd ~/ros2_ws
 python3 go_to.py</pre>
 <p>It prints the distance left, then <code>arrived</code>, while the robot moves on the map in RViz.</p>
-<p>To build a map while driving instead of using a saved one, add <code>slam:=True</code> to the launch command. Once the robot has driven around, save the map:</p>
-<pre data-f="Terminal 2">ros2 run nav2_map_server map_saver_cli -f my_map</pre>
+<h2>Make a new map</h2>
+<p>So far the robot used a saved map and only had to find itself on it. A new building has no map yet, so the robot has to draw one from its laser readings while keeping track of where it is. This is called <b>SLAM</b>, short for simultaneous localization and mapping.</p>
+<p><b>1. Start Nav2 in mapping mode.</b> Stop it with <b>Ctrl+C</b> first, then add <code>slam:=True</code>:</p>
+<pre data-f="Terminal 1">ros2 launch nav2_bringup tb3_simulation_launch.py headless:=True slam:=True</pre>
+<p><b>2. Drive the robot.</b> Wait about 30 seconds for Nav2 to start, then send it a goal:</p>
+<pre data-f="Terminal 2">ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
+  "{pose: {header: {frame_id: map}, pose: {position: {x: 2.5, y: 0.0}, orientation: {w: 1.0}}}}"</pre>
+<p>If the goal is rejected, wait a little and send it again. In RViz, the map grows as the robot moves: white is open floor, black is walls, and gray hasn't been seen yet. For a complete map, send the robot to more places by changing <code>x</code> and <code>y</code>.</p>
+<div class="note"><b>Don't use go_to.py here.</b> It waits for the program that finds the robot on a saved map, which doesn't run in this mode. The numbers differ too: on a new map, (0, 0) is where the robot started.</div>
+<p><b>3. Save the map</b> while Nav2 is still running:</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+ros2 run nav2_map_server map_saver_cli -f my_map</pre>
+<p>It prints <code>Map saved successfully</code> and makes two files: <code>my_map.pgm</code>, the picture, and <code>my_map.yaml</code>, its scale and position.</p>
+<p>To look at the picture:</p>
+<pre data-f="Terminal 2">python3 -c "from PIL import Image; Image.open('my_map.pgm').save('my_map.png')" && code my_map.png</pre>
+<details><summary>Optional: have the robot explore by itself</summary>
+<p>Instead of choosing each goal yourself, you can let a program do it. The usual method is called <b>frontier exploration</b>:</p>
+<ol><li>Find the places on the map where open floor meets an area that hasn't been seen.</li>
+<li>Drive to the nearest one, so the laser can see further.</li>
+<li>Wait for the map to update, and repeat until there are none left.</li></ol>
+<pre data-e="explore.py" data-f="explore.py">import math
+
+from geometry_msgs.msg import PoseStamped
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+from nav_msgs.msg import OccupancyGrid
+import numpy as np
+import rclpy
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from rclpy.time import Time
+from tf2_ros import Buffer, TransformException, TransformListener
+
+BLOCK = 5           # look at the map in blocks of 5 x 5 cells, 25 cm wide
+TRIED_RADIUS = 0.4  # don't go back to within this distance, in meters
+
+
+def find_edges(grid):
+    """Return the open blocks that touch unseen ones and are clear of walls."""
+    rows, cols = (n // BLOCK for n in grid.shape)
+    blocks = grid[:rows * BLOCK, :cols * BLOCK].reshape(
+        rows, BLOCK, cols, BLOCK)
+    wall = (blocks &gt; 50).any(axis=(1, 3))
+    is_open = (blocks == 0).mean(axis=(1, 3)) &gt; 0.5
+    unseen = ~wall &amp; ~is_open
+
+    edges = []
+    for r, c in np.argwhere(is_open):
+        around = (slice(max(r - 1, 0), r + 2), slice(max(c - 1, 0), c + 2))
+        if unseen[around].any() and not wall[around].any():
+            edges.append((r, c))
+    return edges
+
+
+class Explorer(BasicNavigator):
+
+    def __init__(self):
+        super().__init__('explorer')
+        self.map = None
+        self.maps_seen = 0
+        self.tried = []
+        self.tf_buffer = Buffer()
+        self.tf_listener = TransformListener(self.tf_buffer, self)
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(OccupancyGrid, '/map', self.on_map, qos)
+
+    def on_map(self, msg):
+        self.map = msg
+        self.maps_seen += 1
+
+    def wait_for_maps(self, count):
+        target = self.maps_seen + count
+        while self.maps_seen &lt; target:
+            rclpy.spin_once(self, timeout_sec=0.5)
+
+    def position(self):
+        """Return the robot's (x, y) on the map."""
+        while True:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            try:
+                t = self.tf_buffer.lookup_transform('map', 'base_link', Time())
+                return t.transform.translation.x, t.transform.translation.y
+            except TransformException:
+                pass
+
+    def next_goal(self):
+        """Return the nearest edge we haven't tried, or None."""
+        info = self.map.info
+        grid = np.array(self.map.data, dtype=np.int8).reshape(
+            info.height, info.width)
+        here = self.position()
+        size = BLOCK * info.resolution
+        goals = [(float(info.origin.position.x + (c + 0.5) * size),
+                  float(info.origin.position.y + (r + 0.5) * size))
+                 for r, c in find_edges(grid)]
+        goals = [g for g in goals
+                 if all(math.dist(g, t) &gt; TRIED_RADIUS for t in self.tried)]
+        return min(goals, key=lambda g: math.dist(g, here), default=None)
+
+    def drive_to(self, goal):
+        pose = PoseStamped()
+        pose.header.frame_id = 'map'
+        pose.header.stamp = self.get_clock().now().to_msg()
+        pose.pose.position.x, pose.pose.position.y = goal
+        pose.pose.orientation.w = 1.0
+        self.goToPose(pose)
+        while not self.isTaskComplete():
+            pass
+        return self.getResult() == TaskResult.SUCCEEDED
+
+
+def main():
+    rclpy.init()
+    robot = Explorer()
+    robot.waitUntilNav2Active(localizer='robot_localization')  # no saved map
+    robot.wait_for_maps(2)
+
+    while (goal := robot.next_goal()) is not None:
+        robot.tried.append(goal)
+        ok = robot.drive_to(goal)
+        x, y = goal
+        print(f'({x:.1f}, {y:.1f})', 'reached' if ok else 'skipped')
+        robot.wait_for_maps(2)  # let the map catch up
+    print('nothing left to explore')
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()</pre>
+<p>Start Nav2 in mapping mode as in step 1. If it's already running, restart it, so the map starts empty. Then run the program:</p>
+<pre data-f="Terminal 2">cd ~/ros2_ws
+python3 explore.py</pre>
+<p>It prints each place it visits, then <code>nothing left to explore</code>. Expect a few minutes. Save the map as in step 3 before you stop Nav2.</p>
+<p>This is a simple version. It always picks the nearest place and never retries one it couldn't reach. Improving that would make a good portfolio project.</p>
+</details>
 <h2>ros2_control: one controller, any hardware</h2>
 <p>Press <b>Ctrl+C</b> in Terminal 1 to stop Nav2 first.</p>
 <p>You write a small driver for your motors, called a <b>hardware interface</b>, and reuse standard controllers on top. Here a mock driver stands in for the motors, so it runs without hardware.</p>
+<figure class="fig" id="ctl"><svg viewBox="0 0 560 420" role="img" aria-label="A speed command goes into the controller, which sends wheel speeds down to a driver and gets wheel positions back. The driver is either the mock driver used in this lesson or your own motor driver on a real robot. The controller is the same for both."><g class="ln"><path d="M130 64V104M124 96L130 104L136 96"/><path d="M430 104V64M424 72L430 64L436 72"/><path d="M110 168V254M104 246L110 254L116 246"/><path d="M150 254V168M144 176L150 168L156 176"/><path d="M410 168V254" stroke-dasharray="6 5"/><path d="M404 246L410 254L416 246"/><path d="M450 254V168" stroke-dasharray="6 5"/><path d="M444 176L450 168L456 176"/><path d="M130 318V350M124 342L130 350L136 342"/><path d="M430 318V350" stroke-dasharray="6 5"/><path d="M424 342L430 350L436 342"/></g><g class="nd"><rect x="20" y="20" width="220" height="44" rx="8"/><rect x="320" y="20" width="220" height="44" rx="8"/><rect x="20" y="104" width="520" height="64" rx="8"/><rect x="20" y="254" width="220" height="64" rx="8" class="hot"/><rect x="320" y="254" width="220" height="64" rx="8"/><rect x="20" y="350" width="220" height="44" rx="8"/><rect x="320" y="350" width="220" height="44" rx="8"/></g><g class="tx"><text x="130" y="48">speed: 0.3 m/s</text><text x="430" y="48">robot position</text><text x="280" y="132">controller: diff_drive</text><text x="280" y="155">the same for both robots</text><text x="280" y="204">wheel speeds ↓</text><text x="280" y="230">wheel positions ↑</text><text x="130" y="282" class="on">mock driver</text><text x="130" y="305" class="on">this lesson</text><text x="430" y="282">your motor driver</text><text x="430" y="305">a real robot</text><text x="130" y="378">pretend wheels</text><text x="430" y="378">real motors</text></g></svg><figcaption>To move from this lesson to a real robot, you swap the driver and keep the controller. The <code>&lt;plugin&gt;</code> line in your robot file picks which one is used.</figcaption></figure>
 <pre data-f="Terminal">sudo apt install -y ros-lyrical-ros2-control ros-lyrical-ros2-controllers</pre>
 <p>Make a copy of your robot from lesson 18 without its Gazebo parts:</p>
 <pre data-f="Terminal">cd ~/ros2_ws/src/my_robot/urdf
@@ -2082,6 +2214,8 @@ sed '/Everything below is for Gazebo only/,$d' my_robot.urdf.xacro > my_robot_co
 <pre data-f="src/my_robot/config/controllers.yaml">controller_manager:
   ros__parameters:
     update_rate: 100   # Hz
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
 
 diff_drive:
   ros__parameters:
@@ -2112,9 +2246,10 @@ def generate_launch_description():
         Node(package='controller_manager', executable='ros2_control_node',
              parameters=[controllers]),
         Node(package='controller_manager', executable='spawner',
-             arguments=['diff_drive', '--param-file', controllers]),
+             arguments=['joint_state_broadcaster', 'diff_drive',
+                        '--param-file', controllers]),
     ])</pre>
-<p>Build and start it. No window opens.</p>
+<p>Build and start it. No window opens yet.</p>
 <pre data-f="Terminal 1">cd ~/ros2_ws
 colcon build --packages-select my_robot
 source install/setup.bash
@@ -2126,7 +2261,43 @@ ros2 topic pub -r 10 /diff_drive/cmd_vel geometry_msgs/msg/TwistStamped \
   "{header: {stamp: now, frame_id: base_link}, twist: {linear: {x: 0.3}}}"</pre>
 <p>While that keeps sending, watch the position in a third terminal:</p>
 <pre data-f="Terminal 3">ros2 topic echo /diff_drive/odom --field pose.pose.position</pre>
-<p>The position climbs as the mock wheels turn. To move to a real robot, you change the <code>&lt;plugin&gt;</code> line and leave the controller alone. For robot arms, <a href="https://moveit.ai">MoveIt</a> fills the role that Nav2 has here.</p>
+<p>The position climbs as the mock wheels turn.</p>
+<h2>Watch it drive</h2>
+<p>RViz can show the same thing as a moving robot. First, create this settings file, so that you don't have to set up RViz by hand:</p>
+<pre data-f="src/my_robot/config/control.rviz">Panels:
+  - {Class: rviz_common/Displays, Name: Displays}
+Visualization Manager:
+  Global Options: {Fixed Frame: odom}
+  Displays:
+    - {Class: rviz_default_plugins/Grid, Name: Grid, Enabled: true}
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Description Topic: {Value: /robot_description}
+    - Class: rviz_default_plugins/Odometry
+      Name: Trail
+      Enabled: true
+      Topic: {Value: /diff_drive/odom}
+      Shape: {Value: Arrow, Shaft Length: 0.06, Shaft Radius: 0.01, Head Length: 0.04, Head Radius: 0.03}
+  Tools:
+    - {Class: rviz_default_plugins/MoveCamera}
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 4
+      Pitch: 0.9
+      Yaw: 4.7
+      Focal Point: {X: 0, Y: 1, Z: 0}
+Window Geometry: {Height: 750, Width: 1200, X: 20, Y: 30}</pre>
+<p>In Terminal 2, press <b>Ctrl+C</b>, then send a speed that also turns, so the robot drives in a circle:</p>
+<pre data-f="Terminal 2">ros2 topic pub -r 10 /diff_drive/cmd_vel geometry_msgs/msg/TwistStamped \
+  "{header: {stamp: now, frame_id: base_link}, twist: {linear: {x: 0.3}, angular: {z: 0.3}}}"</pre>
+<p>In Terminal 3, press <b>Ctrl+C</b>, then open RViz:</p>
+<pre data-f="Terminal 3">rviz2 -d ~/ros2_ws/src/my_robot/config/control.rviz</pre>
+<p>In a codespace, you can view it through the port labeled "Robot desktop". The robot drives in a circle and leaves a trail of red arrows:</p>
+<figure class="fig"><img src="data:image/webp;base64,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" alt="RViz showing the yellow robot on a gray grid, driving along a circle of red arrows"></figure>
+<p>Stop Terminal 2 with <b>Ctrl+C</b>, and the robot stops too. The controller brakes when commands stop arriving. When you finish, press <b>Ctrl+C</b> in the other terminals.</p>
+<p>To move to a real robot, you change the <code>&lt;plugin&gt;</code> line and leave the controller alone. For robot arms, <a href="https://moveit.ai">MoveIt</a> fills the role that Nav2 has here.</p>
 <h2>Save your work</h2>
 <pre data-f="Terminal">cd ~/ros2_ws
 git add .
